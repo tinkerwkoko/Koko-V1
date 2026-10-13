@@ -26,20 +26,21 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1C1C1C] bg-black">
-          <div>
-            <h2 id="resume-title" className="text-base font-semibold text-white">
-              Kosi Amamchukwu — Curriculum Vitae
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#1C1C1C] bg-black">
+          <div className="pr-2">
+            <h2 id="resume-title" className="text-sm sm:text-base font-semibold text-white">
+              Kosi Amamchukwu — CV
             </h2>
-            <p className="text-xs text-neutral-400">Verified Systems, Product Management & Engineering Resume</p>
+            <p className="text-[11px] sm:text-xs text-neutral-400">Systems, Product Management & Engineering</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#141414] border border-[#2B2B2B] rounded hover:border-neutral-400 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white bg-[#141414] border border-[#2B2B2B] rounded hover:border-neutral-400 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span className="hidden sm:inline">Print / Save PDF</span>
+              <span className="sm:hidden">Print</span>
             </button>
             <button
               onClick={onClose}
@@ -52,7 +53,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Scrollable Document Body */}
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 text-sm leading-relaxed bg-[#0A0A0A]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8 text-sm leading-relaxed bg-[#0A0A0A]">
           {/* Header Info */}
           <div className="border-b border-[#1C1C1C] pb-6">
             <h1 className="text-2xl font-bold tracking-tight text-white">Kosi Amamchukwu</h1>
@@ -207,11 +208,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Footer with actions */}
-        <div className="flex items-center justify-between px-6 py-3 border-t border-[#1C1C1C] bg-black text-xs">
-          <span className="text-neutral-500">Curriculum Vitae verified for accuracy · October 2026</span>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-[#1C1C1C] bg-black text-xs">
+          <span className="text-neutral-500 text-[11px] sm:text-xs">Curriculum Vitae verified for accuracy · October 2026</span>
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-1.5 font-medium text-white hover:text-neutral-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 py-1 font-medium text-white hover:text-neutral-300 transition-colors cursor-pointer self-end sm:self-auto"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download / Print Copy</span>

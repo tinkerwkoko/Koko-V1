@@ -26,7 +26,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
     <article className="group relative bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg overflow-hidden hover:border-[#333333] transition-all duration-300 flex flex-col">
       {/* Visual Header / Cover Image that animates on hover */}
-      <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#121212]">
+      <div className="relative h-44 sm:h-56 w-full overflow-hidden bg-[#121212]">
         {project.coverImage ? (
           <img
             src={project.coverImage}
@@ -35,7 +35,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.88] group-hover:brightness-100"
           />
         ) : (
-          <div className="w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-[#121212] to-[#0A0A0A]">
+          <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-[#121212] to-[#0A0A0A]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-neutral-400">{project.status}</span>
               {getVisualIcon()}
@@ -48,12 +48,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/30 pointer-events-none" />
 
         {/* Top Floating Meta on Image */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-neutral-200 pointer-events-none drop-shadow-md">
-          <span className="bg-black/80 px-2 py-0.5 rounded text-[11px] text-white">
+        <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between text-xs font-mono text-neutral-200 pointer-events-none drop-shadow-md">
+          <span className="bg-black/85 px-2 py-0.5 rounded text-[10px] sm:text-[11px] text-white">
             {project.status}
           </span>
           {project.timeframe && (
-            <span className="bg-black/80 px-2 py-0.5 rounded text-[11px] text-neutral-300 tabular-nums">
+            <span className="bg-black/85 px-2 py-0.5 rounded text-[10px] sm:text-[11px] text-neutral-300 tabular-nums">
               {project.timeframe}
             </span>
           )}
@@ -61,7 +61,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       </div>
 
       {/* Content Body */}
-      <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2">
           {/* Category */}
           <div className="text-xs font-mono text-neutral-400 uppercase tracking-wider">

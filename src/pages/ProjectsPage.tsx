@@ -45,11 +45,11 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         {/* Filter Navigation Bar - Text-based tabs with crisp white indicator */}
-        <div className="mt-12 pb-4 border-b border-[#1C1C1C] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="mt-8 sm:mt-12 pb-4 border-b border-[#1C1C1C] flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
           <div
             role="tablist"
             aria-label="Filter projects by discipline"
-            className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-1"
+            className="flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-1"
           >
             {filterOptions.map((filter) => {
               const isActive = activeFilter === filter;

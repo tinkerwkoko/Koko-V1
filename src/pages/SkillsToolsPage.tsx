@@ -84,7 +84,7 @@ export const SkillsToolsPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="View toggle between skills and tools"
-            className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-1"
+            className="flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-1"
           >
             <button
               role="tab"
@@ -115,7 +115,7 @@ export const SkillsToolsPage: React.FC = () => {
                   : 'text-neutral-400 hover:text-white'
               }`}
             >
-              <span>Skills (What I can do)</span>
+              <span>Skills</span>
               {viewMode === 'skills' && (
                 <span
                   aria-hidden="true"
@@ -134,7 +134,7 @@ export const SkillsToolsPage: React.FC = () => {
                   : 'text-neutral-400 hover:text-white'
               }`}
             >
-              <span>Tools & Technologies (What I use)</span>
+              <span>Tools & Tech</span>
               {viewMode === 'tools' && (
                 <span
                   aria-hidden="true"
@@ -144,8 +144,8 @@ export const SkillsToolsPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Search Input & Expand/Collapse */}
-          <div className="flex items-center gap-3">
+          {/* Search Input & Expand/Collapse - Fully responsive on mobile */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
             <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -153,21 +153,23 @@ export const SkillsToolsPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by keyword..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#0D0D0D] border border-[#222222] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-400"
+                className="w-full pl-8 pr-3 py-2 text-xs bg-[#0D0D0D] border border-[#222222] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-400"
               />
             </div>
-            <button
-              onClick={expandAll}
-              className="px-2.5 py-1.5 text-xs text-neutral-300 hover:text-white hover:bg-[#141414] rounded border border-[#222222] whitespace-nowrap cursor-pointer"
-            >
-              Expand All
-            </button>
-            <button
-              onClick={collapseAll}
-              className="px-2.5 py-1.5 text-xs text-neutral-300 hover:text-white hover:bg-[#141414] rounded border border-[#222222] whitespace-nowrap cursor-pointer"
-            >
-              Collapse
-            </button>
+            <div className="flex items-center gap-2 self-end sm:self-auto">
+              <button
+                onClick={expandAll}
+                className="px-3 py-1.5 text-xs text-neutral-300 hover:text-white hover:bg-[#141414] rounded border border-[#222222] whitespace-nowrap cursor-pointer"
+              >
+                Expand All
+              </button>
+              <button
+                onClick={collapseAll}
+                className="px-3 py-1.5 text-xs text-neutral-300 hover:text-white hover:bg-[#141414] rounded border border-[#222222] whitespace-nowrap cursor-pointer"
+              >
+                Collapse
+              </button>
+            </div>
           </div>
         </div>
 
@@ -200,18 +202,18 @@ export const SkillsToolsPage: React.FC = () => {
                     {/* Disclosure Header */}
                     <button
                       onClick={() => toggleCategory(category.id)}
-                      className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#121212] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+                      className="w-full px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between text-left hover:bg-[#121212] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
                     >
-                      <div>
-                        <h3 className="text-base font-semibold text-white">
+                      <div className="pr-2">
+                        <h3 className="text-sm sm:text-base font-semibold text-white">
                           {category.name}
                         </h3>
-                        <p className="text-xs text-neutral-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5 line-clamp-2 sm:line-clamp-none">
                           {category.description}
                         </p>
                       </div>
-                      <div className="flex items-center gap-3 shrink-0 ml-4">
-                        <span className="text-xs font-mono text-neutral-500">
+                      <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2">
+                        <span className="text-[11px] sm:text-xs font-mono text-neutral-500">
                           {category.skills.length} skills
                         </span>
                         {isCollapsed ? (
@@ -224,7 +226,7 @@ export const SkillsToolsPage: React.FC = () => {
 
                     {/* Expanded Content */}
                     {!isCollapsed && (
-                      <div className="px-6 pb-6 pt-2 border-t border-[#1C1C1C] bg-[#0E0E0E]">
+                      <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 border-t border-[#1C1C1C] bg-[#0E0E0E]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
                           {category.skills.map((skill, idx) => (
                             <div
@@ -280,18 +282,18 @@ export const SkillsToolsPage: React.FC = () => {
                     {/* Disclosure Header */}
                     <button
                       onClick={() => toggleCategory(category.id)}
-                      className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#121212] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+                      className="w-full px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between text-left hover:bg-[#121212] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
                     >
-                      <div>
-                        <h3 className="text-base font-semibold text-white">
+                      <div className="pr-2">
+                        <h3 className="text-sm sm:text-base font-semibold text-white">
                           {category.name}
                         </h3>
-                        <p className="text-xs text-neutral-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5 line-clamp-2 sm:line-clamp-none">
                           {category.description}
                         </p>
                       </div>
-                      <div className="flex items-center gap-3 shrink-0 ml-4">
-                        <span className="text-xs font-mono text-neutral-500">
+                      <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2">
+                        <span className="text-[11px] sm:text-xs font-mono text-neutral-500">
                           {category.tools.length} items
                         </span>
                         {isCollapsed ? (
@@ -304,7 +306,7 @@ export const SkillsToolsPage: React.FC = () => {
 
                     {/* Expanded Content */}
                     {!isCollapsed && (
-                      <div className="px-6 pb-6 pt-2 border-t border-[#1C1C1C] bg-[#0E0E0E]">
+                      <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 border-t border-[#1C1C1C] bg-[#0E0E0E]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-3">
                           {category.tools.map((tool, idx) => (
                             <div

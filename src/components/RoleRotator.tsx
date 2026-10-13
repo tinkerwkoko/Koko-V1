@@ -53,13 +53,13 @@ export const RoleRotator: React.FC = () => {
 
   return (
     <div
-      className="inline-flex items-center justify-center min-h-[2.5rem] font-mono text-base sm:text-xl text-white font-medium tracking-tight"
+      className="inline-flex items-center justify-center min-h-[2rem] sm:min-h-[2.5rem] font-mono text-sm sm:text-lg md:text-xl text-white font-medium tracking-tight text-center max-w-full"
       aria-label={`Role: ${roles[roleIndex]}`}
       aria-live="polite"
     >
-      <span>{text}</span>
+      <span className="truncate max-w-[280px] sm:max-w-none">{text}</span>
       <span
-        className="inline-block w-[2px] h-5 sm:h-6 bg-white ml-1.5 animate-pulse"
+        className="inline-block w-[2px] h-4 sm:h-5 bg-white ml-1 animate-pulse shrink-0"
         aria-hidden="true"
       />
     </div>

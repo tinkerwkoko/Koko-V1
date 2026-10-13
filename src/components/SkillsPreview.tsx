@@ -31,7 +31,7 @@ export const SkillsPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 border-t border-[#171717] bg-black">
+    <section className="py-14 sm:py-20 border-t border-[#171717] bg-black">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl">
@@ -47,30 +47,30 @@ export const SkillsPreview: React.FC = () => {
         </div>
 
         {/* 3 Prominent Curated Groups - Deep Rich Black & No Icon Borders */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {groups.map((group) => (
             <div
               key={group.title}
-              className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg p-6 flex flex-col justify-between hover:border-[#333333] transition-colors"
+              className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg p-5 sm:p-6 flex flex-col justify-between hover:border-[#333333] transition-colors"
             >
               <div>
                 {/* No icon borders! */}
-                <div className="mb-4">
+                <div className="mb-3 sm:mb-4">
                   {group.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-base sm:text-lg font-semibold text-white">
                   {group.title}
                 </h3>
                 <div className="text-xs font-mono text-neutral-400 mt-1">
                   {group.tagline}
                 </div>
-                <p className="text-xs sm:text-sm text-neutral-300 mt-3 leading-relaxed">
+                <p className="text-xs sm:text-sm text-neutral-300 mt-2.5 sm:mt-3 leading-relaxed">
                   {group.description}
                 </p>
               </div>
 
               {/* Curated highlights list */}
-              <div className="mt-6 pt-4 border-t border-[#1C1C1C]">
+              <div className="mt-5 sm:mt-6 pt-4 border-t border-[#1C1C1C]">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2">
                   Featured Capabilities
                 </div>
@@ -89,14 +89,14 @@ export const SkillsPreview: React.FC = () => {
           ))}
         </div>
 
-        {/* Clear link to full /skills-tools page */}
-        <div className="mt-10 flex items-center justify-between flex-wrap gap-4 pt-4 border-t border-[#171717]">
+        {/* Clear link to full /skills-tools page - Responsive stack on mobile */}
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-4 border-t border-[#171717]">
           <p className="text-xs text-neutral-400">
             Explore the complete, categorized inventory of skills, methods, languages, and software tools.
           </p>
           <Link
             to="/skills-tools"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-neutral-300 transition-colors py-1 underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-neutral-300 transition-colors py-1 underline underline-offset-4 self-start sm:self-auto"
           >
             <span>Explore all skills and tools</span>
             <ArrowRight className="w-4 h-4" />

@@ -44,12 +44,12 @@ export const Navbar: React.FC = () => {
           : 'bg-black border-b border-[#141414]'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Brand / Name Logo - Clicking always returns to '/' */}
         <Link
           to="/"
           aria-label="Kosi Amamchukwu - Return to homepage"
-          className="text-base font-semibold tracking-tight text-white hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 -ml-1 transition-colors whitespace-nowrap shrink-0"
+          className="text-sm sm:text-base font-semibold tracking-tight text-white hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 -ml-1 transition-colors whitespace-nowrap shrink-0"
         >
           <span>Kosi Amamchukwu</span>
         </Link>
@@ -83,12 +83,12 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Mobile Menu Toggle */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile Menu Toggle - Touch friendly */}
+        <div className="flex md:hidden items-center">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-neutral-400 hover:text-white hover:bg-[#141414] rounded transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-neutral-400 hover:text-white hover:bg-[#141414] rounded transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
@@ -111,7 +111,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 py-2.5 text-sm rounded transition-colors flex items-center justify-between ${
+                  className={`px-3.5 py-3 text-sm sm:text-base min-h-[44px] rounded transition-colors flex items-center justify-between ${
                     active
                       ? 'bg-[#141414] text-white font-medium'
                       : 'text-neutral-400 hover:bg-[#141414] hover:text-white'

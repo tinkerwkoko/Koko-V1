@@ -123,12 +123,12 @@ export const AboutPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="relative border-l border-[#222222] ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-10">
+          <div className="relative border-l border-[#222222] ml-2 sm:ml-4 pl-5 sm:pl-8 space-y-8 sm:space-y-10">
             {trajectoryMilestones.map((milestone, idx) => (
               <div key={idx} className="relative group">
-                {/* Node indicator */}
+                {/* Node indicator centered directly on border */}
                 <div
-                  className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#333333] border-2 border-black group-hover:bg-white transition-colors"
+                  className="absolute -left-[5.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#333333] border-2 border-black group-hover:bg-white transition-colors"
                   aria-hidden="true"
                 />
 
