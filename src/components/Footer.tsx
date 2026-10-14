@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Mail, Linkedin, Github, FileText, ArrowUpRight } from 'lucide-react';
 import { ResumeModal } from './ResumeModal';
 
@@ -10,23 +9,10 @@ export const Footer: React.FC = () => {
   return (
     <>
       <footer className="border-t border-[#171717] bg-black text-neutral-400 text-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#171717]">
-            {/* Identity */}
-            <div className="space-y-1.5">
-              <Link
-                to="/"
-                className="text-base font-semibold text-white hover:text-neutral-300 transition-colors inline-block"
-              >
-                Kosi Amamchukwu
-              </Link>
-              <p className="text-xs text-neutral-400 max-w-md leading-relaxed">
-                Systems thinking, product management, and engineering. Turning complex problems into structured systems and executable solutions.
-              </p>
-            </div>
-
-            {/* Direct Connect in actual footer (no footer nav) */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-mono">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          {/* Connect links row */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-10 border-b border-[#171717]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-mono">
               <a
                 href="mailto:kosiamamchukwu@gmail.com"
                 className="text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 break-all"
@@ -65,13 +51,17 @@ export const Footer: React.FC = () => {
                 <span>Resume</span>
               </button>
             </div>
+
+            <div className="text-neutral-500 font-mono text-[10px] sm:text-[11px]">
+              SYSTEMS THINKING · PRODUCT MANAGEMENT · ENGINEERING
+            </div>
           </div>
 
           {/* Bottom Bar */}
           <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
-            <div>© {currentYear} Kosi Amamchukwu. All rights reserved.</div>
-            <div className="text-neutral-500 font-mono text-[10px] sm:text-[11px]">
-              SYSTEMS THINKING · PRODUCT MANAGEMENT · ENGINEERING
+            <div>© {currentYear} All rights reserved.</div>
+            <div className="text-neutral-600 text-[11px]">
+              Designed with architectural restraint · Dark mode only
             </div>
           </div>
         </div>
