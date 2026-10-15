@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <!-- Subtle border for dark-mode tab visibility -->
+  <rect x="6" y="6" width="500" height="500" rx="106" stroke="#262626" stroke-width="12"/>
+  
+  <g id="monogram-k">
+    <!-- Left vertical architectural stem -->
+    <path d="M120 112H188V400H120V112Z" fill="#FFFFFF"/>
+    
+    <!-- Upper diagonal beam with crisp architectural join -->
+    <path d="M188 280L316 112H396L244 310L188 280Z" fill="#F8FAFC"/>
+    
+    <!-- Lower diagonal beam with subtle brushed steel gradient -->
+    <path d="M216 274L328 400H400L272 254L216 274Z" fill="url(#metallicGradient)"/>
+  </g>
+
+  <defs>
+    <linearGradient id="metallicGradient" x1="216" y1="254" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#CBD5E1"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+</svg>
