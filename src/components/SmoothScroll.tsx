@@ -2,6 +2,24 @@ import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 
+declare global {
+  interface Window {
+    __lenisInstance?: Lenis | null;
+  }
+}
+
+/**
+ * Utility to smoothly scroll the window to the top.
+ * Uses Lenis momentum scrolling when active, otherwise standard window.scrollTo.
+ */
+export function scrollToTop(smooth: boolean = true) {
+  if (window.__lenisInstance) {
+    window.__lenisInstance.scrollTo(0, { immediate: !smooth });
+  } else {
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  }
+}
+
 export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
@@ -21,6 +39,7 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     lenisRef.current = lenis;
+    window.__lenisInstance = lenis;
 
     let rafId: number;
     function raf(time: number) {
@@ -33,6 +52,7 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
+      window.__lenisInstance = null;
     };
   }, []);
 

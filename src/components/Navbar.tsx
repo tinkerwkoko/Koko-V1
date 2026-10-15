@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { scrollToTop } from './SmoothScroll';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,6 +38,14 @@ export const Navbar: React.FC = () => {
     return location.pathname === path;
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === '/') {
+      e.preventDefault();
+      scrollToTop(true);
+    }
+    // If not on '/', Link navigates back to '/' naturally and resets scroll to top
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 w-full backdrop-blur-md transition-colors duration-200 ${
@@ -46,11 +55,16 @@ export const Navbar: React.FC = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Brand / Name Logo - Clicking always returns to '/' */}
+        {/* Brand / Name Logo - If on landing page, smoothly scroll to top; otherwise navigate to landing page */}
         <Link
           to="/"
-          aria-label="Kosi Amamchukwu - Return to homepage"
-          className="text-sm sm:text-base font-semibold tracking-tight text-white hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 -ml-1 transition-colors whitespace-nowrap shrink-0"
+          onClick={handleLogoClick}
+          aria-label={
+            location.pathname === '/'
+              ? 'Scroll to top of homepage'
+              : 'Return to homepage'
+          }
+          className="text-sm sm:text-base font-semibold tracking-tight text-white hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 -ml-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Kosi Amamchukwu</span>
         </Link>
