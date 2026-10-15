@@ -73,7 +73,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </a>
               <span aria-hidden="true">·</span>
               <a
-                href="https://github.com/KosiAmam"
+                href="https://github.com/tinkerwkoko"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-white transition-colors inline-flex items-center gap-1"

@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href="https://github.com/KosiAmam"
+                href="https://github.com/tinkerwkoko"
                 target="_blank"
                 rel="noreferrer"
                 className="text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1"
@@ -60,9 +60,6 @@ export const Footer: React.FC = () => {
           {/* Bottom Bar */}
           <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
             <div>© {currentYear} All rights reserved.</div>
-            <div className="text-neutral-600 text-[11px]">
-              Designed with architectural restraint · Dark mode only
-            </div>
           </div>
         </div>
       </footer>

@@ -5,6 +5,7 @@ import { RoleRotator } from '../components/RoleRotator';
 import { ProjectCard } from '../components/ProjectCard';
 import { SkillsPreview } from '../components/SkillsPreview';
 import { ResumeModal } from '../components/ResumeModal';
+import { PullUpSection } from '../components/PullUpSection';
 import { projectsData, featuredProjectSlugs } from '../data/projects';
 
 export const HomePage: React.FC = () => {
@@ -17,20 +18,20 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <div className="relative bg-black text-white overflow-hidden">
-        {/* SECTION 1: CENTERED HERO (Optimized for all mobile screens including Redmi 15c) */}
+        {/* SECTION 1: CENTERED HERO */}
         <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 flex flex-col items-center justify-center text-center">
-          <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+          <PullUpSection duration={850} distance={28} className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
             {/* Eyebrow - Systems Thinking · Product Management · Engineering */}
             <div className="text-[11px] sm:text-xs font-mono tracking-wider text-neutral-400 uppercase mb-4 sm:mb-6 max-w-full px-2 text-balance leading-relaxed">
               SYSTEMS THINKING · PRODUCT MANAGEMENT · ENGINEERING
             </div>
 
-            {/* Headline - Removed duplicate Kosi Amamchukwu as requested */}
+            {/* Headline */}
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white text-balance leading-[1.2] sm:leading-[1.12] max-w-3xl px-1">
               I turn complex problems into systems and solutions that work.
             </h1>
 
-            {/* Animated Role Rotator (Self-writing typewriter, no "focus areas:") */}
+            {/* Animated Role Rotator (Self-writing typewriter) */}
             <div className="mt-4 sm:mt-5 mb-2 sm:mb-3 flex items-center justify-center max-w-full px-2">
               <RoleRotator />
             </div>
@@ -40,7 +41,7 @@ export const HomePage: React.FC = () => {
               I work across business, users, and technology to understand how problems connect, design the right solutions, and help bring them to life. My work spans product strategy, business analysis, process design, and software development.
             </p>
 
-            {/* Tactile alive buttons (Responsive: full width on mobile for effortless tapping, inline on desktop) */}
+            {/* Tactile alive buttons */}
             <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
               <Link
                 to="/projects"
@@ -63,51 +64,63 @@ export const HomePage: React.FC = () => {
             <div className="pt-6 sm:pt-8 text-[10px] sm:text-xs font-mono tracking-wider text-neutral-500 uppercase px-2 text-balance">
               PRODUCT MANAGEMENT & SYSTEMS · SOFTWARE · AI & DATA
             </div>
-          </div>
+          </PullUpSection>
         </section>
 
-        {/* SECTION 2: SELECTED WORK */}
+        {/* SECTION 2: SELECTED WORK - Animatic Pull-Up Reveal */}
         <section className="py-14 sm:py-20 border-t border-[#171717]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
-                  PORTFOLIO EVIDENCE
+            <PullUpSection duration={700} distance={32}>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                    PORTFOLIO EVIDENCE
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1.5">
+                    Selected work
+                  </h2>
+                  <p className="text-sm sm:text-base text-neutral-300 mt-2 max-w-xl leading-relaxed">
+                    A selection of products, systems and software projects that show how I approach problems, make decisions and turn ideas into practical solutions.
+                  </p>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1.5">
-                  Selected work
-                </h2>
-                <p className="text-sm sm:text-base text-neutral-300 mt-2 max-w-xl leading-relaxed">
-                  A selection of products, systems and software projects that show how I approach problems, make decisions and turn ideas into practical solutions.
-                </p>
+
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-300 hover:text-white transition-colors self-start sm:self-auto py-1"
+                >
+                  <span>See all projects</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
+            </PullUpSection>
 
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-300 hover:text-white transition-colors self-start sm:self-auto py-1"
-              >
-                <span>See all projects</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* 4 Curated Projects Grid with Animated Pictures */}
+            {/* 4 Curated Projects Grid with Animatic Staggered Pull-Up */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {featuredProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {featuredProjects.map((project, idx) => (
+                <PullUpSection
+                  key={project.slug}
+                  delay={idx * 110}
+                  duration={750}
+                  distance={40}
+                  className="h-full"
+                >
+                  <ProjectCard project={project} />
+                </PullUpSection>
               ))}
             </div>
 
             {/* Bottom link to all work */}
-            <div className="mt-8 sm:mt-12 text-center sm:text-right">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 text-sm font-medium text-neutral-300 hover:text-white transition-colors group py-2"
-              >
-                <span>See all projects</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
+            <PullUpSection delay={150} duration={650} distance={20}>
+              <div className="mt-8 sm:mt-12 text-center sm:text-right">
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-neutral-300 hover:text-white transition-colors group py-2"
+                >
+                  <span>See all projects</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </PullUpSection>
           </div>
         </section>
 
@@ -117,7 +130,7 @@ export const HomePage: React.FC = () => {
         {/* SECTION 4: CONTACT & COLLABORATION INVITATION */}
         <section className="py-14 sm:py-20 border-t border-[#171717] bg-[#050505]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl space-y-4">
+            <PullUpSection duration={750} distance={36} className="max-w-2xl space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
                 START A CONVERSATION
               </div>
@@ -142,7 +155,7 @@ export const HomePage: React.FC = () => {
                   kosiamamchukwu@gmail.com
                 </a>
               </div>
-            </div>
+            </PullUpSection>
           </div>
         </section>
       </div>

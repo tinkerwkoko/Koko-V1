@@ -9,23 +9,13 @@ import { SkillsToolsPage } from './pages/SkillsToolsPage';
 import { EducationRecognitionPage } from './pages/EducationRecognitionPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-
-// Scroll to top on route change helper
-const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return null;
-};
+import { SmoothScroll } from './components/SmoothScroll';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-black text-white">
+      <SmoothScroll>
+        <div className="min-h-screen flex flex-col bg-black text-white">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -42,6 +32,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </SmoothScroll>
+  </BrowserRouter>
   );
 }
