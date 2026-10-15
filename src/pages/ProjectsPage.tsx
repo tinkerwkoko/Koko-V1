@@ -16,17 +16,11 @@ const filterOptions: FilterOption[] = [
 
 export const ProjectsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
-  const [searchQuery, setSearchQuery] = useState('');
 
   const filteredProjects = projectsData.filter((project) => {
-    const matchesCategory =
-      activeFilter === 'All' || project.categories.includes(activeFilter as ProjectCategory);
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    return (
+      activeFilter === 'All' || project.categories.includes(activeFilter as ProjectCategory)
+    );
   });
 
   return (
@@ -47,13 +41,13 @@ export const ProjectsPage: React.FC = () => {
           </div>
         </PullUpSection>
 
-        {/* Filter Navigation Bar */}
+        {/* Filter Navigation Bar - Centered */}
         <PullUpSection delay={100} duration={700} distance={24}>
-          <div className="mt-8 sm:mt-12 pb-4 border-b border-[#1C1C1C] flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+          <div className="mt-8 sm:mt-12 pb-4 border-b border-[#1C1C1C] flex justify-center">
             <div
               role="tablist"
               aria-label="Filter projects by discipline"
-              className="flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-1"
+              className="flex items-center justify-center gap-5 sm:gap-8 md:gap-10 overflow-x-auto no-scrollbar py-1"
             >
               {filterOptions.map((filter) => {
                 const isActive = activeFilter === filter;
@@ -63,7 +57,7 @@ export const ProjectsPage: React.FC = () => {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter)}
-                    className={`relative pb-2 text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 cursor-pointer ${
+                    className={`relative pb-2 text-sm sm:text-base whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-2 cursor-pointer ${
                       isActive
                         ? 'text-white font-semibold'
                         : 'text-neutral-400 hover:text-white'
@@ -80,29 +74,8 @@ export const ProjectsPage: React.FC = () => {
                 );
               })}
             </div>
-
-            {/* Quick search input */}
-            <div className="w-full md:w-64">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects..."
-                className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] border border-[#222222] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-400"
-              />
-            </div>
           </div>
         </PullUpSection>
-
-        {/* Project Results Count */}
-        <div className="mt-6 flex items-center justify-between text-xs font-mono text-neutral-400">
-          <span>
-            Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
-          </span>
-          {activeFilter !== 'All' && (
-            <span>Filtered by: {activeFilter}</span>
-          )}
-        </div>
 
         {/* Projects Grid with Staggered Animatic Pull-Up */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -125,10 +98,7 @@ export const ProjectsPage: React.FC = () => {
               No projects matched your criteria.
             </p>
             <button
-              onClick={() => {
-                setActiveFilter('All');
-                setSearchQuery('');
-              }}
+              onClick={() => setActiveFilter('All')}
               className="mt-3 text-xs text-white underline underline-offset-4 cursor-pointer"
             >
               Reset filters

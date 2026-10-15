@@ -24,7 +24,7 @@ html, body {
   background-color: #000000;
   color: #FFFFFF;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Custom scrollbar for deep rich black aesthetic */

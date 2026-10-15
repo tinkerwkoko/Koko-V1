@@ -9,9 +9,10 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
+      setScrolled(window.scrollY > 10);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -38,10 +39,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full backdrop-blur-md transition-colors duration-200 ${
         scrolled
-          ? 'bg-black/95 border-b border-[#1A1A1A]'
-          : 'bg-black border-b border-[#141414]'
+          ? 'bg-black/95 border-b border-[#222222] shadow-sm shadow-black/80'
+          : 'bg-black/85 border-b border-[#141414]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">

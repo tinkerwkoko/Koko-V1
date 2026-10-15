@@ -63,9 +63,6 @@ export const SkillsToolsPage: React.FC = () => {
     })
     .filter((cat) => cat.tools.length > 0);
 
-  const totalSkillsCount = skillsCategories.reduce((acc, c) => acc + c.skills.length, 0);
-  const totalToolsCount = toolsCategories.reduce((acc, c) => acc + c.tools.length, 0);
-
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -122,7 +119,7 @@ export const SkillsToolsPage: React.FC = () => {
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                <span>Skills ({totalSkillsCount})</span>
+                <span>Skills</span>
                 {viewMode === 'skills' && (
                   <span
                     aria-hidden="true"
@@ -141,7 +138,7 @@ export const SkillsToolsPage: React.FC = () => {
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                <span>Tools & Technologies ({totalToolsCount})</span>
+                <span>Tools & Technologies</span>
                 {viewMode === 'tools' && (
                   <span
                     aria-hidden="true"
@@ -194,9 +191,6 @@ export const SkillsToolsPage: React.FC = () => {
                     Skills — What I can do
                   </h2>
                 </div>
-                <span className="text-xs font-mono text-neutral-400">
-                  {filteredSkillsCategories.reduce((acc, c) => acc + c.skills.length, 0)} capabilities
-                </span>
               </div>
             </PullUpSection>
 
@@ -222,9 +216,6 @@ export const SkillsToolsPage: React.FC = () => {
                             <h3 className="text-base sm:text-lg font-semibold text-white">
                               {category.name}
                             </h3>
-                            <span className="text-xs font-mono text-neutral-400 tabular-nums">
-                              ({category.skills.length})
-                            </span>
                           </div>
                           <p className="text-xs sm:text-sm text-neutral-400">
                             {category.description}
@@ -280,9 +271,6 @@ export const SkillsToolsPage: React.FC = () => {
                     Tools & Technologies — What I use
                   </h2>
                 </div>
-                <span className="text-xs font-mono text-neutral-400">
-                  {filteredToolsCategories.reduce((acc, c) => acc + c.tools.length, 0)} instruments
-                </span>
               </div>
             </PullUpSection>
 
@@ -308,9 +296,6 @@ export const SkillsToolsPage: React.FC = () => {
                             <h3 className="text-base sm:text-lg font-semibold text-white">
                               {category.name}
                             </h3>
-                            <span className="text-xs font-mono text-neutral-400 tabular-nums">
-                              ({category.tools.length})
-                            </span>
                           </div>
                           <p className="text-xs sm:text-sm text-neutral-400">
                             {category.description}
