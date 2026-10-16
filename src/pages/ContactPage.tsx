@@ -95,12 +95,27 @@ export const ContactPage: React.FC = () => {
         })
       });
 
-      const result = await response.json().catch(() => null);
+      const contentType = response.headers.get('content-type') || '';
+      let result: any = null;
+
+      if (contentType.includes('application/json')) {
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+      }
 
       if (!response.ok || !result?.success) {
-        const failureMessage =
-          result?.error ||
-          `Submission failed (${response.status}). Please try again or reach out via email directly.`;
+        let failureMessage = result?.error;
+        if (!failureMessage) {
+          if (contentType.includes('text/html') || response.status === 200) {
+            failureMessage =
+              'The server returned a webpage instead of an email confirmation. Please ensure your Vercel deployment has finished or reach out directly at kosiamamchukwu@gmail.com.';
+          } else {
+            failureMessage = `Submission failed (${response.status}). Please try again or reach out via email directly.`;
+          }
+        }
         setError(failureMessage);
         return;
       }
