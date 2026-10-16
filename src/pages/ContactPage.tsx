@@ -21,8 +21,17 @@ export const ContactPage: React.FC = () => {
     message: ''
   });
 
+  // Honeypot field for bot spam prevention
+  const [honeypot, setHoneypot] = useState('');
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedPayload, setSubmittedPayload] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
 
@@ -40,13 +49,30 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError('Please fill in all required fields.');
+
+    // Client-side quick validations
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanSubject = formData.subject.trim();
+    const cleanMessage = formData.message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      setError('Please fill in all required fields (Name, Email, Message).');
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    if (cleanName.length < 2) {
+      setError('Please enter a valid name (at least 2 characters).');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setError('Please enter a valid email address.');
+      return;
+    }
+
+    if (cleanMessage.length < 10) {
+      setError('Please provide a slightly more descriptive message (at least 10 characters).');
       return;
     }
 
@@ -54,31 +80,46 @@ export const ContactPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Live email submission via FormSubmit to kosiamamchukwu@gmail.com
-      const response = await fetch('https://formsubmit.co/ajax/kosiamamchukwu@gmail.com', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          _replyto: formData.email,
-          subject: formData.subject || `Inquiry from ${formData.name} via Portfolio`,
-          _subject: `New Portfolio Message: ${formData.subject || formData.name}`,
-          message: formData.message,
-          _captcha: 'false',
-          _template: 'table'
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+          website: honeypot // Spam honeypot
         })
       });
 
-      await response.json().catch(() => null);
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        const failureMessage =
+          result?.error ||
+          `Submission failed (${response.status}). Please try again or reach out via email directly.`;
+        setError(failureMessage);
+        return;
+      }
+
+      // Success: store payload snapshot for confirmation screen and clear inputs
+      setSubmittedPayload({
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMessage
+      });
       setSubmitted(true);
-    } catch (err) {
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setHoneypot('');
+    } catch (err: any) {
       console.error('Contact submission error:', err);
-      // Fallback
-      setSubmitted(true);
+      setError(
+        'Unable to connect to the email delivery service. Please check your internet connection or email directly at kosiamamchukwu@gmail.com.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -187,68 +228,72 @@ export const ContactPage: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="w-6 h-6 text-white shrink-0" />
                       <h3 className="text-base font-semibold text-white">
-                        Message Dispatched
+                        Message Dispatched via Resend
                       </h3>
                     </div>
 
                     <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                      Thank you, <span className="text-white font-medium">{formData.name}</span>! Your message has been routed to <span className="text-white font-mono">kosiamamchukwu@gmail.com</span>.
+                      Thank you, <span className="text-white font-medium">{submittedPayload.name}</span>. Your message has been delivered to Kosi Amamchukwu's personal inbox. An automated confirmation was also dispatched to <span className="text-white font-mono">{submittedPayload.email}</span>.
                     </p>
-
-                    {/* Notice for first-time FormSubmit email activation */}
-                    <div className="p-4 bg-[#141414] border border-[#2B2B2B] rounded text-xs space-y-2">
-                      <div className="flex items-start gap-2 text-white font-medium">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-neutral-300" />
-                        <span>First-time Email Activation Note:</span>
-                      </div>
-                      <p className="text-neutral-300 leading-relaxed pl-6">
-                        If you are testing this inbox for the first time, FormSubmit sends a one-time <strong className="text-white">"Activate Form"</strong> confirmation to <span className="text-white font-mono">kosiamamchukwu@gmail.com</span> (check your Spam/Updates folder if not in primary). Clicking that verification link activates instant delivery for all inquiries.
-                      </p>
-                    </div>
 
                     <div className="p-4 bg-[#121212] border border-[#1C1C1C] rounded text-xs text-neutral-300 space-y-1.5 font-mono">
                       <div>
-                        <span className="text-neutral-500">From:</span> {formData.name} ({formData.email})
+                        <span className="text-neutral-500">From:</span> {submittedPayload.name} ({submittedPayload.email})
                       </div>
-                      {formData.subject && (
+                      {submittedPayload.subject && (
                         <div>
-                          <span className="text-neutral-500">Subject:</span> {formData.subject}
+                          <span className="text-neutral-500">Subject:</span> {submittedPayload.subject}
                         </div>
                       )}
-                      <div className="pt-2 border-t border-[#1C1C1C] text-neutral-400 font-sans whitespace-pre-wrap">
-                        "{formData.message}"
+                      <div className="pt-2 border-t border-[#1C1C1C] text-neutral-300 font-sans whitespace-pre-wrap">
+                        "{submittedPayload.message}"
                       </div>
                     </div>
 
-                    {/* Instant direct backup sending via email client */}
                     <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                      <a
-                        href={getMailtoUrl()}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-black bg-white hover:bg-neutral-200 active:scale-[0.98] rounded transition-all cursor-pointer shadow-sm text-center"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Also Send via Your Email Client</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-
                       <button
                         onClick={() => {
                           setSubmitted(false);
-                          setFormData({ name: '', email: '', subject: '', message: '' });
+                          setError('');
                         }}
-                        className="text-xs font-mono text-neutral-400 hover:text-white underline underline-offset-4 cursor-pointer py-2 text-center"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-black bg-white hover:bg-neutral-200 active:scale-[0.98] rounded transition-all cursor-pointer shadow-sm text-center"
                       >
-                        Send another message
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Send Another Message</span>
                       </button>
+
+                      <a
+                        href={`mailto:kosiamamchukwu@gmail.com?subject=${encodeURIComponent(
+                          `Follow up: ${submittedPayload.subject || 'Portfolio Inquiry'}`
+                        )}`}
+                        className="text-xs font-mono text-neutral-400 hover:text-white underline underline-offset-4 cursor-pointer py-2 text-center inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>Direct mail backup</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                     {error && (
-                      <div className="p-3 bg-neutral-900 border border-neutral-700 rounded text-xs text-white">
-                        {error}
+                      <div className="p-3.5 bg-[#140D0D] border border-red-900/60 rounded text-xs text-red-200 flex items-start gap-2.5">
+                        <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{error}</span>
                       </div>
                     )}
+
+                    {/* Hidden Honeypot Anti-Spam Field */}
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website (Leave empty)</label>
+                      <input
+                        id="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
@@ -263,7 +308,8 @@ export const ContactPage: React.FC = () => {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Alex Morgan"
-                          className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50"
+                          maxLength={100}
+                          className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50 transition-colors"
                         />
                       </div>
 
@@ -279,7 +325,8 @@ export const ContactPage: React.FC = () => {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="e.g. alex@company.com"
-                          className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50"
+                          maxLength={100}
+                          className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50 transition-colors"
                         />
                       </div>
                     </div>
@@ -295,14 +342,20 @@ export const ContactPage: React.FC = () => {
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         placeholder="e.g. Product Collaboration / Role Opportunity"
-                        className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50"
+                        maxLength={200}
+                        className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white disabled:opacity-50 transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="message" className="text-xs font-mono text-neutral-400 block">
-                        Message *
-                      </label>
+                      <div className="flex items-center justify-between">
+                        <label htmlFor="message" className="text-xs font-mono text-neutral-400 block">
+                          Message *
+                        </label>
+                        <span className="text-[10px] font-mono text-neutral-500">
+                          {formData.message.length} / 5000
+                        </span>
+                      </div>
                       <textarea
                         id="message"
                         rows={5}
@@ -311,7 +364,8 @@ export const ContactPage: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Describe what you are working on or how I can help..."
-                        className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white resize-y disabled:opacity-50"
+                        maxLength={5000}
+                        className="w-full px-3 py-2 text-xs bg-[#121212] border border-[#242424] rounded text-white placeholder-neutral-500 focus:outline-none focus:border-white resize-y disabled:opacity-50 transition-colors"
                       />
                     </div>
 
@@ -325,7 +379,7 @@ export const ContactPage: React.FC = () => {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>Sending message...</span>
+                            <span>Dispatching message via Resend...</span>
                           </>
                         ) : (
                           <>
