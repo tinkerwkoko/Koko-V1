@@ -2,123 +2,133 @@ import { Project } from '../types';
 
 export const projectsData: Project[] = [
   {
+    slug: 'skillsift',
+    title: 'SkillSift',
+    category: 'Product Management · Verified Talent Pipeline',
+    categories: ['PM'],
+    status: 'In development',
+    summary:
+      'A verified talent pipeline for early-career African professionals, featuring 3-stage AI evaluations, composite scoring, entity-relationship schemas, and role-specific onboarding.',
+    role: 'Technical Product Manager',
+    timeframe: '2024 – 2026',
+    featured: true,
+    coverImage: '/src/assets/images/credlane_platform_1791896935442.jpg',
+    accentVisual: 'workflow',
+    liveUrl: 'https://skillsift.online',
+    problem:
+      'African early-career talent faces steep friction demonstrating verified competencies to remote employers, while hiring teams sift through noisy, unvetted candidate pools without reliable technical benchmarks.',
+    approach: [
+      'Authored and maintained MVP PRD, FRD, and TRD (latest recorded PRD v1.1), defining end-to-end specifications for Authentication, Talent Onboarding, Employer Onboarding, and the Talent Dashboard.',
+      'Maintained and reviewed a versioned entity-relationship schema, bridging user flows, Figma designs, relational database models, and backend dependencies.',
+      'Specified authentication and session-management requirements involving PostgreSQL, TypeORM, Argon2 password hashing with unique salts, JWT with refresh-token rotation, httpOnly cookies, CORS, Google/LinkedIn OAuth, and Resend email delivery.',
+      'Designed the three-stage assessment journey: (1) Get to Know Me, (2) Skill Evaluation, and (3) Timed Main Assessment with automated proctoring rules (tab switching, copy-paste, and focus-loss violation thresholds triggering auto-submission).',
+      'Converted product requirements into screen-specific tickets across design, frontend, and backend, coordinating implementation with a 7-developer frontend squad and cross-functional teams in ClickUp.',
+      'Embedded QA into build milestones, testing staging builds across talent and employer journeys, identifying and documenting discrepancies against Figma and specifications.',
+      'Diagnosed and resolved a scoring engine miscalibration during QA, restoring accurate composite scores, employability tier calculations, and the 14-day retake gate.',
+      'Conducted structured competitive teardowns of Haystack across talent/employer journeys (trust signals vs. fit signals) and prepared go-to-market materials including target employer lists.'
+    ],
+    decisions: [
+      'Separated the early proof-of-concept stages (formerly explored as SkillBridge and CredLane) into the unified, production-bound SkillSift architecture.',
+      'Enforced strict proctoring violation gates with automatic submission after maximum violations to preserve assessment integrity.',
+      'Specified role-specific login routing ensuring candidate tracks dynamically follow the initial landing page CTA.',
+      'Tied candidate visibility in employer discovery dashboards directly to composite score thresholds and verified employability tiers.'
+    ],
+    solution:
+      'A verified talent pipeline platform featuring multi-stage technical assessments, proctored testing controls, calibrated scoring rubrics, role-specific onboarding, and recruiter talent discovery dashboards.',
+    evidence: [
+      { label: 'Technical Specs', description: 'PRD v1.1, FRD, TRD, and Entity-Relationship Schema with TypeORM/PostgreSQL definitions' },
+      { label: 'Engineering Tickets', description: '114+ structured tickets across ClickUp with Gherkin acceptance criteria across 7 frontend devs' },
+      { label: 'QA & Scoring Fix', description: 'Diagnosed and verified resolution of assessment-scoring engine miscalibration in staging' }
+    ],
+    outcomes: [
+      'Delivered full specification and schema blueprint with source-of-truth discipline, eliminating specification drift.',
+      'Fixed scoring calibration issue ahead of final launch preparation.',
+      'Created structured go-to-market strategy including 20 target employers and warm-introduction mapping.'
+    ],
+    reflections:
+      'Managing versioned schemas alongside 114+ tickets proved that rigorous specification discipline is what prevents scope drift when coordinating multi-developer squads.',
+    caseStudyUrl: '/projects/skillsift'
+  },
+  {
     slug: 'storytime-for-kids',
     title: 'StoryTime for Kids',
     category: 'Product Management · Mobile Product',
     categories: ['PM', 'Software Dev'],
     status: 'Live product',
     summary:
-      "A children's literacy product taken from product definition through mobile app launch, with ongoing work on feedback and iteration.",
+      "A children's reading mobile application taken from product definition through cross-platform iOS and Android store delivery across a 60+ contributor organisation.",
     role: 'Lead Product Manager',
     timeframe: '2024 – Present',
     featured: true,
     coverImage: '/src/assets/images/storytime_kids_app_1791896935369.jpg',
     accentVisual: 'interface',
     problem:
-      'Parents and early educators in diverse markets lacked an engaging, culturally resonant mobile reading experience that balances guided interactive storytelling with offline accessibility and minimal screen fatigue.',
+      'Parents and early educators needed an engaging, culturally resonant mobile reading library for children aged 1–12 with guided audio narration, offline accessibility, and child-safe controls.',
     approach: [
-      'Conducted user interviews with 24 parents and educators to identify key pain points around screen-time guilt and reading engagement.',
-      'Authored comprehensive Product Requirements Documents (PRDs) detailing core reading mechanics, audio narration sync, and child-safe interface parameters.',
-      'Led sprint ceremonies across design, frontend mobile, and backend engineering to ensure continuous alignment.',
-      'Executed API validation and end-to-end regression testing across iOS and Android release candidates.',
-      'Coordinated the App Store and Google Play compliance review and production deployment pipelines.'
+      'Owned cross-functional delivery across a 60+ contributor organisation spanning mobile, frontend, backend, QA, DevOps, data, marketing, and operations.',
+      'Defined user flows, MVP scope, product requirements, business rules, and acceptance criteria.',
+      'Translated requirements into engineering tickets and collaborated directly with engineers on API contracts and backend readiness.',
+      'Conducted design-to-build reviews against Figma, identifying UX gaps and implementation discrepancies.',
+      'Coordinated cross-platform QA, regression testing, defect triage, and release validation across iOS and Android.',
+      'Introduced Jira to improve delivery visibility, ownership, dependencies, and sprint tracking.',
+      'Supported Google Play and Apple App Store submissions, marketing copy, landing-page reviews, and automated feedback pipelines.',
+      'Produced a technical SEO audit and implementation guide to support product discoverability.'
     ],
     decisions: [
-      'Prioritized offline-first story caching over real-time server streams to serve low-bandwidth and travelling households.',
-      'Implemented parental controls as a transparent hurdle rather than complex PIN setups to minimise barrier-to-entry while protecting in-app settings.',
-      'Structured iterative release flags allowing phased rollout of bilingual audio narrations.'
+      'Structured a clear commercial model: a free entry tier with 10 books and one free voice option, with paid subscriptions for the full library and additional voice features.',
+      'Prioritized offline-first story caching over continuous server streaming to serve low-bandwidth households.',
+      'Enforced strict child-safety boundaries and transparent parental controls to meet Google Play and App Store review requirements.'
     ],
     solution:
-      'A cross-platform mobile application combining rich audio-visual children’s narratives with offline comprehension milestones, built with accessibility-first design and parental monitoring.',
+      'A cross-platform mobile reading application combining rich children’s narratives, audio narration sync, offline reading milestones, and parental monitoring, built with React Native, Next.js SSR, and Sanity.',
     evidence: [
-      { label: 'Artifact', description: 'Comprehensive PRD with user flows, API specs, and edge-case error taxonomies' },
-      { label: 'Release Platforms', description: 'Published on Google Play Store and Apple App Store' },
-      { label: 'Quality Assurance', description: 'Validated test matrices covering 18 screen densities and offline states' }
+      { label: 'Artifact', description: 'Comprehensive PRD, user flows, API specs, and technical SEO audit guide' },
+      { label: 'Cross-Platform QA', description: 'Regression testing matrices covering iOS and Android builds' },
+      { label: 'Release Platforms', description: 'Published on Google Play Store and Apple App Store' }
     ],
     outcomes: [
-      'Successfully launched on both primary mobile app marketplaces.',
-      'Established a continuous user feedback loop driving bi-weekly patch iterations.',
-      'Maintained 99.4% crash-free session rate across initial release cycles.'
+      'Successfully deployed across both major mobile app marketplaces.',
+      'Coordinated delivery across a 60+ person multi-disciplinary team.',
+      'Established continuous user feedback loops driving regular patch cycles.'
     ],
     reflections:
-      'Navigating app store review guidelines for child-directed products reinforced the importance of unambiguous privacy configurations and resilient offline fallbacks from Day 1.',
+      'Navigating app store review guidelines for child-directed products reinforced that privacy configurations, COPPA compliance, and offline fallbacks must be designed into the product from Day 1.',
     caseStudyUrl: '/projects/storytime-for-kids'
   },
   {
-    slug: 'credlane',
-    title: 'CredLane / SkillBridge',
-    category: 'Product Management · Platform',
-    categories: ['PM'],
-    status: 'Case study',
-    summary:
-      'A two-sided talent platform connecting assessed African professionals with employers, with product definition covering assessment flows, onboarding and platform requirements.',
-    role: 'Product Manager',
-    timeframe: '2024 – 2025',
-    featured: true,
-    coverImage: '/src/assets/images/credlane_platform_1791896935442.jpg',
-    accentVisual: 'workflow',
-    problem:
-      'African talent faces high friction demonstrating verified competencies to remote international employers, while hiring teams struggle with noisy, unvalidated candidate pools.',
-    approach: [
-      'Scoped dual-sided user personas: vetted candidates seeking credential visibility and hiring managers evaluating structured skill benchmarks.',
-      'Mapped out end-to-end candidate onboarding, automated skill challenge verification, and employer search pipelines.',
-      'Managed ticket breakdown across 11 core epics encompassing 114 engineering tickets with rigorous acceptance criteria.',
-      'Conducted technical handoff and weekly implementation reviews across frontend and backend squads.'
-    ],
-    decisions: [
-      'Separated the HNG i13 SkillBridge proof-of-concept case study from the subsequent modular CredLane production architecture.',
-      'Introduced standardized scorecard rubrics rather than binary pass/fail ratings to give employers granular visibility into problem-solving competencies.',
-      'Enforced automated email verification and profile completeness checkpoints prior to unlocking candidate matchmaking queues.'
-    ],
-    solution:
-      'A structured talent platform featuring competency-based onboarding, portfolio reviews, candidate scoring rubrics, and employer screening dashboards.',
-    evidence: [
-      { label: 'Engineering Scope', description: '114 engineering tickets structured across 11 epics with Gherkin acceptance criteria' },
-      { label: 'Product Architecture', description: 'Entity-relationship diagrams, API payload contracts, and candidate journey maps' },
-      { label: 'Documentation', description: 'Multi-stage PRD revisions covering onboarding, assessment rubrics, and employer discovery' }
-    ],
-    outcomes: [
-      'Delivered full specification blueprint for engineering squads without scope blockers.',
-      'Streamlined onboarding drop-off points through simplified two-step candidate verification.',
-      'Established repeatable rubric matrices for technical skill evaluation.'
-    ],
-    reflections:
-      'Managing a 114-ticket backlog underscored how precise acceptance criteria reduce cross-functional latency and prevent scope drift during rapid implementation phases.',
-    caseStudyUrl: '/projects/credlane'
-  },
-  {
     slug: 'ealing-council',
-    title: 'Ealing Council',
-    category: 'Business Analysis · Process Redesign',
+    title: 'UK Council Garage Asset Reconciliation',
+    category: 'Business Process Analysis · Asset Audit & Reconciliation',
     categories: ['BA'],
     status: 'Case study',
     summary:
-      'A garage asset management engagement focused on classification accuracy, reconciliation processes, operational ownership and repeatable controls.',
-    role: 'Lead Business Analyst',
-    timeframe: '2024',
+      'A consulting engagement at Ahonsi & Co. investigating a municipal portfolio of 1,900 garage assets, uncovering a 37% misclassification rate and restoring 4–5 years of missing visibility.',
+    role: 'Business Analyst / Business Process Analyst',
+    timeframe: '2024 – 2025',
     featured: true,
     coverImage: '/src/assets/images/ealing_asset_management_1791896935990.jpg',
     accentVisual: 'diagram',
     problem:
-      'In a portfolio of 1,900 municipal garage assets, 37% carried inaccurate status classifications (vacant, let, void, structural disrepair), causing lost rental revenues, customer disputes, and uncoordinated maintenance visits.',
+      'In a municipal portfolio of approximately 1,900 garage assets that lacked reliable visibility for 4 to 5 years, inconsistent records across Housing ERP and Finance ledgers led to lost rental income, tenant disputes, and uncoordinated contractor dispatches.',
     approach: [
-      'Conducted stakeholder interviews across Housing Management, Asset Strategy, and Municipal Finance teams.',
+      'Analysed stakeholder interviews, inter-departmental meetings, legacy spreadsheets, and operational records across Housing Management, Asset Strategy, and Municipal Finance.',
+      'Conducted rigorous spreadsheet-level and SQL-assisted record reconciliation, uncovering and evidencing an exact 37% misclassification rate (vacant, let, void, structural disrepair).',
       'Constructed As-Is process maps exposing broken handoffs between void inspections and billing ledger updates.',
-      'Authored a comprehensive Business Requirements Document (BRD) and standard operating procedures (SOPs).',
-      'Formulated a cross-departmental RACI matrix establishing unambiguous operational ownership for physical site audits and system record updates.',
-      'Designed a reconciliation protocol to cross-reference physical garage conditions against Council Tax and Housing ERP records.'
+      'Authored an enterprise Business Requirements Document (BRD), field inspection SOPs, and future-state To-Be process maps.',
+      'Formulated a cross-departmental RACI governance matrix establishing unambiguous operational ownership for physical site audits and ERP record synchronisations.',
+      'Designed a standardised reconciliation protocol and structured Excel database to cross-reference physical garage conditions against Council Tax and Housing ERP records.'
     ],
     decisions: [
       'Separated temporary physical holds from permanent voids to prevent units from lingering indefinitely in non-revenue states.',
-      'Recommended mandatory monthly reconciliations between finance ledgers and estate inspection logs.',
-      'Introduced standardized photo-verification checklists for field officers during site inspections.'
+      'Instituted mandatory monthly reconciliations between finance ledgers and estate inspection logs.',
+      'Introduced standardized photo-verification checklists for field officers during on-site inspections.'
     ],
     solution:
       'A restructured garage asset management governance framework with As-Is/To-Be BPMN process maps, clear RACI allocation, audit-ready SOPs, and automated reconciliation triggers.',
     evidence: [
-      { label: 'Baseline Audit', description: 'Identified 37% misclassification rate across 1,900 municipal garage units' },
-      { label: 'Process Deliverables', description: 'Complete As-Is & To-Be BPMN diagrams, RACI matrices, and audit-ready SOP documents' },
-      { label: 'Core Artifact', description: 'Enterprise Business Requirements Document (BRD) with traceability matrix' }
+      { label: 'Baseline Audit', description: 'Investigated 1,900-unit municipal garage portfolio; evidenced 37% misclassification rate' },
+      { label: 'Governance Artifacts', description: 'Complete As-Is & To-Be BPMN diagrams, RACI matrices, and audit-ready SOP documents' },
+      { label: 'Enterprise BRD', description: 'Business Requirements Document and reconciliation protocol restoring asset visibility after 4–5 years' }
     ],
     outcomes: [
       'Delivered complete operational roadmap eliminating orphaned asset handoffs.',
@@ -174,42 +184,44 @@ export const projectsData: Project[] = [
   {
     slug: 'pricex',
     title: 'PriceX',
-    category: 'Product Management · E-Commerce',
+    category: 'Technical Product Management · Offline-First Commerce',
     categories: ['PM'],
     status: 'Case study',
     summary:
-      'A merchant-focused product for the Nigerian market, with product requirements and technical documentation developed during a solo product management engagement.',
-    role: 'Solo Product Manager',
-    timeframe: '2024',
-    featured: false,
+      'An e-commerce product designed around the practical realities of offline Nigerian merchants, with end-to-end PRD/FRD/TRD specs and an interactive working application prototype.',
+    role: 'Technical Product Manager',
+    timeframe: 'June – September 2026',
+    featured: true,
     accentVisual: 'workflow',
     problem:
-      'Informal and SME merchants in Nigeria face severe pricing instability due to rapid inflation and foreign exchange shifts, lacking real-time competitor price intelligence to adjust margins without losing customer volume.',
+      'Informal and offline SME merchants in Nigeria face severe price volatility, erratic power and network connectivity, and cumbersome catalog management. They lacked an inventory and pricing system adapted to local merchant workflows and seller-data protection requirements.',
     approach: [
-      'Conducted market discovery across 15 commercial merchants and retail vendors in Lagos.',
-      'Drafted end-to-end Product Requirements Document (PRD), Functional Requirements Document (FRD), and Technical Requirements Document (TRD).',
-      'Formulated API endpoint schemas and data ingestion specs for price updates and catalog imports.',
-      'Analyzed seller-data privacy concerns regarding competitive intelligence sharing to balance product value with merchant trust.'
+      'Served as sole Technical Product Manager, owning end-to-end product definition from discovery through to interactive application prototyping.',
+      'Personally built a working end-to-end application prototype with AI models to demonstrate real application behaviour.',
+      'Walked the client and engineering team through the working prototype to clarify interactive requirements, validate UX behaviour, and align on technical delivery.',
+      'Authored the complete product documentation suite: PRD, FRD, TRD, screen-by-screen specifications, design system guidelines, and REST API payload contracts.',
+      'Defined business rules and operating workflows for merchant onboarding, storefront operations, catalog management, inventory sync, order processing, and checkout.',
+      'Addressed seller-data protection considerations under Nigerian data compliance regulations, designing anonymized competitive pricing indices to protect merchant trust.'
     ],
     decisions: [
-      'Addressed seller-data privacy by designing anonymized aggregated price indexing rather than direct competitor disclosure.',
-      'Prioritized mobile-first web responsive workflows over heavy native apps to accommodate merchant device constraints.',
-      'Structured flexible pricing rules engine with automated threshold notifications.'
+      'Built a working end-to-end prototype rather than static wireframes to validate interaction ergonomics and offline state transitions directly with the client and developer.',
+      'Designed anonymized aggregated price indexing rather than direct vendor disclosure to protect seller privacy and foster platform trust.',
+      'Prioritized offline-resilient, mobile-web responsive workflows over heavy native downloads to match local merchant smartphone and connectivity constraints.'
     ],
     solution:
-      'An end-to-end merchant price management system featuring price tracking, margin calculators, inflation alerts, and competitor trend analysis.',
+      'A practical merchant price and inventory management platform featuring interactive prototype validation, comprehensive technical specifications, and offline-adapted workflows for Nigerian commercial retailers.',
     evidence: [
-      { label: 'Specifications', description: 'Complete PRD, FRD, TRD, and API contract specifications' },
-      { label: 'Design System', description: 'Tokenized component architecture and high-fidelity wireframes' },
-      { label: 'Privacy Analysis', description: 'Vendor data isolation and anonymized benchmark architecture' }
+      { label: 'Working Prototype', description: 'Interactive end-to-end application prototype built with AI models' },
+      { label: 'Technical Documentation', description: 'Comprehensive PRD, FRD, and TRD with API contracts, design system, and screen specifications' },
+      { label: 'Regulatory Analysis', description: 'Data protection and seller privacy frameworks aligned with Nigerian digital commerce realities' }
     ],
     outcomes: [
-      'Delivered enterprise-ready technical documentation package.',
-      'Resolved key seller-data privacy trade-offs through anonymized indexing models.',
-      'Established clear engineering roadmap for Nigerian retail market conditions.'
+      'Successfully aligned client and engineering teams around a proven interactive prototype.',
+      'Delivered implementation-ready specifications and data contracts ready for engineering build.',
+      'Established practical solutions for merchant trust and privacy in high-volatility retail environments.'
     ],
     reflections:
-      'In high-volatility economies, pricing tools must address trust and data sensitivity just as rigorously as algorithmic calculation accuracy.',
+      'Demonstrating product requirements through a working interactive prototype eliminates misinterpretation far faster than written specifications alone.',
     caseStudyUrl: '/projects/pricex'
   },
   {
@@ -293,108 +305,85 @@ export const projectsData: Project[] = [
   {
     slug: 'synaptra',
     title: 'Synaptra',
-    category: 'Product Management · Healthcare Concept',
+    category: 'Product Strategy · Proposed Healthcare Technology',
     categories: ['PM', 'AI & Data'],
-    status: 'Case study',
+    status: 'In development',
     summary:
-      'An independently developed product concept for a VR-based cognitive intervention platform for adults with Mild Cognitive Impairment.',
-    role: 'Product Concept Designer & Researcher',
-    timeframe: '2024',
+      'An early-stage proposed product concept for clinician-supported, personalised VR cognitive training for adults with mild cognitive impairment (MCI).',
+    role: 'Product Concept Designer & Strategist',
+    timeframe: '2025 – Present',
     featured: false,
     accentVisual: 'research',
     problem:
-      'Adults with Mild Cognitive Impairment (MCI) often struggle to maintain engagement with traditional 2D computer exercises, while clinical settings lack accessible immersive environments for ecological cognitive stimulation.',
+      'Adults with mild cognitive impairment (MCI) or subjective cognitive decline often struggle to sustain engagement with conventional 2D screen exercises, while clinicians lack accessible tools to monitor longitudinal cognitive trends using real-time behavioural signals.',
     approach: [
-      'Synthesized clinical literature on spatial navigation, working memory exercises, and neuroplasticity interventions in early-stage cognitive decline.',
-      'Formulated an immersive product concept utilizing Virtual Reality (VR) environments mimicking everyday tasks (grocery shopping, home navigation).',
-      'Designed adaptive difficulty algorithms to dynamically adjust task complexity based on real-time task latency and error rates.',
-      'Authored a product specifications document highlighting patient safety, caregiver dashboards, and motion-sickness mitigation.'
+      'Authored the initial concept PRD and investor pitch deck defining the product scope and clinical safety boundaries.',
+      'Conceptualised the Digital Neuro Fingerprint derived from behavioural signals: eye movement, hand dynamics, response latency, and error patterns.',
+      'Specified an adaptive 12-week cognitive training curriculum spanning episodic memory, executive function, processing speed, and visuospatial tasks.',
+      'Designed clinician portal workflows, including longitudinal tracking dashboards, simulator-sickness checks, automated pause controls, and clinician alert triggers.',
+      'Proposed a multi-tier technical architecture integrating Unity, Meta XR APIs, a Next.js clinician dashboard, PostgreSQL, and Python-based AI analytical services.',
+      'Designed automated 6-week and 12-week progress reporting for clinicians and caregivers.'
     ],
     decisions: [
-      'Maintained clear ethical boundaries: defined as a conceptual PRD without claiming clinical efficacy or diagnostic validity.',
-      'Designed simplified interaction mechanisms (gaze selection and single-gesture input) to eliminate complex controller barriers for elderly users.',
-      'Structured caregiver analytics to provide transparent longitudinal progress tracking without clinical jargon.'
+      'Maintained strict medical and ethical boundaries: explicitly framed as an early-stage product concept without making medical efficacy or diagnostic claims.',
+      'Selected Meta Quest 3 as the proposed default hardware reference to balance ecological immersion with consumer accessibility.',
+      'Prioritised safety fail-safes (simulator-sickness detection and mandatory pause controls) as primary functional requirements.'
     ],
     solution:
-      'A conceptual VR cognitive stimulation platform featuring ecologically valid everyday task scenarios, adaptive difficulty scaling, and caregiver progress reporting.',
+      'A structured product blueprint and technical specifications for an adaptive mixed-reality cognitive training platform paired with a clinician monitoring portal.',
     evidence: [
-      { label: 'Specification', description: 'Concept PRD with user profiles, safety constraints, and session protocols' },
-      { label: 'Literature Synthesis', description: 'Analysis of 14 clinical studies on VR immersion in MCI rehabilitation' },
-      { label: 'System Architecture', description: 'Session telemetry pipeline and adaptive difficulty state diagram' }
+      { label: 'Concept PRD', description: 'Product Requirements Document covering safety boundaries, telemetry, and 12-week protocols' },
+      { label: 'Pitch Deck', description: 'Investor narrative detailing clinical problem, proposed architecture, and go-to-market milestones' },
+      { label: 'System Architecture', description: 'Proposed telemetry ingestion pipeline connecting Meta XR APIs to PostgreSQL and Next.js portal' }
     ],
     outcomes: [
-      'Produced an exhaustive, ethical product blueprint for accessible cognitive intervention.',
-      'Demonstrated rigorous domain research and translation into actionable product requirements.'
+      'Delivered a comprehensive conceptual blueprint and investor-ready product narrative.',
+      'Structured technical feasibility roadmap accounting for mixed-reality hardware and clinical monitoring requirements.'
     ],
     reflections:
-      'Designing for vulnerable demographics demands humble constraints: safety, cognitive load, and human dignity must guide every technical parameter.',
+      'Designing products for vulnerable demographics requires absolute discipline regarding claims: patient safety, ethical boundaries, and technical humility must lead product definition.',
     caseStudyUrl: '/projects/synaptra'
   },
   {
     slug: 'energyiq',
     title: 'EnergyIQ',
-    category: 'Product Assessment · Presentation',
+    category: 'Technical Product Management · CleanTech',
     categories: ['PM'],
-    status: 'Presentation',
+    status: 'In development',
     summary:
-      'A presentation-based product assessment evaluating smart energy optimization, user incentives, and grid consumption management.',
-    role: 'Product Strategist (Assessment)',
-    timeframe: '2024',
+      'A solar energy monitoring platform for Nigerian SMEs, pivoted from pure software to a hybrid hardware-and-software architecture following hands-on field research.',
+    role: 'Technical Product Manager',
+    timeframe: '2025 – 2026',
     featured: false,
     accentVisual: 'interface',
     problem:
-      'Domestic energy consumers face volatile utility tariffs but lack actionable, automated recommendations to shift heavy consumption loads away from peak pricing windows.',
+      'Nigerian small-and-medium businesses operating on solar installations struggle to understand power generation, battery health, and estimated naira savings, leading to unpredicted downtime and poor energy budgeting.',
     approach: [
-      'Investigated consumer behavioral economics regarding energy conservation and dynamic tariff adoption.',
-      'Synthesized market benchmark data comparing smart meter platforms and automated load balancing.',
-      'Constructed a persuasive deck detailing product strategy, consumer value proposition, and technical architecture.',
-      'Delivered an interactive assessment presentation defending product positioning, unit economics, and rollout phases.'
+      'Conducted field discovery interviews with 11 commercial users across active solar installations in Nigeria.',
+      'Identified a critical compatibility gap: existing inverters in use lacked standardised cloud APIs, rendering the original pure-software monitoring approach unworkable.',
+      'Challenged the initial technical assumptions and proposed an adopted hybrid hardware-and-software telemetry approach.',
+      'Authored product requirements covering generation monitoring, battery state-of-charge, estimated naira savings, and real-time WhatsApp anomaly alerts.',
+      'Specified requirements for a conversational voice and text assistant delivering updates in both English and Nigerian Pidgin.',
+      'Guided the product through functional specification and MVP development (public launch pending).'
     ],
     decisions: [
-      'Argued for automated smart-plug scheduling rather than manual notifications to overcome consumer inertia.',
-      'Structured gamified community savings benchmarks to drive sustained weekly engagement.'
+      'Challenged and revised the technical approach based on user field evidence, saving significant development cycles on an incompatible pure-software build.',
+      'Prioritised WhatsApp notifications and Pidgin language support to match the actual daily communications habits of Nigerian SME business owners.',
+      'Designed transparent naira cost-savings calculators to translate complex kilowatt-hour metrics into direct business value.'
     ],
     solution:
-      'An end-to-end strategic presentation outlining a smart energy management application that automates load shifting, provides actionable savings forecasts, and integrates with smart home protocols.',
+      'A practical solar intelligence experience translating complex solar telemetry into real-time naira savings, battery health metrics, and automated alerts.',
     evidence: [
-      { label: 'Deck Artifact', description: 'Comprehensive strategic presentation deck with unit economic models' },
-      { label: 'Evaluation', description: 'Assessed by senior product panel on strategic clarity and technical feasibility' }
-    ],
-    slides: [
-      {
-        title: '01. The Problem: The Peak Consumption Paradox',
-        notes: 'High domestic tariffs collide with zero transparency into appliance-level draw during peak grid hours.',
-        bullets: [
-          '82% of households cannot identify which appliance drives peak billing surges.',
-          'Static push notifications fail: 71% of users ignore manual conservation prompts.',
-          'Dynamic tariffs create consumer anxiety rather than proactive shifting without automation.'
-        ]
-      },
-      {
-        title: '02. Solution Architecture: Automated Load Shifting',
-        notes: 'Connecting smart meter API streams with automated IoT appliance controls.',
-        bullets: [
-          'Direct integration with smart meter telemetry via open energy APIs.',
-          'Rule-based background scheduling for high-draw devices (EV chargers, laundry, thermal storage).',
-          'Autonomous shifting saves up to £240/yr without requiring daily active intervention.'
-        ]
-      },
-      {
-        title: '03. Go-To-Market & Unit Economics',
-        notes: 'Dual revenue model: freemium energy analytics paired with utility demand-response partnerships.',
-        bullets: [
-          'Utility partnership subsidizes hardware adoption in exchange for grid balancing capacity.',
-          'B2C tier offers predictive bill forecasting and multi-tariff switching optimization.',
-          'Projected payback period: 4.2 months per active household.'
-        ]
-      }
+      { label: 'Discovery Research', description: 'Field research synthesis across 11 commercial solar installations identifying hardware compatibility constraints' },
+      { label: 'Product Specifications', description: 'MVP PRD covering telemetry ingestion, WhatsApp integration, and Pidgin conversational assistant' },
+      { label: 'Architecture Pivot', description: 'Defended and documented adoption of hybrid hardware-software architecture' }
     ],
     outcomes: [
-      'Received outstanding marks on strategic analysis and systematic breakdown of adoption friction.',
-      'Defended technical edge cases during rigorous cross-examination by assessment panelists.'
+      'Successfully advanced product through MVP development phases.',
+      'De-risked technical approach by aligning monitoring architecture with actual hardware realities in the Nigerian market.'
     ],
     reflections:
-      'Presentation assessments test clarity of thought under scrutiny: strong arguments rest on verifiable user behavioral realities rather than wishful assumptions.',
+      'The most valuable product decision is often challenging an assumption before building it: discovery research revealed hardware constraints that saved months of misdirected engineering.',
     caseStudyUrl: '/projects/energyiq'
   },
   {
@@ -580,38 +569,45 @@ export const projectsData: Project[] = [
   {
     slug: 'table4thirteen',
     title: 'Table4Thirteen',
-    category: 'Business Analysis · Operations',
-    categories: ['BA', 'PM'],
+    category: 'Product & Project Management · Luxury Social Club',
+    categories: ['PM', 'BA'],
     status: 'Case study',
     summary:
-      'Operational and business process design for a private dining and culinary venture, structuring client intake, menu customization, and vendor coordination.',
-    role: 'Operations & Process Consultant',
-    timeframe: '2024 – 2025',
+      'Product and operational project execution from ideation through launch for an invitation-only dining and founder networking club built around a signature 13-seat format.',
+    role: 'Product Manager & Project Manager',
+    timeframe: 'December 2024 – May 2025',
     featured: false,
     accentVisual: 'workflow',
     problem:
-      'Bespoke culinary dining experiences faced operational friction scaling personalized client inquiries into confirmed bookings, leading to communication delays and inventory discrepancies.',
+      'Launching an invitation-only luxury dining and networking club across international cities required translating an experiential 13-seat concept (12 invited guests and one symbolic open seat) into reliable operating workflows, bespoke member intake, and cross-border vendor execution.',
     approach: [
-      'Analyzed client enquiry touchpoints and designed an automated qualification workflow.',
-      'Structured standardized dietary requirement intake sheets and chef inventory prep protocols.',
-      'Implemented centralized booking and invoicing workflows linking deposit confirmations to supplier orders.'
+      'Translated the luxury dining and networking concept into comprehensive product requirements, website specifications, launch roadmaps, and repeatable operational workflows.',
+      'Recruited and managed web developers building the brand website and member intake workflows.',
+      'Recruited and coordinated creative contributors, including videographers, photographers, and content creators.',
+      'Authored operational playbooks, standard operating procedures (SOPs), tracking systems, and repeatable event execution protocols.',
+      'Coordinated multi-city vendor logistics, event staging, creative assets, and stakeholders across Nigeria, London, and Manchester.',
+      'Supported business development, research, partnership alignment, pitch decks, and fundraising coordination.'
     ],
     decisions: [
-      'Replaced ad-hoc messaging with structured booking intake forms capturing dietary restrictions upfront.',
-      'Established strict 72-hour supplier commitment cutoffs to eliminate food waste and protect profit margins.'
+      'Standardised member intake workflows upfront to qualify guests, capture dietary restrictions, and structure booking confirmations.',
+      'Established modular operating playbooks allowing repeatable event execution across different cities (Lagos, London, Manchester) with distributed creative and culinary vendors.'
     ],
     solution:
-      'An end-to-end operational framework with standard operating procedures, intake automation, supplier scheduling, and financial reconciliations.',
+      'An end-to-end product and operational framework integrating member intake, event execution playbooks, international vendor management, and business development tracking.',
     evidence: [
-      { label: 'Operating Manual', description: 'Standard Operating Procedures (SOP) covering client intake to post-event teardown' },
-      { label: 'Intake Automation', description: 'Digital intake workflows with allergen verification rules' }
+      { label: 'Operational Playbook', description: 'Comprehensive SOPs and tracking systems for event staging, guest curation, and vendor management' },
+      { label: 'Product Specifications', description: 'Functional specifications for club web platform and member intake workflows' },
+      { label: 'Cross-Border Operations', description: 'Vendor coordination across Nigeria, London, and Manchester' }
     ],
     outcomes: [
-      'Streamlined booking confirmation turnaround from 48 hours to under 6 hours.',
-      'Eliminated inventory variance and meal day-of surprises through mandatory intake verifications.'
+      'Coordinated 12 curated dining and networking events across international locations.',
+      'Generated more than 180 qualified member leads.',
+      'Contributed to a 28% booking rate on curated club events.',
+      'Built and coordinated an active network of 15+ vendors and creative professionals.',
+      'Supported a £5,000 seed raise for early platform and experience expansion.'
     ],
     reflections:
-      'Operational excellence in hospitality transforms creative passion into a repeatable, sustainable business.',
+      'Translating an experience-led business concept into a functioning business requires obsessive operational discipline: SOPs and clear vendor governance transform bespoke moments into repeatable systems.',
     caseStudyUrl: '/projects/table4thirteen'
   },
   {
@@ -838,8 +834,9 @@ export const projectsData: Project[] = [
 ];
 
 export const featuredProjectSlugs = [
+  'skillsift',
+  'pricex',
   'storytime-for-kids',
-  'credlane',
-  'ealing-council',
-  'toodles'
+  'ealing-council'
 ];
+

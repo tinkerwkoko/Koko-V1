@@ -119,3 +119,26 @@ export interface TrajectoryMilestone {
   summary: string;
   learnings: string[];
 }
+
+export interface ExperienceSubItem {
+  title: string;
+  type: string;
+  summary: string;
+  contributions: string[];
+  tools?: string[];
+}
+
+export interface ExperienceEntry {
+  company: string;
+  role: string;
+  period: string;
+  arrangement: string;
+  location?: string;
+  summary: string;
+  responsibilities: string[];
+  tools?: string[];
+  workstreams?: ExperienceSubItem[];
+  outcomes?: string[];
+  note?: string;
+}
+

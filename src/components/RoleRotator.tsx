@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 
 const roles = [
-  'Product Management',
+  'Technical Product Management',
   'Product Analyst',
   'Business Analyst',
-  'Software Developer',
-  'AI & Data'
+  'AI & Data',
+  'Systems Thinker',
+  'Software Engineer',
+  'Project Manager'
 ];
 
 export const RoleRotator: React.FC = () => {

@@ -142,7 +142,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header with Animatic Pull Up */}
         <PullUpSection duration={750} distance={32}>
           <div className="max-w-2xl space-y-3">
@@ -160,7 +160,7 @@ export const ContactPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
           {/* Direct Communication Channels with Pull Up */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-4 xl:col-span-4 space-y-6">
             <PullUpSection delay={100} duration={750} distance={36}>
               <div className="p-6 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-4">
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-white font-mono">
@@ -231,7 +231,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Functional Connected Contact Form with Pull Up */}
-          <div className="md:col-span-7">
+          <div className="md:col-span-8 xl:col-span-8">
             <PullUpSection delay={120} duration={800} distance={44}>
               <div className="bg-[#0A0A0A] border border-[#1C1C1C] rounded p-6 sm:p-8">
                 <h2 className="text-base font-semibold text-white mb-4">
@@ -243,27 +243,13 @@ export const ContactPage: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="w-6 h-6 text-white shrink-0" />
                       <h3 className="text-base font-semibold text-white">
-                        Message Dispatched via Resend
+                        Message Sent Successfully
                       </h3>
                     </div>
 
                     <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                      Thank you, <span className="text-white font-medium">{submittedPayload.name}</span>. Your message has been delivered to Kosi Amamchukwu's personal inbox. An automated confirmation was also dispatched to <span className="text-white font-mono">{submittedPayload.email}</span>.
+                      Thank you, <span className="text-white font-medium">{submittedPayload.name}</span>. Your message has been sent directly to Kosiso. A copy of your inquiry has also been sent to your email address at <span className="text-white font-mono">{submittedPayload.email}</span>.
                     </p>
-
-                    <div className="p-4 bg-[#121212] border border-[#1C1C1C] rounded text-xs text-neutral-300 space-y-1.5 font-mono">
-                      <div>
-                        <span className="text-neutral-500">From:</span> {submittedPayload.name} ({submittedPayload.email})
-                      </div>
-                      {submittedPayload.subject && (
-                        <div>
-                          <span className="text-neutral-500">Subject:</span> {submittedPayload.subject}
-                        </div>
-                      )}
-                      <div className="pt-2 border-t border-[#1C1C1C] text-neutral-300 font-sans whitespace-pre-wrap">
-                        "{submittedPayload.message}"
-                      </div>
-                    </div>
 
                     <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                       <button
@@ -276,16 +262,6 @@ export const ContactPage: React.FC = () => {
                         <Send className="w-3.5 h-3.5" />
                         <span>Send Another Message</span>
                       </button>
-
-                      <a
-                        href={`mailto:kosiamamchukwu@gmail.com?subject=${encodeURIComponent(
-                          `Follow up: ${submittedPayload.subject || 'Portfolio Inquiry'}`
-                        )}`}
-                        className="text-xs font-mono text-neutral-400 hover:text-white underline underline-offset-4 cursor-pointer py-2 text-center inline-flex items-center justify-center gap-1.5"
-                      >
-                        <span>Direct mail backup</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
                     </div>
                   </div>
                 ) : (
@@ -394,7 +370,7 @@ export const ContactPage: React.FC = () => {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>Dispatching message via Resend...</span>
+                            <span>Sending message...</span>
                           </>
                         ) : (
                           <>

@@ -9,15 +9,13 @@ import {
 export const educationList: EducationEntry[] = [
   {
     degree: 'BSc Computer Science',
-    institution: 'Lagos State University',
-    period: '2024 – 2028 (Expected)',
-    status: 'In Progress · Part-time Programme',
-    standing: 'First Class Track',
+    institution: 'Lagos State University (LASU)',
+    period: 'Expected August 2028',
+    status: 'Part-time Programme · 400-Level',
+    standing: 'First Class Honours Track',
     cgpa: '4.64 / 5.00',
     details: [
-      'Core focus: Data structures, algorithm analysis, operating systems, relational database architecture, and discrete mathematics.',
-      'Maintaining First Class academic standing across semesters with verified 4.64/5.00 cumulative grade point average.',
-      'Active undergraduate research into automated medical image segmentation robustness and computational methods.'
+      'Core academic focus: Data structures, algorithm analysis, operating systems, relational database architecture, and discrete mathematics.'
     ]
   }
 ];
@@ -50,13 +48,6 @@ export const certificationsList: CertificationEntry[] = [
     date: '2023 – 2024',
     verified: true,
     focus: 'Completed verified programs in business analysis, user experience design, and software development foundations.'
-  },
-  {
-    title: 'DataCamp Analytics & SQL Credentials',
-    issuer: 'DataCamp',
-    date: '2023 – 2024',
-    verified: true,
-    focus: 'Relational database querying, SQL joins, aggregate reporting, and structured data manipulation.'
   }
 ];
 
@@ -89,7 +80,7 @@ export const trainingList: TrainingEntry[] = [
   {
     program: 'Data Analytics & Workflow Training',
     provider: 'DataraFlow',
-    period: '2024',
+    period: '2026',
     status: 'Completed',
     description:
       'Hands-on training in business data analysis, data cleaning workflows, metric tracking, and analytical reporting.'
@@ -97,10 +88,10 @@ export const trainingList: TrainingEntry[] = [
   {
     program: 'Quantitative Methods & Computational Foundations',
     provider: 'WorldQuant University',
-    period: '2024',
-    status: 'Participated',
+    period: '2026',
+    status: 'Completed',
     description:
-      'Selective foundational exposure to scientific computing, quantitative problem solving, and analytical data models.'
+      'Structured foundational exposure to scientific computing, quantitative problem solving, and analytical data models.'
   }
 ];
 
@@ -111,8 +102,7 @@ export const awardsList: AwardEntry[] = [
     period: '2024 – 2025',
     category: 'Product & Delivery Excellence',
     description:
-      'Recognized for exceptional product management execution, comprehensive technical documentation, and cross-functional leadership throughout intensive multi-week cohort evaluations.',
-    verificationNote: 'Verified across HNG i14 cohort evaluation announcements'
+      'Recognized for exceptional product management execution, comprehensive technical documentation, and cross-functional leadership throughout intensive multi-week cohort evaluations.'
   },
   {
     title: 'Cross-Functional Team Leadership Recognition',
@@ -120,8 +110,7 @@ export const awardsList: AwardEntry[] = [
     period: '2024 – 2025',
     category: 'Leadership',
     description:
-      'Recognized for leading multidisciplinary squads comprising 8–14 product managers, UI/UX designers, and software engineers to on-time product releases with zero critical specification blockers.',
-    verificationNote: 'Based on verified squad delivery performance'
+      'Recognized for leading multidisciplinary squads comprising 8–14 product managers, UI/UX designers, and software engineers to on-time product releases with zero critical specification blockers.'
   },
   {
     title: 'First Class Academic Standing',
@@ -129,23 +118,22 @@ export const awardsList: AwardEntry[] = [
     period: '2024 – Present',
     category: 'Academic Distinction',
     description:
-      'Maintained consistent First Class academic record (CGPA 4.64 / 5.00) in the Department of Computer Science across all evaluated academic sessions.',
-    verificationNote: 'Verified university academic transcript standing'
+      'Maintained consistent First Class academic record (CGPA 4.64 / 5.00) in the Department of Computer Science across evaluated academic sessions.'
   }
 ];
 
 export const researchList: ResearchEntry[] = [
   {
     title:
-      'Evaluating the Robustness of Automated Brain MRI Segmentation Tools on Heterogeneous Nigerian Clinical Data',
-    role: 'Undergraduate Researcher',
+      'Evaluating the Robustness of Automated Brain MRI Segmentation Tools on Heterogeneous Clinical Data',
+    role: 'Researcher',
     period: '2025 – Present',
-    institutionOrContext: 'Lagos State University / Clinical Imaging Collaboration',
+    institutionOrContext: 'DataraFlow / Research Programme',
     objective:
-      'Investigate the performance degradation and failure modes of standard automated neuroimaging segmentation tools (FreeSurfer, FastSurfer, nnU-Net) when applied to real-world, heterogeneous clinical MRI scans from Nigerian diagnostic centers.',
+      'Investigate the performance degradation and failure modes of standard automated neuroimaging segmentation tools (FreeSurfer, FastSurfer, nnU-Net) when applied to real-world, heterogeneous clinical MRI scans from diagnostic centers.',
     methodology:
       'Systematic empirical evaluation analyzing structural boundary consistency, skull-stripping failures, and tissue contrast sensitivity across scanner field strengths ranging from low-field 0.35T to 1.5T.',
     currentStatus:
-      'Active investigation. Focused on empirical robustness characterization without unsubstantiated clinical certification claims.'
+      'Active investigation. Focused on empirical robustness characterization across diverse acquisition protocols.'
   }
 ];

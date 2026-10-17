@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
           : 'bg-black/85 border-b border-[#141414]'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Brand / Name Logo - If on landing page, smoothly scroll to top; otherwise navigate to landing page */}
         <Link
           to="/"

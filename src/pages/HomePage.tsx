@@ -20,10 +20,10 @@ export const HomePage: React.FC = () => {
       <div className="relative bg-black text-white overflow-hidden">
         {/* SECTION 1: CENTERED HERO */}
         <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 flex flex-col items-center justify-center text-center">
-          <PullUpSection duration={850} distance={28} className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-            {/* Eyebrow - Systems Thinking · Product Management · Engineering */}
+          <PullUpSection duration={850} distance={28} className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            {/* Eyebrow - Actual Roles */}
             <div className="text-[11px] sm:text-xs font-mono tracking-wider text-neutral-400 uppercase mb-4 sm:mb-6 max-w-full px-2 text-balance leading-relaxed">
-              SYSTEMS THINKING · PRODUCT MANAGEMENT · ENGINEERING
+              TECHNICAL PRODUCT MANAGER · BUSINESS ANALYST · PROJECT MANAGER
             </div>
 
             {/* Headline */}
@@ -38,7 +38,7 @@ export const HomePage: React.FC = () => {
 
             {/* Supporting Paragraph */}
             <p className="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mt-3 sm:mt-4 px-2 text-balance">
-              I work across business, users, and technology to understand how problems connect, design the right solutions, and help bring them to life. My work spans product strategy, business analysis, process design, and software development.
+              Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
             </p>
 
             {/* Tactile alive buttons */}
@@ -62,14 +62,14 @@ export const HomePage: React.FC = () => {
 
             {/* Specialism Line beneath actions */}
             <div className="pt-6 sm:pt-8 text-[10px] sm:text-xs font-mono tracking-wider text-neutral-500 uppercase px-2 text-balance">
-              PRODUCT MANAGEMENT & SYSTEMS · SOFTWARE · AI & DATA
+              TECHNICAL PRODUCT MANAGEMENT · BUSINESS ANALYSIS · SOFTWARE ENGINEERING
             </div>
           </PullUpSection>
         </section>
 
         {/* SECTION 2: SELECTED WORK - Animatic Pull-Up Reveal */}
         <section className="py-14 sm:py-20 border-t border-[#171717]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={700} distance={32}>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
                 <div>
@@ -129,7 +129,7 @@ export const HomePage: React.FC = () => {
 
         {/* SECTION 4: CONTACT & COLLABORATION INVITATION */}
         <section className="py-14 sm:py-20 border-t border-[#171717] bg-[#050505]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={750} distance={36} className="max-w-2xl space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
                 START A CONVERSATION
@@ -148,12 +148,6 @@ export const HomePage: React.FC = () => {
                   <Mail className="w-4 h-4" />
                   <span>Get in touch</span>
                 </Link>
-                <a
-                  href="mailto:kosiamamchukwu@gmail.com"
-                  className="text-xs font-mono text-neutral-400 hover:text-white transition-colors py-2 text-center sm:text-left break-all"
-                >
-                  kosiamamchukwu@gmail.com
-                </a>
               </div>
             </PullUpSection>
           </div>

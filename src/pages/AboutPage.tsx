@@ -3,15 +3,19 @@ import { Link } from 'react-router-dom';
 import {
   Compass,
   FileCheck2,
-  Terminal
+  Terminal,
+  Briefcase,
+  Building2,
+  ChevronRight
 } from 'lucide-react';
 import { trajectoryMilestones } from '../data/trajectory';
+import { experienceData } from '../data/experience';
 import { PullUpSection } from '../components/PullUpSection';
 
 export const AboutPage: React.FC = () => {
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* SECTION A: INTRODUCTION */}
         <PullUpSection duration={750} distance={36}>
           <section className="space-y-6 border-b border-[#1C1C1C] pb-12">
@@ -21,15 +25,15 @@ export const AboutPage: React.FC = () => {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               How I think about problems.
             </h1>
-            <div className="space-y-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-4xl">
               <p>
-                I work across business, users and technology, with a particular interest in understanding how systems behave and how better solutions can be designed.
+                I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
               </p>
               <p>
-                Business analysis has taught me to examine processes, uncover gaps and translate stakeholder needs into structured requirements. Product management has expanded that perspective to include user problems, product decisions, prioritisation and delivery. My Computer Science background and hands-on development work help me engage with the technical systems behind those decisions.
+                My work often sits directly between business needs, product design, and engineering implementation. I am comfortable working through how a product should behave, documenting its requirements, defining system and workflow constraints, breaking work into engineering tasks, reviewing implementations against specifications, and coordinating the resolution of gaps.
               </p>
               <p>
-                I enjoy moving between these perspectives: understanding the problem, working out what needs to change, and helping translate the solution into something teams can execute.
+                With a Computer Science academic background and hands-on experience building software tools, I draw upon Python, SQL, and engineering principles to understand technical constraints without claiming to personally implement systems that were built by engineering teams. I move between these perspectives: understanding the business need, defining what must change, and translating the solution into clear, executable engineering direction.
               </p>
             </div>
           </section>
@@ -48,78 +52,197 @@ export const AboutPage: React.FC = () => {
             </div>
           </PullUpSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <PullUpSection delay={0} duration={750} distance={40} className="h-full">
               <div className="h-full p-6 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-3 hover:border-[#2C2C2C] transition-colors">
                 <div className="mb-2">
                   <Compass className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-base font-semibold text-white">
-                  Product and Systems
+                  Technical Product Management
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  I define problems, investigate user and business needs, structure requirements, map journeys, prioritise work and help teams move from ambiguity to an executable plan.
+                  I define MVP scope, author comprehensive PRD/FRD/TRD documentation, break requirements into screen-specific tickets with Gherkin acceptance criteria, and coordinate cross-functional squads through design reviews, staging QA, and releases.
                 </p>
               </div>
             </PullUpSection>
 
-            <PullUpSection delay={100} duration={750} distance={40} className="h-full">
+            <PullUpSection delay={80} duration={750} distance={40} className="h-full">
               <div className="h-full p-6 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-3 hover:border-[#2C2C2C] transition-colors">
                 <div className="mb-2">
                   <FileCheck2 className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-base font-semibold text-white">
-                  Business Analysis
+                  Business Analysis & Operations
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  I examine how processes and systems operate, identify gaps, document requirements and design clearer workflows, responsibilities and controls.
+                  I examine how operational systems run, uncover root causes of data inaccuracy, map As-Is/To-Be BPMN workflows, author audit-ready BRDs and SOPs, establish RACI governance, and design inventory and reconciliation controls.
                 </p>
               </div>
             </PullUpSection>
 
-            <PullUpSection delay={200} duration={750} distance={40} className="h-full">
+            <PullUpSection delay={160} duration={750} distance={40} className="h-full">
               <div className="h-full p-6 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-3 hover:border-[#2C2C2C] transition-colors">
                 <div className="mb-2">
                   <Terminal className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-base font-semibold text-white">
-                  Technical Implementation
+                  Software Engineering & Systems
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  I build software and work with technical artefacts, APIs, data and engineering tools. This helps me understand implementation constraints and connect product decisions to the systems that support them.
+                  I model entity-relationship schemas, inspect REST API contracts in Postman/Swagger, build interactive prototypes with AI models, and reason through authentication, state management, and full-stack constraints.
+                </p>
+              </div>
+            </PullUpSection>
+
+            <PullUpSection delay={240} duration={750} distance={40} className="h-full">
+              <div className="h-full p-6 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-3 hover:border-[#2C2C2C] transition-colors">
+                <div className="mb-2">
+                  <Briefcase className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-base font-semibold text-white">
+                  AI & Data Workflows
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                  I evaluate empirical model robustness across real-world data distributions, design structured JSON prompt architectures, leverage autonomous coding agents, and parse complex unorganized ledgers into structured databases.
                 </p>
               </div>
             </PullUpSection>
           </div>
         </section>
 
-        {/* SECTION C: CONNECTED INVENTORIES CALLOUT */}
-        <PullUpSection duration={750} distance={32}>
-          <section className="p-6 sm:p-8 bg-[#0A0A0A] border border-[#1C1C1C] rounded flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-1 max-w-lg">
-              <h3 className="text-base font-semibold text-white">
-                Explore Complete Inventories & Credentials
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-400">
-                Explore categorized skills, tools, academic records, and verified credentials across dedicated references.
-              </p>
+        {/* SECTION C: EXPERIENCE */}
+        <section className="space-y-8">
+          <PullUpSection duration={700} distance={28}>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+                Experience
+              </h2>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <Link
-                to="/skills-tools"
-                className="px-5 py-2.5 text-xs font-medium text-black bg-white hover:bg-neutral-200 active:scale-[0.98] rounded transition-all text-center cursor-pointer"
-              >
-                Skills & Tools
-              </Link>
-              <Link
-                to="/education-recognition"
-                className="px-5 py-2.5 text-xs font-medium text-white bg-[#0D0D0D] border border-[#2B2B2B] hover:border-neutral-400 active:scale-[0.98] rounded transition-all text-center cursor-pointer"
-              >
-                Education & Recognition
-              </Link>
-            </div>
-          </section>
-        </PullUpSection>
+          </PullUpSection>
+
+          <div className="space-y-6">
+            {experienceData.map((exp, idx) => (
+              <PullUpSection key={exp.company} delay={idx * 80} duration={750} distance={32}>
+                <article className="p-6 sm:p-7 bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg space-y-4 hover:border-[#2C2C2C] transition-colors">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[#1C1C1C] pb-4">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <Building2 className="w-4 h-4 text-neutral-400" />
+                        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                          {exp.company}
+                        </h3>
+                      </div>
+                      <div className="text-sm font-medium text-neutral-300 mt-0.5">
+                        {exp.role}
+                      </div>
+                    </div>
+                    <div className="text-xs font-mono text-neutral-400 sm:text-right mt-1 sm:mt-0">
+                      <div className="text-white font-medium">{exp.period}</div>
+                      <div className="text-neutral-500">
+                        {exp.arrangement}
+                        {exp.location ? ` · ${exp.location}` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                    {exp.summary}
+                  </p>
+
+                  {/* Core Responsibilities */}
+                  <div className="space-y-2 pt-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block">
+                      Core Responsibilities & Delivery
+                    </span>
+                    <ul className="space-y-1.5 text-xs text-neutral-300 pl-4 list-disc marker:text-neutral-600">
+                      {exp.responsibilities.map((resp, rIdx) => (
+                        <li key={rIdx} className="leading-relaxed">
+                          {resp}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Nested Workstreams if any (Emerj, Ahonsi, Davetech) */}
+                  {exp.workstreams && exp.workstreams.length > 0 && (
+                    <div className="pt-3 border-t border-[#1C1C1C] space-y-3">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block">
+                        Workstreams & Assigned Products
+                      </span>
+                      <div className="space-y-3">
+                        {exp.workstreams.map((ws, wIdx) => (
+                          <div
+                            key={wIdx}
+                            className="p-3.5 bg-[#121212] border border-[#1F1F1F] rounded space-y-1.5"
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                              <h4 className="text-xs sm:text-sm font-semibold text-white">
+                                {ws.title}
+                              </h4>
+                              <span className="text-[10px] font-mono text-neutral-400">
+                                {ws.type}
+                              </span>
+                            </div>
+                            <p className="text-xs text-neutral-400 leading-relaxed">
+                              {ws.summary}
+                            </p>
+                            {ws.contributions && (
+                              <ul className="mt-1.5 space-y-1 text-xs text-neutral-300 pl-3 list-disc marker:text-neutral-600">
+                                {ws.contributions.map((c, cIdx) => (
+                                  <li key={cIdx} className="leading-relaxed">
+                                    {c}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Outcomes if any */}
+                  {exp.outcomes && exp.outcomes.length > 0 && (
+                    <div className="pt-3 border-t border-[#1C1C1C] space-y-1.5">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block">
+                        Recorded Outcomes
+                      </span>
+                      <ul className="space-y-1 text-xs text-neutral-300 pl-4 list-disc marker:text-white">
+                        {exp.outcomes.map((out, oIdx) => (
+                          <li key={oIdx} className="leading-relaxed">
+                            {out}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Tools */}
+                  {exp.tools && (
+                    <div className="pt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-neutral-400">
+                      <span className="text-neutral-500">Tools:</span>
+                      {exp.tools.map((t, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2 py-0.5 bg-[#141414] border border-[#222222] rounded text-neutral-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {exp.note && (
+                    <div className="text-[11px] font-mono text-neutral-500 pt-1 italic">
+                      Note: {exp.note}
+                    </div>
+                  )}
+                </article>
+              </PullUpSection>
+            ))}
+          </div>
+        </section>
 
         {/* SECTION D: PROFESSIONAL TRAJECTORY */}
         <section className="space-y-8">
@@ -132,7 +255,7 @@ export const AboutPage: React.FC = () => {
                 The path here.
               </h2>
               <p className="text-sm sm:text-base text-neutral-300 mt-1">
-                How my work across business, product and technology has developed over time.
+                How my work across business analysis, technical product management, systems thinking, and software engineering has developed over time.
               </p>
             </div>
           </PullUpSection>
@@ -195,30 +318,33 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-white">
+              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2.5">
+                <span className="text-xs font-mono uppercase tracking-wider text-white block">
                   Building
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  Working on product ideas, software builds and practical implementation across deliberate tools like Toodles and e-commerce platforms.
+                  Working on product ideas, software builds, data intensive products and practical implementation.
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                  Finalising launch preparation for SkillSift and exploring merchant interaction models through working prototypes like PriceX.
                 </p>
               </div>
 
-              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-white">
+              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2.5">
+                <span className="text-xs font-mono uppercase tracking-wider text-white block">
                   Learning
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  Strengthening my existing technical skills and using data to support better product management and business analysis decisions.
+                  Deepening technical skills in Python, SQL, database systems, and data engineering fundamentals alongside Computer Science degree studies at LASU.
                 </p>
               </div>
 
-              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-white">
+              <div className="p-5 bg-[#0A0A0A] border border-[#1C1C1C] rounded space-y-2.5">
+                <span className="text-xs font-mono uppercase tracking-wider text-white block">
                   Exploring
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  The intersection of systems, software, AI and empirical data evaluation in healthcare and distributed workflows.
+                  The intersection of systems thinking, software engineering, AI workflows, and empirical data validation in complex multi-stakeholder operations.
                 </p>
               </div>
             </div>

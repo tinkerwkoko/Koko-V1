@@ -21,19 +21,16 @@ import { PullUpSection } from '../components/PullUpSection';
 export const EducationRecognitionPage: React.FC = () => {
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Page Header with Animatic Pull Up */}
         <PullUpSection duration={750} distance={32}>
-          <div className="space-y-3 border-b border-[#1C1C1C] pb-8">
+          <div className="space-y-2 border-b border-[#1C1C1C] pb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
               ACADEMIC STANDING & CREDENTIALS
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               Education & Recognition
             </h1>
-            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed">
-              Verified academic qualifications, professional certifications, specialised engineering training, and leadership achievements. Documented with institutional transparency and zero inflated claims.
-            </p>
           </div>
         </PullUpSection>
 
@@ -303,24 +300,6 @@ export const EducationRecognitionPage: React.FC = () => {
             ))}
           </div>
         </section>
-
-        {/* Bottom Navigation */}
-        <PullUpSection duration={650} distance={20}>
-          <div className="pt-8 border-t border-[#1C1C1C] flex items-center justify-between flex-wrap gap-4">
-            <Link
-              to="/about"
-              className="text-xs font-mono text-neutral-400 hover:text-white transition-colors"
-            >
-              ← View About & Career Trajectory
-            </Link>
-            <Link
-              to="/skills-tools"
-              className="text-xs font-mono text-white hover:text-neutral-300 transition-colors underline underline-offset-4"
-            >
-              View Skills & Tools Inventory →
-            </Link>
-          </div>
-        </PullUpSection>
       </div>
     </div>
   );

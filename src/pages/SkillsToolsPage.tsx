@@ -65,7 +65,7 @@ export const SkillsToolsPage: React.FC = () => {
 
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Header with Animatic Pull Up */}
         <PullUpSection duration={750} distance={32}>
           <div className="max-w-3xl space-y-3">
@@ -340,20 +340,6 @@ export const SkillsToolsPage: React.FC = () => {
           </section>
         )}
 
-        {/* Cross Link to Education & Recognition */}
-        <PullUpSection duration={650} distance={20}>
-          <div className="pt-10 border-t border-[#1C1C1C] flex items-center justify-between flex-wrap gap-4">
-            <p className="text-xs text-neutral-400">
-              See verified academic standing, professional credentials, and training programs supporting these capabilities.
-            </p>
-            <Link
-              to="/education-recognition"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-white hover:text-neutral-300 transition-colors underline underline-offset-4"
-            >
-              <span>Explore Education & Recognition →</span>
-            </Link>
-          </div>
-        </PullUpSection>
       </div>
     </div>
   );

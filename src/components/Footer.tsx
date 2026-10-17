@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
   return (
     <>
       <footer className="border-t border-[#171717] bg-black text-neutral-400 text-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           {/* Connect links row */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-10 border-b border-[#171717]">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-mono">
@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="text-neutral-500 font-mono text-[10px] sm:text-[11px]">
-              SYSTEMS THINKING · PRODUCT MANAGEMENT · ENGINEERING
+              TECHNICAL PRODUCT MANAGEMENT · BUSINESS ANALYSIS · SYSTEMS THINKING · SOFTWARE ENGINEERING
             </div>
           </div>
 

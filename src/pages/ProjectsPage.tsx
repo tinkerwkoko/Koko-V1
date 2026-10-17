@@ -25,7 +25,7 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div className="py-12 md:py-20 bg-black text-white min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header with Animatic Pull Up */}
         <PullUpSection duration={750} distance={32}>
           <div className="max-w-2xl space-y-3">
