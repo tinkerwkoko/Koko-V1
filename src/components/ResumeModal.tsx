@@ -205,10 +205,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="bg-[#121212] border border-[#1C1C1C] p-4 rounded text-xs space-y-1.5">
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
                   <span className="font-semibold text-white">SkillSift (https://skillsift.online)</span>
-                  <span className="text-[11px] font-mono text-neutral-400">2024 – 2026 · Technical Product Manager</span>
+                  <span className="text-[11px] font-mono text-neutral-400">March 2026 – Present · Technical Product Manager</span>
                 </div>
                 <p className="text-neutral-300 leading-relaxed">
-                  Authored PRD v1.1, FRD, TRD, and maintained Entity-Relationship Schemas for an AI talent evaluation platform (formerly CredLane / SkillBridge). Specified PostgreSQL, TypeORM, Argon2 hashing, JWT refresh rotation, and 3-stage proctored testing. Coordinated 7 frontend devs via ClickUp and resolved assessment scoring engine miscalibrations ahead of launch.
+                  Authored PRD v1.1, FRD, TRD, and maintained Entity-Relationship Schemas for an AI talent evaluation platform. Specified PostgreSQL, TypeORM, Argon2 hashing, JWT refresh rotation, and 3-stage proctored testing. Coordinated 7 frontend devs via ClickUp and resolved assessment scoring engine miscalibrations ahead of launch.
                 </p>
               </div>
 

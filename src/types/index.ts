@@ -134,6 +134,7 @@ export interface ExperienceEntry {
   period: string;
   arrangement: string;
   location?: string;
+  website?: string;
   summary: string;
   responsibilities: string[];
   tools?: string[];

@@ -2,6 +2,43 @@ import { ExperienceEntry } from '../types';
 
 export const experienceData: ExperienceEntry[] = [
   {
+    company: 'SkillSift',
+    role: 'Technical Product Manager',
+    period: 'March 2026 – Present',
+    arrangement: 'Independent Product Engagement',
+    website: 'https://skillsift.online',
+    summary:
+      'SkillSift is a talent pipeline designed to help early-career African professionals demonstrate their capabilities through structured assessments and verified profiles, while enabling employers to discover relevant candidates through a talent discovery dashboard. Previously known as SkillBridge and CredLane, SkillSift is the current name of the same product. As Technical Product Manager, I work across product definition, technical specifications, engineering coordination, quality assurance, competitive analysis, and launch preparation. My primary product areas are Authentication, Talent Onboarding, Employer Onboarding, and the Talent Dashboard.',
+    responsibilities: [
+      'Owned core product requirements: Authored and maintained the Product Requirements Document (PRD), Functional Requirements Document (FRD), and Technical Requirements Document (TRD), with the latest recorded PRD at version 1.1.',
+      'Maintained the data-model specifications: Developed and reviewed versioned entity-relationship documentation through version 8, connecting product requirements, user flows, data entities, and implementation constraints.',
+      'Specified authentication and session management: Defined requirements involving PostgreSQL, TypeORM, Argon2 password hashing, JWTs, refresh-token rotation, httpOnly cookies, CORS, SameSite settings, Google and LinkedIn OAuth, and Resend email delivery. (Requirements specified for the product, not a claim of personal implementation of every component).',
+      'Designed the talent onboarding journey: Defined the flow from landing-page call to action through registration, OTP verification, role-track selection, profile completion, and assessment progression.',
+      'Defined employer onboarding and discovery: Specified work-email registration, OTP verification, mandatory employer onboarding, and access to the talent discovery dashboard.',
+      'Translated designs into engineering work: Converted requirements and Figma designs into screen-specific tickets, user stories, descriptions, dependencies, and acceptance criteria across design, frontend, and backend workstreams.',
+      'Coordinated cross-functional delivery: Managed requirements and ticket coordination involving a seven-developer frontend team and other contributors, using ClickUp and supporting documentation to track implementation and resolve gaps.',
+      'Integrated QA into delivery: Tested staging builds across talent and employer journeys, compared implementations against Figma and approved specifications, documented discrepancies, and coordinated defect resolution.',
+      'Identified and resolved a scoring issue: During assessment QA, identified a miscalibration in the assessment-scoring engine. The issue has since been fixed.',
+      'Defined the assessment experience: Specified the three-stage assessment journey, timed assessment rules, violation handling, automatic submission conditions, employability-tier requirements, and a 14-day retake restriction.',
+      'Contributed to competitive analysis and launch planning: Analysed Haystack\'s talent and employer journeys, developed a target list of 20 prospective employers, mapped potential warm introductions, and contributed community-distribution plans and employer-facing product messaging.'
+    ],
+    tools: [
+      'PostgreSQL',
+      'TypeORM',
+      'JWT',
+      'Argon2',
+      'Google & LinkedIn OAuth',
+      'Resend',
+      'Figma',
+      'ClickUp',
+      'Product Documentation'
+    ],
+    outcomes: [
+      'Established detailed product and technical specifications, coordinated implementation across key product areas, and identified and helped resolve a scoring-engine issue during QA.'
+    ],
+    note: 'As of October 2026, SkillSift is being finalised ahead of launch. It should not be described as publicly launched.'
+  },
+  {
     company: 'PriceX',
     role: 'Technical Product Manager',
     period: 'June 2026 – September 2026',

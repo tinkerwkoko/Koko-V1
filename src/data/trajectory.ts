@@ -86,7 +86,7 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
   {
     period: '2024 – 2026',
     title: 'Technical Product Management & Assessment Systems',
-    organization: 'SkillSift (formerly CredLane / SkillBridge)',
+    organization: 'SkillSift',
     summary:
       'Authoring comprehensive PRDs, FRDs, and TRDs for an AI-powered talent verification pipeline. Maintaining relational database schemas, specifying Argon2 authentication and 3-stage proctoring rules, managing 114+ developer tickets, and resolving assessment scoring engine miscalibrations in staging.',
     learnings: [

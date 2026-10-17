@@ -10,7 +10,7 @@ export const projectsData: Project[] = [
     summary:
       'A verified talent pipeline for early-career African professionals, featuring 3-stage AI evaluations, composite scoring, entity-relationship schemas, and role-specific onboarding.',
     role: 'Technical Product Manager',
-    timeframe: '2024 – 2026',
+    timeframe: 'March 2026 – Present',
     featured: true,
     coverImage: '/src/assets/images/credlane_platform_1791896935442.jpg',
     accentVisual: 'workflow',
@@ -28,7 +28,7 @@ export const projectsData: Project[] = [
       'Conducted structured competitive teardowns of Haystack across talent/employer journeys (trust signals vs. fit signals) and prepared go-to-market materials including target employer lists.'
     ],
     decisions: [
-      'Separated the early proof-of-concept stages (formerly explored as SkillBridge and CredLane) into the unified, production-bound SkillSift architecture.',
+      'Consolidated iterative product discovery directly into the unified, production-bound SkillSift architecture.',
       'Enforced strict proctoring violation gates with automatic submission after maximum violations to preserve assessment integrity.',
       'Specified role-specific login routing ensuring candidate tracks dynamically follow the initial landing page CTA.',
       'Tied candidate visibility in employer discovery dashboards directly to composite score thresholds and verified employability tiers.'

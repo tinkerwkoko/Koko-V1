@@ -6,7 +6,8 @@ import {
   Terminal,
   Briefcase,
   Building2,
-  ChevronRight
+  ChevronRight,
+  ExternalLink
 } from 'lucide-react';
 import { trajectoryMilestones } from '../data/trajectory';
 import { experienceData } from '../data/experience';
@@ -127,11 +128,22 @@ export const AboutPage: React.FC = () => {
                 <article className="p-6 sm:p-7 bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg space-y-4 hover:border-[#2C2C2C] transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[#1C1C1C] pb-4">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <Building2 className="w-4 h-4 text-neutral-400" />
                         <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                           {exp.company}
                         </h3>
+                        {exp.website && (
+                          <a
+                            href={exp.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-mono text-neutral-400 hover:text-white transition-colors ml-1"
+                          >
+                            <span>{exp.website.replace('https://', '')}</span>
+                            <ExternalLink className="w-3 h-3 text-neutral-500" />
+                          </a>
+                        )}
                       </div>
                       <div className="text-sm font-medium text-neutral-300 mt-0.5">
                         {exp.role}
