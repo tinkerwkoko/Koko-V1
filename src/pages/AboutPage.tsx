@@ -91,7 +91,7 @@ export const AboutPage: React.FC = () => {
                   Software Engineering & Systems
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  I model entity-relationship schemas, inspect REST API contracts in Postman/Swagger, build interactive prototypes with AI models, and reason through authentication, state management, and full-stack constraints.
+                  I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes. I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications. I work with AI tools, structured JSON prompt architectures, and autonomous coding agents to support technical and data-related workflows.
                 </p>
               </div>
             </PullUpSection>
@@ -105,7 +105,7 @@ export const AboutPage: React.FC = () => {
                   AI & Data Workflows
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  I evaluate empirical model robustness across real-world data distributions, design structured JSON prompt architectures, leverage autonomous coding agents, and parse complex unorganized ledgers into structured databases.
+                  My data work includes extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets, alongside data analysis, exploratory analysis, and investigating patterns in datasets.
                 </p>
               </div>
             </PullUpSection>
@@ -242,12 +242,6 @@ export const AboutPage: React.FC = () => {
                           {t}
                         </span>
                       ))}
-                    </div>
-                  )}
-
-                  {exp.note && (
-                    <div className="text-[11px] font-mono text-neutral-500 pt-1 italic">
-                      Note: {exp.note}
                     </div>
                   )}
                 </article>

@@ -6,36 +6,71 @@ import { PullUpSection } from './PullUpSection';
 export const SkillsPreview: React.FC = () => {
   const groups = [
     {
-      title: 'Technical Product Management',
+      title: 'Product Discovery, Technical Specifications & Delivery',
       icon: <Layers className="w-5 h-5 text-white" />,
-      tagline: 'Discovery, technical specs & delivery',
+      tagline: 'Requirements, roadmaps & team delivery',
       description:
-        'Product discovery, MVP scoping, PRD/FRD/TRD authoring, screen-level specs, Gherkin acceptance criteria, sprint backlogs, and multi-disciplinary squad delivery across mobile and web.',
-      keyItems: ['PRD / FRD / TRD', 'API Contracts', 'Figma Design-to-Build', 'Staging QA & Triage', 'Sprint Decomposition']
+        'Translating business needs into product requirements, defining MVP scope, documenting user journeys and screen behaviour, writing PRDs, FRDs and TRDs, creating Gherkin acceptance criteria, decomposing backlogs, and coordinating delivery across multidisciplinary teams.',
+      keyItems: [
+        'PRD / FRD / TRD',
+        'API Contracts',
+        'Screen-Level Specifications',
+        'Figma Design-to-Build Reviews',
+        'Sprint Planning',
+        'Staging QA & Defect Triage'
+      ]
     },
     {
-      title: 'Software Development & Systems',
+      title: 'Software Engineering, Systems & AI-Assisted Development',
       icon: <Code2 className="w-5 h-5 text-white" />,
-      tagline: 'Architecture, full-stack builds & AI prototyping',
+      tagline: 'Prototypes, architecture & integrations',
       description:
-        'Entity-relationship schema modeling, interactive prototyping with AI models, authentication & session constraints, REST API payloads, TypeScript, React, Next.js, Node.js, and SQL.',
-      keyItems: ['Interactive Prototyping with AI', 'ER Schema Modeling', 'TypeScript & React', 'Node.js & Supabase', 'PostgreSQL & SQL']
+        'Building interactive frontend products and full-stack prototypes with AI models and AI-assisted coding tools. Working with application architecture, entity-relationship schemas, REST APIs, authentication, session management, state handling, and frontend/backend integration.',
+      keyItems: [
+        'Frontend Development',
+        'AI-Assisted Full-Stack Prototyping',
+        'Entity-Relationship Modelling',
+        'REST API Integration',
+        'TypeScript & React',
+        'Next.js',
+        'Node.js',
+        'PostgreSQL & SQL'
+      ]
     },
     {
-      title: 'Business Analysis & Operations',
+      title: 'Business Analysis, Process Design & Data Management',
       icon: <Database className="w-5 h-5 text-white" />,
-      tagline: 'Process mapping, reconciliation & governance',
+      tagline: 'Process mapping, controls & data governance',
       description:
-        'Stakeholder elicitation, As-Is/To-Be BPMN 2.0 process mapping, gap analysis, BRD/SOP authoring, RACI governance matrices, operational inventory controls, and data reconciliation.',
-      keyItems: ['As-Is / To-Be BPMN', 'BRD & SOP Authoring', 'Business Rules Logic', 'Asset Reconciliation', 'Internal Controls']
+        'Gathering stakeholder requirements, mapping current and future-state processes, identifying gaps and root causes, documenting business rules, developing BRDs and SOPs, and improving operational controls. Extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets.',
+      keyItems: [
+        'As-Is / To-Be Process Mapping',
+        'BRD & SOP Authoring',
+        'Requirements Elicitation',
+        'RACI Matrices',
+        'Data Cleaning & Reconciliation',
+        'Inventory Controls',
+        'Operational Reporting'
+      ]
     },
     {
-      title: 'AI & Data',
+      title: 'Data Analysis & Exploration',
       icon: <Sparkles className="w-5 h-5 text-white" />,
-      tagline: 'Model evaluation, robustness & agent workflows',
+      tagline: 'Querying, statistical analysis & visualization',
       description:
-        'Empirical model benchmarking, prompt engineering with structured JSON schemas, autonomous coding agent workflows (Cline, Claude Code), and exploratory data analysis.',
-      keyItems: ['Model Robustness Testing', 'Autonomous Agent Workflows', 'Prompt Engineering', 'Structured JSON Outputs', 'Data Cleaning']
+        'Using Python, SQL, and spreadsheets to clean, transform, query, and analyse datasets. Applying exploratory data analysis, statistical methods, and data visualisation to identify patterns, investigate anomalies, validate findings, and communicate insights from data.',
+      keyItems: [
+        'Python',
+        'SQL',
+        'Pandas',
+        'NumPy',
+        'Data Cleaning & Transformation',
+        'Exploratory Data Analysis',
+        'Statistical Analysis',
+        'Data Visualisation',
+        'Data Quality Checks',
+        'Spreadsheet Analysis'
+      ]
     }
   ];
 
@@ -44,7 +79,7 @@ export const SkillsPreview: React.FC = () => {
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with PullUp */}
         <PullUpSection duration={750} distance={32}>
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
               CAPABILITIES & TOOLING
             </div>
@@ -52,7 +87,7 @@ export const SkillsPreview: React.FC = () => {
               What I work with
             </h2>
             <p className="text-sm sm:text-base text-neutral-300 mt-2 leading-relaxed">
-              Different problems call for different methods. These are the capabilities I draw on to understand systems, define solutions and contribute to implementation.
+              I work across product definition, software development, technical systems, business analysis, and data workflows. I combine structured problem-solving with hands-on prototyping, technical documentation, and implementation-focused work.
             </p>
           </div>
         </PullUpSection>

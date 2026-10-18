@@ -35,8 +35,7 @@ export const experienceData: ExperienceEntry[] = [
     ],
     outcomes: [
       'Established detailed product and technical specifications, coordinated implementation across key product areas, and identified and helped resolve a scoring-engine issue during QA.'
-    ],
-    note: 'As of October 2026, SkillSift is being finalised ahead of launch. It should not be described as publicly launched.'
+    ]
   },
   {
     company: 'PriceX',
@@ -64,8 +63,7 @@ export const experienceData: ExperienceEntry[] = [
     ],
     outcomes: [
       'Produced a working end-to-end application prototype and a structured set of product and technical specifications to guide further development.'
-    ],
-    note: 'Prototype and product definition completed during the engagement. (Demonstration prototype for client and developer handoff, not publicly launched).'
+    ]
   },
   {
     company: 'Emerj LLC',
