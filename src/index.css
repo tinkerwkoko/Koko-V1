@@ -1,49 +1,144 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --color-canvas: #000000;
-  --color-surface: #080808;
-  --color-surface-elevated: #0F0F0F;
-  --color-surface-subtle: #141414;
-  --color-border: #1F1F1F;
-  --color-border-subtle: #171717;
-  --color-text-main: #FFFFFF;
-  --color-text-secondary: #D4D4D4;
-  --color-text-tertiary: #8A8A8A;
 }
 
 :root {
+  --font-display: 'Chewy', cursive, sans-serif;
+  --font-heading: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Handlee', -apple-system, BlinkMacSystemFont, 'Segoe UI', cursive, sans-serif;
+
+  /* Toodles Light Theme Tokens */
+  --bg-page: #F8F2EF;
+  --bg-sidebar: #F1E7E6;
+  --bg-surface: #FFFCFA;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-subtle: #F5ECE9;
+  --accent-primary: #D9BFCC;
+  --accent-primary-hover: #CFB0C0;
+  --accent-primary-text: #38232F;
+  --border-subtle: #E4D0D9;
+  --border-strong: #D9BFCC;
+  --text-main: #4A3540;
+  --text-secondary: #6B5261;
+  --text-muted: #85697A;
+  
+  /* Supporting pastel accents */
+  --pastel-peach: #F6DDD3;
+  --pastel-peach-text: #5A3528;
+  --pastel-mint: #D7EBE3;
+  --pastel-mint-text: #204B3B;
+  --pastel-yellow: #FBF0CB;
+  --pastel-yellow-text: #55441E;
+  --pastel-blue: #DFEAF7;
+  --pastel-blue-text: #264364;
+  --pastel-rose: #EFCFD4;
+  --pastel-rose-text: #5C2D3A;
+  --pastel-lilac: #EADCE4;
+  --pastel-lilac-text: #452D3E;
+
+  --card-shadow: 0 8px 30px rgba(74, 53, 64, 0.05);
+  --card-shadow-hover: 0 14px 34px rgba(74, 53, 64, 0.09);
+
+  color-scheme: light;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* 
+  DARK MODE PREVIOUS DESIGN SYSTEM RESTORATION:
+  In dark mode, strictly restore the previous engineering design system:
+  1. Font family: Pure Geist (sans) and Geist Mono across all elements.
+  2. Surfaces: Pure pitch black #000000 with subtle #0A0A0A / #121212 / #1C1C1C boundaries.
+  3. Crisp geometry: standard 4px/6px border-radius (dark:rounded), no bubble pills.
+  4. Monochromatic palette: White text and accents, neutral grays, zero pastel highlights.
+*/
+.dark {
+  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Previous Obsidian Dark Theme Tokens */
+  --bg-page: #000000;
+  --bg-sidebar: #0D0D0D;
+  --bg-surface: #0A0A0A;
+  --bg-surface-elevated: #121212;
+  --bg-surface-subtle: #141414;
+  --accent-primary: #FFFFFF;
+  --accent-primary-hover: #E5E5E5;
+  --accent-primary-text: #000000;
+  --border-subtle: #1C1C1C;
+  --border-strong: #2B2B2B;
+  --text-main: #FFFFFF;
+  --text-secondary: #D4D4D4;
+  --text-muted: #8A8A8A;
+
+  --card-shadow: none;
+  --card-shadow-hover: none;
+
   color-scheme: dark;
+}
+
+.dark,
+.dark * {
+  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.dark .font-display,
+.dark .font-heading,
+.dark .font-body {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* In dark mode, reset bubble card radii to standard crisp 4px corners */
+.dark .rounded-3xl,
+.dark .rounded-2xl {
+  border-radius: 0.25rem !important;
+}
+
+.dark .rounded-xl:not(.keep-full):not([data-full="true"]) {
+  border-radius: 0.25rem !important;
 }
 
 html, body {
   font-family: var(--font-sans);
-  background-color: #000000;
-  color: #FFFFFF;
   min-height: 100vh;
   overflow-x: clip;
 }
 
-/* Custom scrollbar for deep rich black aesthetic */
+/* Custom theme-aware scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 2px;
+  background: var(--border-strong);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: var(--accent-primary);
 }
 
 /* Tabular numerals utility */
@@ -54,6 +149,16 @@ html, body {
 /* Text balance */
 .text-balance {
   text-wrap: balance;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Lenis smooth scroll rules */
@@ -72,4 +177,3 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
-

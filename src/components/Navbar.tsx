@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 import { scrollToTop } from './SmoothScroll';
+import { ThemeToggle } from './ThemeToggle';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,7 +23,7 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Order: About should be before projects, skills and the rest!
+  // Order: About should be before projects, skills and the rest
   const navLinks = [
     { label: 'About', path: '/about' },
     { label: 'Projects', path: '/projects' },
@@ -43,19 +44,18 @@ export const Navbar: React.FC = () => {
       e.preventDefault();
       scrollToTop(true);
     }
-    // If not on '/', Link navigates back to '/' naturally and resets scroll to top
   };
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full backdrop-blur-md transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full backdrop-blur-md transition-all duration-200 ${
         scrolled
-          ? 'bg-black/95 border-b border-[#222222] shadow-sm shadow-black/80'
-          : 'bg-black/85 border-b border-[#141414]'
+          ? 'bg-[#F8F2EF]/95 dark:bg-black/95 border-b border-[#E4D0D9] dark:border-[#222222] shadow-sm shadow-[#4A3540]/5 dark:shadow-black/80'
+          : 'bg-[#F8F2EF]/85 dark:bg-black/85 border-b border-[#EBDCE3] dark:border-[#141414]'
       }`}
     >
-      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Brand / Name Logo - If on landing page, smoothly scroll to top; otherwise navigate to landing page */}
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-6">
+        {/* Brand / Name Logo with playful Toodles touch */}
         <Link
           to="/"
           onClick={handleLogoClick}
@@ -64,15 +64,19 @@ export const Navbar: React.FC = () => {
               ? 'Scroll to top of homepage'
               : 'Return to homepage'
           }
-          className="text-sm sm:text-base font-semibold tracking-tight text-white hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded px-1 -ml-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="group flex items-center gap-1.5 font-heading dark:font-sans text-base sm:text-lg font-semibold tracking-tight text-[#4A3540] dark:text-white hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white rounded-lg px-1.5 py-1 -ml-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Kosi Amamchukwu</span>
+          <span
+            aria-hidden="true"
+            className="w-1.5 h-1.5 rounded-full bg-[#D9BFCC] dark:bg-neutral-500 transition-transform group-hover:scale-125"
+          />
         </Link>
 
-        {/* Primary Nav Links (About first, no Home link, no download resume button) */}
+        {/* Desktop Primary Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 text-sm text-neutral-400"
+          className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-heading dark:font-sans"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);
@@ -80,17 +84,17 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded ${
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white rounded-md px-1.5 ${
                   active
-                    ? 'text-white font-medium'
-                    : 'text-neutral-400 hover:text-white'
+                    ? 'text-[#4A3540] dark:text-white font-semibold'
+                    : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
                 }`}
               >
                 {link.label}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-white rounded-full"
+                    className="absolute -bottom-1 left-1.5 right-1.5 h-[2.5px] bg-[#D9BFCC] dark:bg-white rounded-full transition-all"
                   />
                 )}
               </Link>
@@ -98,16 +102,20 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Mobile Menu Toggle - Touch friendly */}
-        <div className="flex md:hidden items-center">
+        {/* Right side: Theme Toggle and Mobile Menu Button */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Animated Theme Toggle */}
+          <ThemeToggle />
+
+          {/* Mobile Menu Toggle - Touch friendly */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-neutral-400 hover:text-white hover:bg-[#141414] rounded transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+            className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center p-2 text-[#6B5261] dark:text-neutral-300 hover:text-[#4A3540] dark:hover:text-white bg-[#F1E7E6] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#242424] rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white"
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -115,25 +123,27 @@ export const Navbar: React.FC = () => {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden border-b border-[#1A1A1A] bg-[#0A0A0A] px-4 pt-3 pb-6 animate-in slide-in-from-top-1 duration-150"
+          className="md:hidden border-b border-[#E4D0D9] dark:border-[#1A1A1A] bg-[#FFFCFA] dark:bg-[#0A0A0A] px-4 pt-3 pb-6 animate-in slide-in-from-top-1 duration-150 shadow-lg shadow-[#4A3540]/5 dark:shadow-black/50"
           role="dialog"
           aria-label="Mobile Navigation"
         >
-          <nav className="flex flex-col space-y-1">
+          <nav className="flex flex-col space-y-1 font-heading dark:font-sans">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3.5 py-3 text-sm sm:text-base min-h-[44px] rounded transition-colors flex items-center justify-between ${
+                  className={`px-4 py-3 text-sm sm:text-base min-h-[44px] rounded-xl dark:rounded transition-colors flex items-center justify-between ${
                     active
-                      ? 'bg-[#141414] text-white font-medium'
-                      : 'text-neutral-400 hover:bg-[#141414] hover:text-white'
+                      ? 'bg-[#F1E7E6] dark:bg-[#141414] text-[#4A3540] dark:text-white font-semibold border border-[#E4D0D9] dark:border-transparent'
+                      : 'text-[#85697A] dark:text-neutral-400 hover:bg-[#F8F2EF] dark:hover:bg-[#141414] hover:text-[#4A3540] dark:hover:text-white'
                   }`}
                 >
                   <span>{link.label}</span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  {active && (
+                    <span className="w-2 h-2 rounded-full bg-[#D9BFCC] dark:bg-white" />
+                  )}
                 </Link>
               );
             })}

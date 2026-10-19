@@ -11,6 +11,8 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { SmoothScroll } from './components/SmoothScroll';
 
+import { ThemeProvider } from './context/ThemeContext';
+
 function RouteMetadata() {
   const location = useLocation();
 
@@ -50,14 +52,15 @@ function RouteMetadata() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <SmoothScroll>
-        <RouteMetadata />
-        <div className="min-h-screen flex flex-col bg-black text-white">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
+    <ThemeProvider>
+      <BrowserRouter>
+        <SmoothScroll>
+          <RouteMetadata />
+          <div className="min-h-screen flex flex-col bg-[#F8F2EF] dark:bg-black text-[#4A3540] dark:text-white transition-colors duration-200">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="/skills-tools" element={<SkillsToolsPage />} />
@@ -72,5 +75,6 @@ export default function App() {
         </div>
       </SmoothScroll>
     </BrowserRouter>
-  );
+  </ThemeProvider>
+);
 }

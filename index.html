@@ -57,11 +57,29 @@
     <meta name="theme-color" content="#000000" />
     <meta name="msapplication-TileColor" content="#000000" />
 
-    <!-- Fonts -->
+    <!-- Theme Initializer (Anti-flash) -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored ? stored : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Chewy (Display), Fredoka (Headings/Labels), Handlee (Friendly Body), Geist (Sans/Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;500;600;700&family=Handlee&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -106,7 +124,7 @@
       }
     </script>
   </head>
-  <body class="bg-black text-white antialiased selection:bg-white selection:text-black">
+  <body class="bg-[#F8F2EF] dark:bg-black text-[#4A3540] dark:text-white antialiased selection:bg-[#D9BFCC] selection:text-[#38232F] dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
