@@ -1,0 +1,383 @@
+import React, { useState } from 'react';
+import {
+  Compass,
+  FileCheck2,
+  Terminal,
+  Briefcase,
+  Building2,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp
+} from 'lucide-react';
+import { experienceData } from '../data/experience';
+import { trajectoryMilestones } from '../data/trajectory';
+import { PullUpSection } from '../components/PullUpSection';
+
+interface Pillar {
+  id: string;
+  title: string;
+  teaser: string;
+  fullText: string[];
+  icon: React.ReactNode;
+}
+
+const pillars: Pillar[] = [
+  {
+    id: 'tpm',
+    title: 'Technical Product Management',
+    teaser: 'MVP scoping, PRD/FRD/TRD specs, screen-level acceptance criteria & squad release coordination.',
+    fullText: [
+      'I define MVP scope, author comprehensive PRD/FRD/TRD documentation, and break requirements into screen-specific tickets with Gherkin acceptance criteria.',
+      'I coordinate cross-functional squads through design reviews, staging QA, and iterative production releases.',
+      'Experienced in backlog grooming, dependency mapping, technical sprint planning, and unblocking engineering deliverables.'
+    ],
+    icon: <Compass className="w-4 h-4" />
+  },
+  {
+    id: 'ba',
+    title: 'Business Analysis & Operations',
+    teaser: 'As-Is/To-Be BPMN workflows, audit-ready BRDs, RACI governance & reconciliation controls.',
+    fullText: [
+      'I examine how operational systems run, uncover root causes of data inaccuracy, and map As-Is/To-Be BPMN workflows.',
+      'Author audit-ready BRDs and SOPs, establish RACI governance, and design inventory and reconciliation controls.',
+      'Translate fuzzy stakeholder requests into verifiable technical acceptance criteria and operational metrics.'
+    ],
+    icon: <FileCheck2 className="w-4 h-4" />
+  },
+  {
+    id: 'swe',
+    title: 'Software Engineering & Systems',
+    teaser: 'Full-stack prototypes, schema design, REST API contracts, auth flows & modern frontend/backend integration.',
+    fullText: [
+      'I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes.',
+      'I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications.',
+      'Work with structured JSON architectures and coding agents to support technical and data-related workflows.'
+    ],
+    icon: <Terminal className="w-4 h-4" />
+  },
+  {
+    id: 'data',
+    title: 'AI & Data Workflows',
+    teaser: 'Extracting, cleaning, reconciling inconsistent records via Python, SQL, and data analysis.',
+    fullText: [
+      'My data work includes extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets.',
+      'Conduct exploratory analysis, investigate patterns across multi-table datasets, and evaluate pipeline accuracy.',
+      'Build reproducible data scripts to audit transactional integrity and system metrics.'
+    ],
+    icon: <Briefcase className="w-4 h-4" />
+  }
+];
+
+export const ExperiencePage: React.FC = () => {
+  // Collapsible state for Pillars (expanded on hover or click)
+  const [hoveredPillar, setHoveredPillar] = useState<string | null>(null);
+  const [pinnedPillar, setPinnedPillar] = useState<string | null>(null);
+
+  // Collapsible state for Experience cards (expanded on hover or click)
+  const [hoveredExp, setHoveredExp] = useState<string | null>(null);
+  const [pinnedExp, setPinnedExp] = useState<string | null>(null);
+
+  const isPillarExpanded = (id: string) => hoveredPillar === id || pinnedPillar === id;
+  const isExpExpanded = (company: string) => hoveredExp === company || pinnedExp === company;
+
+  const togglePinPillar = (id: string) => {
+    setPinnedPillar((prev) => (prev === id ? null : id));
+  };
+
+  const togglePinExp = (company: string) => {
+    setPinnedExp((prev) => (prev === company ? null : company));
+  };
+
+  return (
+    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
+      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
+        
+        {/* Header */}
+        <PullUpSection duration={750} distance={32}>
+          <div className="max-w-3xl space-y-3">
+            <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
+              EXPERIENCE & TRACK RECORD
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
+              Experience & Capabilities
+            </h1>
+            <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+              Professional history across technical product management, business analysis, software development, and systems engineering. Hover over any capability or role to expand details.
+            </p>
+          </div>
+        </PullUpSection>
+
+        {/* SECTION 1: WHAT I BRING (DISCIPLINARY PILLARS) */}
+        <section className="space-y-6">
+          <PullUpSection duration={700} distance={28}>
+            <div className="flex items-baseline justify-between border-b border-[#E4D0D9] dark:border-[#222222] pb-3">
+              <div>
+                <span className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                  CORE DOMAINS
+                </span>
+                <h2 className="text-xl sm:text-2xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+                  What I bring
+                </h2>
+              </div>
+              <span className="text-xs font-heading dark:font-mono text-[#85697A] dark:text-neutral-400 hidden sm:inline-block">
+                Hover to expand details
+              </span>
+            </div>
+          </PullUpSection>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {pillars.map((pillar) => {
+              const expanded = isPillarExpanded(pillar.id);
+              return (
+                <div
+                  key={pillar.id}
+                  onMouseEnter={() => setHoveredPillar(pillar.id)}
+                  onMouseLeave={() => setHoveredPillar(null)}
+                  onClick={() => togglePinPillar(pillar.id)}
+                  className={`bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded p-5 flex flex-col justify-between cursor-pointer select-none ${
+                    expanded
+                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-sm'
+                      : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="w-8 h-8 rounded-md bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-neutral-200 flex items-center justify-center">
+                        {pillar.icon}
+                      </div>
+                      <span className="text-[11px] font-heading dark:font-mono text-[#85697A] dark:text-neutral-500">
+                        {expanded ? 'Expanded' : 'Hover'}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white leading-snug">
+                      {pillar.title}
+                    </h3>
+
+                    <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+                      {pillar.teaser}
+                    </p>
+
+                    {expanded && (
+                      <div className="pt-2 mt-2 border-t border-[#E4D0D9] dark:border-[#222222] space-y-1.5 animate-fadeIn">
+                        {pillar.fullText.map((paragraph, pIdx) => (
+                          <p key={pIdx} className="text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-400 leading-relaxed">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 2: PRODUCTION ROLES & WORK */}
+        <section className="space-y-6">
+          <PullUpSection duration={700} distance={28}>
+            <div className="flex items-baseline justify-between border-b border-[#E4D0D9] dark:border-[#222222] pb-3">
+              <div>
+                <span className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                  ROLES & WORKSTREAMS
+                </span>
+                <h2 className="text-xl sm:text-2xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+                  Professional Experience
+                </h2>
+              </div>
+              <span className="text-xs font-heading dark:font-mono text-[#85697A] dark:text-neutral-400 hidden sm:inline-block">
+                Hover to expand deliverables & outcomes
+              </span>
+            </div>
+          </PullUpSection>
+
+          <div className="space-y-4">
+            {experienceData.map((exp) => {
+              const expanded = isExpExpanded(exp.company);
+              return (
+                <article
+                  key={exp.company}
+                  onMouseEnter={() => setHoveredExp(exp.company)}
+                  onMouseLeave={() => setHoveredExp(null)}
+                  onClick={() => togglePinExp(exp.company)}
+                  className={`p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded cursor-pointer select-none ${
+                    expanded
+                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-sm'
+                      : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
+                  }`}
+                >
+                  {/* Summary Bar */}
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-[#EBDCE3] dark:border-[#1F1F1F] pb-3.5">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <Building2 className="w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0" />
+                        <h3 className="text-base sm:text-lg font-heading dark:font-sans font-bold text-[#4A3540] dark:text-white">
+                          {exp.company}
+                        </h3>
+                        {exp.website && (
+                          <a
+                            href={exp.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-xs font-mono text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white transition-colors"
+                          >
+                            <span>{exp.website.replace('https://', '')}</span>
+                            <ExternalLink className="w-3 h-3 text-[#85697A] dark:text-neutral-500" />
+                          </a>
+                        )}
+                      </div>
+                      <div className="text-xs sm:text-sm font-heading dark:font-sans font-medium text-[#6B5261] dark:text-neutral-300 mt-0.5">
+                        {exp.role}
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-3">
+                      <div className="text-xs font-mono text-[#85697A] dark:text-neutral-400 sm:text-right">
+                        <div className="text-[#4A3540] dark:text-white font-medium">{exp.period}</div>
+                        <div className="text-[#85697A] dark:text-neutral-500">
+                          {exp.arrangement}
+                          {exp.location ? ` · ${exp.location}` : ''}
+                        </div>
+                      </div>
+                      <div className="text-[#85697A] dark:text-neutral-400 shrink-0">
+                        {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Summary teaser */}
+                  <p className="text-xs sm:text-sm font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed pt-3">
+                    {exp.summary}
+                  </p>
+
+                  {/* Expanded Detailed Content on Hover */}
+                  {expanded && (
+                    <div className="mt-4 pt-4 border-t border-[#EBDCE3] dark:border-[#1F1F1F] space-y-4 animate-fadeIn">
+                      {/* Responsibilities */}
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
+                          Core Responsibilities & Delivery
+                        </span>
+                        <ul className="space-y-1.5 text-xs sm:text-[13px] font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-4 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                          {exp.responsibilities.map((resp, rIdx) => (
+                            <li key={rIdx} className="leading-relaxed">
+                              {resp}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Workstreams */}
+                      {exp.workstreams && exp.workstreams.length > 0 && (
+                        <div className="space-y-3 pt-2">
+                          <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
+                            Assigned Workstreams
+                          </span>
+                          <div className="grid grid-cols-1 gap-2.5">
+                            {exp.workstreams.map((ws, wIdx) => (
+                              <div
+                                key={wIdx}
+                                className="p-3 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1F1F1F] rounded-md space-y-1"
+                              >
+                                <div className="flex items-baseline justify-between gap-2">
+                                  <h4 className="text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                    {ws.title}
+                                  </h4>
+                                  <span className="text-[10px] font-mono text-[#85697A] dark:text-neutral-400">
+                                    {ws.type}
+                                  </span>
+                                </div>
+                                <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                                  {ws.summary}
+                                </p>
+                                {ws.contributions && (
+                                  <ul className="mt-1 space-y-0.5 text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-3 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                                    {ws.contributions.map((c, cIdx) => (
+                                      <li key={cIdx}>{c}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Outcomes */}
+                      {exp.outcomes && exp.outcomes.length > 0 && (
+                        <div className="space-y-1.5 pt-2">
+                          <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
+                            Recorded Outcomes
+                          </span>
+                          <ul className="space-y-1 text-xs font-heading dark:font-sans text-[#4A3540] dark:text-neutral-300 pl-4 list-disc marker:text-[#6B4B5C] dark:marker:text-white">
+                            {exp.outcomes.map((out, oIdx) => (
+                              <li key={oIdx}>{out}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Tools as clean unboxed text tags */}
+                      {exp.tools && exp.tools.length > 0 && (
+                        <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#85697A] dark:text-neutral-400">
+                          <span className="text-[#85697A] dark:text-neutral-500 font-heading">Tools:</span>
+                          {exp.tools.map((t, tIdx, arr) => (
+                            <span key={tIdx} className="text-[#6B5261] dark:text-neutral-300">
+                              {t}{tIdx < arr.length - 1 ? ' ·' : ''}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 3: DEVELOPMENT TRAJECTORY */}
+        <section className="space-y-6 pt-4 border-t border-[#E4D0D9] dark:border-[#222222]">
+          <PullUpSection duration={700} distance={28}>
+            <div>
+              <span className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                CHRONOLOGY
+              </span>
+              <h2 className="text-xl sm:text-2xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+                Development Over Time
+              </h2>
+            </div>
+          </PullUpSection>
+
+          <div className="relative border-l-2 border-[#E4D0D9] dark:border-[#222222] ml-2 sm:ml-4 pl-5 sm:pl-8 space-y-6">
+            {trajectoryMilestones.map((milestone, idx) => (
+              <div key={idx} className="relative group space-y-1.5">
+                <div
+                  className="absolute -left-[27px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#D9BFCC] dark:bg-[#333333] border-2 border-[#F8F2EF] dark:border-[#0C0C0C]"
+                  aria-hidden="true"
+                />
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#85697A] dark:text-neutral-400">
+                  <span className="tabular-nums text-[#4A3540] dark:text-white font-medium">{milestone.period}</span>
+                  {milestone.organization && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#6B5261] dark:text-neutral-300 font-heading">{milestone.organization}</span>
+                    </>
+                  )}
+                </div>
+                <h3 className="text-base font-heading dark:font-sans font-bold text-[#4A3540] dark:text-white">
+                  {milestone.title}
+                </h3>
+                <p className="text-xs sm:text-sm font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+                  {milestone.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};

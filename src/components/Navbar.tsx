@@ -23,9 +23,10 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Order: About should be before projects, skills and the rest
+  // Navigation links
   const navLinks = [
-    { label: 'About', path: '/about' },
+    { label: 'About', path: '/#about' },
+    { label: 'Experience', path: '/experience' },
     { label: 'Projects', path: '/projects' },
     { label: 'Skills & Tools', path: '/skills-tools' },
     { label: 'Education & Recognition', path: '/education-recognition' },
@@ -35,6 +36,9 @@ export const Navbar: React.FC = () => {
   const isActive = (path: string) => {
     if (path === '/projects') {
       return location.pathname === '/projects' || location.pathname.startsWith('/projects/');
+    }
+    if (path === '/#about') {
+      return location.pathname === '/' && location.hash === '#about';
     }
     return location.pathname === path;
   };
@@ -46,16 +50,28 @@ export const Navbar: React.FC = () => {
     }
   };
 
+  const handleNavClick = (path: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (path === '/#about') {
+      if (location.pathname === '/') {
+        e.preventDefault();
+        const el = document.getElementById('about');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 w-full backdrop-blur-md transition-all duration-200 ${
         scrolled
-          ? 'bg-[#F8F2EF]/95 dark:bg-black/95 border-b border-[#E4D0D9] dark:border-[#222222] shadow-sm shadow-[#4A3540]/5 dark:shadow-black/80'
-          : 'bg-[#F8F2EF]/85 dark:bg-black/85 border-b border-[#EBDCE3] dark:border-[#141414]'
+          ? 'bg-[#F8F2EF]/95 dark:bg-[#0C0C0C]/95 border-b border-[#E4D0D9] dark:border-[#222222] shadow-sm shadow-[#4A3540]/5'
+          : 'bg-[#F8F2EF]/85 dark:bg-[#0C0C0C]/85 border-b border-[#EBDCE3] dark:border-[#1F1F1F]'
       }`}
     >
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Brand / Name Logo with playful Toodles touch */}
+        {/* Brand / Name Logo */}
         <Link
           to="/"
           onClick={handleLogoClick}
@@ -84,6 +100,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={(e) => handleNavClick(link.path, e)}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white rounded-md px-1.5 ${
                   active
                     ? 'text-[#4A3540] dark:text-white font-semibold'
@@ -111,7 +128,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center p-2 text-[#6B5261] dark:text-neutral-300 hover:text-[#4A3540] dark:hover:text-white bg-[#F1E7E6] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#242424] rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white"
+            className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center p-2 text-[#6B5261] dark:text-neutral-300 hover:text-[#4A3540] dark:hover:text-white bg-[#F1E7E6] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#242424] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
@@ -123,7 +140,7 @@ export const Navbar: React.FC = () => {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden border-b border-[#E4D0D9] dark:border-[#1A1A1A] bg-[#FFFCFA] dark:bg-[#0A0A0A] px-4 pt-3 pb-6 animate-in slide-in-from-top-1 duration-150 shadow-lg shadow-[#4A3540]/5 dark:shadow-black/50"
+          className="md:hidden border-b border-[#E4D0D9] dark:border-[#222222] bg-[#FFFCFA] dark:bg-[#121212] px-4 pt-3 pb-6 animate-in slide-in-from-top-1 duration-150 shadow-lg shadow-[#4A3540]/5"
           role="dialog"
           aria-label="Mobile Navigation"
         >
@@ -134,10 +151,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-4 py-3 text-sm sm:text-base min-h-[44px] rounded-xl dark:rounded transition-colors flex items-center justify-between ${
+                  onClick={(e) => {
+                    handleNavClick(link.path, e);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`px-4 py-3 text-sm sm:text-base min-h-[44px] rounded-md transition-colors flex items-center justify-between ${
                     active
-                      ? 'bg-[#F1E7E6] dark:bg-[#141414] text-[#4A3540] dark:text-white font-semibold border border-[#E4D0D9] dark:border-transparent'
-                      : 'text-[#85697A] dark:text-neutral-400 hover:bg-[#F8F2EF] dark:hover:bg-[#141414] hover:text-[#4A3540] dark:hover:text-white'
+                      ? 'bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-white font-semibold border border-[#E4D0D9] dark:border-transparent'
+                      : 'text-[#85697A] dark:text-neutral-400 hover:bg-[#F8F2EF] dark:hover:bg-[#1C1C1C] hover:text-[#4A3540] dark:hover:text-white'
                   }`}
                 >
                   <span>{link.label}</span>

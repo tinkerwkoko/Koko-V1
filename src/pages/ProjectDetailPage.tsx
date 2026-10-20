@@ -24,7 +24,7 @@ export const ProjectDetailPage: React.FC = () => {
   const slides = project.slides || [];
 
   return (
-    <article className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-black text-[#4A3540] dark:text-white min-h-screen transition-colors duration-200">
+    <article className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
       <div className="max-w-5xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Back Link */}
         <div>

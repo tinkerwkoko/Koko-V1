@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      <footer className="border-t border-[#E4D0D9] dark:border-[#171717] bg-[#F1E7E6] dark:bg-black text-[#85697A] dark:text-neutral-400 text-sm transition-colors duration-200">
+      <footer className="border-t border-[#E4D0D9] dark:border-[#1F1F1F] bg-[#F1E7E6] dark:bg-[#0C0C0C] text-[#85697A] dark:text-neutral-400 text-sm transition-colors duration-200">
         <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           {/* Connect links row */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-10 border-b border-[#E4D0D9] dark:border-[#171717]">
@@ -60,8 +60,8 @@ export const Footer: React.FC = () => {
           {/* Bottom Bar */}
           <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-body dark:font-sans text-[#85697A] dark:text-neutral-500">
             <div>© {currentYear} Kosi Amamchukwu. All rights reserved.</div>
-            <div className="text-[11px] font-heading dark:font-sans text-[#85697A] dark:text-neutral-500">
-              Designed with care & systems discipline.
+            <div className="text-[11px] font-heading dark:font-mono text-[#85697A] dark:text-neutral-500">
+              Lagos, Nigeria · Available Globally
             </div>
           </div>
         </div>

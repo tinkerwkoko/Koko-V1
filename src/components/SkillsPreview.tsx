@@ -79,7 +79,7 @@ export const SkillsPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#171717] bg-[#F8F2EF] dark:bg-black transition-colors duration-200">
+    <section className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#1F1F1F] bg-[#F8F2EF] dark:bg-[#0C0C0C] transition-colors duration-200">
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with PullUp */}
         <PullUpSection duration={750} distance={32}>
@@ -90,25 +90,25 @@ export const SkillsPreview: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1.5">
               What I work with
             </h2>
-            <p className="text-sm sm:text-base font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 mt-2 leading-relaxed">
               I work across product definition, software development, technical systems, business analysis, and data workflows. I combine structured problem-solving with hands-on prototyping, technical documentation, and implementation-focused work.
             </p>
           </div>
         </PullUpSection>
 
-        {/* 4 Curated Groups Grid - Animatic Staggered Pull Up */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* 4 Curated Groups Grid */}
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {groups.map((group, idx) => (
             <PullUpSection
               key={group.title}
-              delay={idx * 90}
-              duration={800}
-              distance={40}
+              delay={idx * 80}
+              duration={750}
+              distance={36}
               className="h-full"
             >
-              <div className="h-full bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded p-5 sm:p-6 flex flex-col justify-between hover:border-[#D9BFCC] dark:hover:border-[#333333] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300">
+              <div className="h-full bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded p-5 flex flex-col justify-between hover:border-[#D9BFCC] dark:hover:border-[#383838] shadow-xs dark:shadow-none transition-all duration-200">
                 <div>
-                  <div className={`w-10 h-10 rounded-2xl dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-3 flex items-center justify-center mb-3 sm:mb-4 ${group.iconBg} border border-black/5 dark:border-transparent`}>
+                  <div className={`w-8 h-8 rounded-md dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center mb-3 ${group.iconBg}`}>
                     {group.icon}
                   </div>
                   <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white leading-snug">

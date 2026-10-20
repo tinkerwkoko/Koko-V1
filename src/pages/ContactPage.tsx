@@ -141,7 +141,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-black text-[#4A3540] dark:text-white min-h-screen transition-colors duration-200">
+    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header with Animatic Pull Up */}
         <PullUpSection duration={750} distance={32}>
@@ -152,17 +152,17 @@ export const ContactPage: React.FC = () => {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
               Let's talk.
             </h1>
-            <p className="text-base sm:text-lg font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+            <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
               If you're working on a product, untangling a complex process, or looking for someone who can connect business needs with technical execution, I'd be glad to hear from you.
             </p>
           </div>
         </PullUpSection>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-          {/* Direct Communication Channels with Pull Up */}
+          {/* Direct Communication Channels */}
           <div className="md:col-span-4 xl:col-span-4 space-y-6">
             <PullUpSection delay={100} duration={750} distance={36}>
-              <div className="p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-5 shadow-[0_8px_30px_rgba(74,53,64,0.04)] dark:shadow-none">
+              <div className="p-6 bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded space-y-5 shadow-xs dark:shadow-none">
                 <h2 className="text-sm font-heading dark:font-sans font-semibold uppercase tracking-wider text-[#4A3540] dark:text-white">
                   Direct Channels
                 </h2>
@@ -171,7 +171,7 @@ export const ContactPage: React.FC = () => {
                   {/* Email with copy button */}
                   <div className="space-y-1.5">
                     <span className="text-[#85697A] dark:text-neutral-500 block font-heading dark:font-mono">Email</span>
-                    <div className="flex items-center justify-between p-3 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-xl dark:rounded">
+                    <div className="flex items-center justify-between p-3 bg-[#F8F2EF] dark:bg-[#181818] border border-[#E4D0D9] dark:border-[#262626] rounded-md">
                       <a
                         href="mailto:kosiamamchukwu@gmail.com"
                         className="text-[#4A3540] dark:text-white hover:text-[#6B4B5C] dark:hover:text-neutral-300 font-heading dark:font-mono font-medium truncate mr-2"
@@ -196,7 +196,7 @@ export const ContactPage: React.FC = () => {
                       href="https://www.linkedin.com/in/kosisoamamchukwu/"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 p-3 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-xl dark:rounded text-[#4A3540] dark:text-white hover:border-[#D9BFCC] dark:hover:border-[#383838] transition-colors font-heading dark:font-sans"
+                      className="flex items-center gap-2.5 p-3 bg-[#F8F2EF] dark:bg-[#181818] border border-[#E4D0D9] dark:border-[#262626] rounded-md text-[#4A3540] dark:text-white hover:border-[#D9BFCC] dark:hover:border-[#383838] transition-colors font-heading dark:font-sans"
                     >
                       <Linkedin className="w-4 h-4 text-[#85697A] dark:text-neutral-300" />
                       <span>linkedin.com/in/kosisoamamchukwu</span>
@@ -210,7 +210,7 @@ export const ContactPage: React.FC = () => {
                       href="https://github.com/tinkerwkoko"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 p-3 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-xl dark:rounded text-[#4A3540] dark:text-white hover:border-[#D9BFCC] dark:hover:border-[#383838] transition-colors font-heading dark:font-sans"
+                      className="flex items-center gap-2.5 p-3 bg-[#F8F2EF] dark:bg-[#181818] border border-[#E4D0D9] dark:border-[#262626] rounded-md text-[#4A3540] dark:text-white hover:border-[#D9BFCC] dark:hover:border-[#383838] transition-colors font-heading dark:font-sans"
                     >
                       <Github className="w-4 h-4 text-[#85697A] dark:text-neutral-300" />
                       <span>github.com/tinkerwkoko</span>
@@ -221,7 +221,7 @@ export const ContactPage: React.FC = () => {
             </PullUpSection>
 
             <PullUpSection delay={150} duration={750} distance={36}>
-              <div className="p-5 bg-[#F6DDD3]/50 dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl dark:rounded text-xs sm:text-sm font-body dark:font-sans text-[#5A3528] dark:text-neutral-300 leading-relaxed">
+              <div className="p-5 bg-[#F6DDD3]/50 dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded text-xs sm:text-sm font-heading dark:font-sans text-[#5A3528] dark:text-neutral-300 leading-relaxed">
                 <strong className="text-[#5A3528] dark:text-white block mb-1 font-heading dark:font-mono uppercase tracking-wider text-[11px]">
                   Availability Status
                 </strong>
@@ -233,7 +233,7 @@ export const ContactPage: React.FC = () => {
           {/* Functional Connected Contact Form with Pull Up */}
           <div className="md:col-span-8 xl:col-span-8">
             <PullUpSection delay={120} duration={800} distance={44}>
-              <div className="bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded p-6 sm:p-8 shadow-[0_8px_30px_rgba(74,53,64,0.04)] dark:shadow-none">
+              <div className="bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded p-6 sm:p-8 shadow-xs dark:shadow-none">
                 <h2 className="text-base sm:text-lg font-heading dark:font-sans font-bold text-[#4A3540] dark:text-white mb-4">
                   Send a Message
                 </h2>

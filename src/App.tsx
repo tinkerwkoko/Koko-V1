@@ -8,6 +8,7 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { SkillsToolsPage } from './pages/SkillsToolsPage';
 import { EducationRecognitionPage } from './pages/EducationRecognitionPage';
 import { AboutPage } from './pages/AboutPage';
+import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
 import { SmoothScroll } from './components/SmoothScroll';
 
@@ -20,6 +21,7 @@ function RouteMetadata() {
     const titles: Record<string, string> = {
       '/': 'Kosi Amamchukwu | Product Management, Systems & Engineering',
       '/about': 'About | Kosi Amamchukwu',
+      '/experience': 'Experience & Capabilities | Kosi Amamchukwu',
       '/projects': 'Projects & Case Studies | Kosi Amamchukwu',
       '/skills-tools': 'Skills & Tools | Kosi Amamchukwu',
       '/education-recognition': 'Education & Recognition | Kosi Amamchukwu',
@@ -56,25 +58,26 @@ export default function App() {
       <BrowserRouter>
         <SmoothScroll>
           <RouteMetadata />
-          <div className="min-h-screen flex flex-col bg-[#F8F2EF] dark:bg-black text-[#4A3540] dark:text-white transition-colors duration-200">
+          <div className="min-h-screen flex flex-col bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 transition-colors duration-200">
             <Navbar />
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<HomePage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/skills-tools" element={<SkillsToolsPage />} />
-              <Route path="/education-recognition" element={<EducationRecognitionPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              {/* Catch-all redirects back to home */}
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </SmoothScroll>
-    </BrowserRouter>
-  </ThemeProvider>
-);
+                <Route path="/experience" element={<ExperiencePage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/skills-tools" element={<SkillsToolsPage />} />
+                <Route path="/education-recognition" element={<EducationRecognitionPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                {/* Catch-all redirects back to home */}
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </SmoothScroll>
+      </BrowserRouter>
+    </ThemeProvider>
+  );
 }

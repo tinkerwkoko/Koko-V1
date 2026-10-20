@@ -24,18 +24,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   };
 
   return (
-    <article className="group relative bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded overflow-hidden hover:border-[#D9BFCC] dark:hover:border-[#333333] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_16px_36px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300 flex flex-col">
-      {/* Visual Header / Cover Image that animates on hover */}
-      <div className="relative h-44 sm:h-56 w-full overflow-hidden bg-[#F1E7E6] dark:bg-[#121212]">
+    <article className="group relative bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded overflow-hidden hover:border-[#D9BFCC] dark:hover:border-[#383838] shadow-xs dark:shadow-none transition-all duration-200 flex flex-col">
+      {/* Visual Header / Cover Image */}
+      <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[#F1E7E6] dark:bg-[#181818]">
         {project.coverImage ? (
           <img
             src={project.coverImage}
             alt={`${project.title} interface showcase`}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.96] dark:brightness-[0.88] group-hover:brightness-100"
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-102"
           />
         ) : (
-          <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-[#F5ECE9] to-[#EBDCE3] dark:from-[#121212] dark:to-[#0A0A0A]">
+          <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-[#F5ECE9] dark:bg-[#181818]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-heading dark:font-mono font-medium text-[#85697A] dark:text-neutral-400">
                 {project.status}
@@ -48,16 +48,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </div>
         )}
 
-        {/* Subtle gradient vignette to blend image with card content in dark mode */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FFFCFA]/40 dark:from-[#0A0A0A] via-transparent to-transparent pointer-events-none" />
-
-        {/* Top Floating Meta on Image with rounded pill badges in light mode, clean boxes in dark mode */}
+        {/* Top Meta on Image: clean solid tags */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs pointer-events-none">
-          <span className="bg-[#FFFCFA]/95 dark:bg-black/90 text-[#4A3540] dark:text-white border border-[#E4D0D9] dark:border-[#222222] px-2.5 py-0.5 rounded-full dark:rounded text-[10px] sm:text-[11px] font-heading dark:font-mono font-medium shadow-sm backdrop-blur-sm">
+          <span className="bg-[#FFFCFA] dark:bg-[#141414] text-[#4A3540] dark:text-white border border-[#E4D0D9] dark:border-[#262626] px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-heading dark:font-mono font-medium shadow-xs">
             {project.status}
           </span>
           {project.timeframe && (
-            <span className="bg-[#FFFCFA]/95 dark:bg-black/90 text-[#6B5261] dark:text-neutral-300 border border-[#E4D0D9] dark:border-[#222222] px-2.5 py-0.5 rounded-full dark:rounded text-[10px] sm:text-[11px] font-mono tabular-nums shadow-sm backdrop-blur-sm">
+            <span className="bg-[#FFFCFA] dark:bg-[#141414] text-[#6B5261] dark:text-neutral-300 border border-[#E4D0D9] dark:border-[#262626] px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-mono tabular-nums shadow-xs">
               {project.timeframe}
             </span>
           )}
