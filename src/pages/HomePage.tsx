@@ -76,10 +76,10 @@ export const HomePage: React.FC = () => {
             <PullUpSection duration={750} distance={32}>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
-                {/* Left Column: Narrative & Philosophy */}
-                <div className="md:col-span-7 space-y-4">
+                {/* Text Column: Below picture on mobile, left column on desktop */}
+                <div className="order-2 md:order-1 md:col-span-7 space-y-4">
                   <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-                    PHILOSOPHY & PERSPECTIVE
+                    ABOUT ME
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
                     How I think about problems.
@@ -105,28 +105,15 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Clean Circle Portrait Frame (Beside text on right) */}
-                <div className="md:col-span-5 flex flex-col items-center justify-center">
-                  <div className="relative">
-                    {/* Clean circular portrait frame: no K monogram, no glow */}
-                    <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full border-2 border-[#E4D0D9] dark:border-[#2E2E2E] bg-[#FFFCFA] dark:bg-[#141414] overflow-hidden shadow-sm dark:shadow-none p-1 sm:p-1.5">
-                      <div className="w-full h-full rounded-full overflow-hidden bg-[#F1E7E6] dark:bg-[#1C1C1C]">
-                        <img
-                          src={kosiPortrait}
-                          alt="Kosi Amamchukwu"
-                          className="w-full h-full object-cover object-[center_20%] select-none pointer-events-none"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Subtle caption */}
-                  <div className="mt-3.5 text-center">
-                    <div className="text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                      Kosi Amamchukwu
-                    </div>
-                    <div className="text-[11px] sm:text-xs font-mono text-[#85697A] dark:text-neutral-400 mt-0.5">
-                      Lagos, Nigeria · Available for Global Roles
+                {/* Picture Column: Above text on mobile, right column on desktop */}
+                <div className="order-1 md:order-2 md:col-span-5 flex flex-col items-center justify-center">
+                  <div className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full border-2 border-[#E4D0D9] dark:border-[#2E2E2E] bg-[#FFFCFA] dark:bg-[#141414] overflow-hidden shadow-xs dark:shadow-none p-1 sm:p-1.5">
+                    <div className="w-full h-full rounded-full overflow-hidden bg-[#F1E7E6] dark:bg-[#1C1C1C]">
+                      <img
+                        src={kosiPortrait}
+                        alt="Kosi Amamchukwu"
+                        className="w-full h-full object-cover object-[center_20%] select-none pointer-events-none"
+                      />
                     </div>
                   </div>
                 </div>

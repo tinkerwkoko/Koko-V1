@@ -6,8 +6,7 @@ import {
   Briefcase,
   Building2,
   ExternalLink,
-  ChevronDown,
-  ChevronUp
+  ChevronDown
 } from 'lucide-react';
 import { experienceData } from '../data/experience';
 import { trajectoryMilestones } from '../data/trajectory';
@@ -102,7 +101,7 @@ export const ExperiencePage: React.FC = () => {
               Experience & Capabilities
             </h1>
             <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-              Professional history across technical product management, business analysis, software development, and systems engineering. Hover over any capability or role to expand details.
+              Professional history across technical product management, business analysis, software development, and systems engineering.
             </p>
           </div>
         </PullUpSection>
@@ -119,9 +118,6 @@ export const ExperiencePage: React.FC = () => {
                   What I bring
                 </h2>
               </div>
-              <span className="text-xs font-heading dark:font-mono text-[#85697A] dark:text-neutral-400 hidden sm:inline-block">
-                Hover to expand details
-              </span>
             </div>
           </PullUpSection>
 
@@ -145,9 +141,11 @@ export const ExperiencePage: React.FC = () => {
                       <div className="w-8 h-8 rounded-md bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-neutral-200 flex items-center justify-center">
                         {pillar.icon}
                       </div>
-                      <span className="text-[11px] font-heading dark:font-mono text-[#85697A] dark:text-neutral-500">
-                        {expanded ? 'Expanded' : 'Hover'}
-                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-[#85697A] dark:text-neutral-400 transition-transform duration-300 ${
+                          expanded ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
                     </div>
 
                     <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white leading-snug">
@@ -158,15 +156,22 @@ export const ExperiencePage: React.FC = () => {
                       {pillar.teaser}
                     </p>
 
-                    {expanded && (
-                      <div className="pt-2 mt-2 border-t border-[#E4D0D9] dark:border-[#222222] space-y-1.5 animate-fadeIn">
-                        {pillar.fullText.map((paragraph, pIdx) => (
-                          <p key={pIdx} className="text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-400 leading-relaxed">
-                            {paragraph}
-                          </p>
-                        ))}
+                    {/* Hardware-accelerated Smooth CSS Grid Transition */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pt-2.5 mt-2.5 border-t border-[#E4D0D9] dark:border-[#222222] space-y-1.5">
+                          {pillar.fullText.map((paragraph, pIdx) => (
+                            <p key={pIdx} className="text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 leading-relaxed">
+                              {paragraph}
+                            </p>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               );
@@ -186,9 +191,6 @@ export const ExperiencePage: React.FC = () => {
                   Professional Experience
                 </h2>
               </div>
-              <span className="text-xs font-heading dark:font-mono text-[#85697A] dark:text-neutral-400 hidden sm:inline-block">
-                Hover to expand deliverables & outcomes
-              </span>
             </div>
           </PullUpSection>
 
@@ -241,9 +243,11 @@ export const ExperiencePage: React.FC = () => {
                           {exp.location ? ` · ${exp.location}` : ''}
                         </div>
                       </div>
-                      <div className="text-[#85697A] dark:text-neutral-400 shrink-0">
-                        {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0 transition-transform duration-300 ${
+                          expanded ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
                     </div>
                   </div>
 
@@ -252,86 +256,92 @@ export const ExperiencePage: React.FC = () => {
                     {exp.summary}
                   </p>
 
-                  {/* Expanded Detailed Content on Hover */}
-                  {expanded && (
-                    <div className="mt-4 pt-4 border-t border-[#EBDCE3] dark:border-[#1F1F1F] space-y-4 animate-fadeIn">
-                      {/* Responsibilities */}
-                      <div className="space-y-2">
-                        <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
-                          Core Responsibilities & Delivery
-                        </span>
-                        <ul className="space-y-1.5 text-xs sm:text-[13px] font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-4 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
-                          {exp.responsibilities.map((resp, rIdx) => (
-                            <li key={rIdx} className="leading-relaxed">
-                              {resp}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Workstreams */}
-                      {exp.workstreams && exp.workstreams.length > 0 && (
-                        <div className="space-y-3 pt-2">
-                          <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
-                            Assigned Workstreams
+                  {/* Hardware-accelerated Smooth CSS Grid Transition on Hover */}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="mt-4 pt-4 border-t border-[#EBDCE3] dark:border-[#1F1F1F] space-y-4">
+                        {/* Responsibilities */}
+                        <div className="space-y-2">
+                          <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                            Core Responsibilities & Delivery
                           </span>
-                          <div className="grid grid-cols-1 gap-2.5">
-                            {exp.workstreams.map((ws, wIdx) => (
-                              <div
-                                key={wIdx}
-                                className="p-3 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1F1F1F] rounded-md space-y-1"
-                              >
-                                <div className="flex items-baseline justify-between gap-2">
-                                  <h4 className="text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                                    {ws.title}
-                                  </h4>
-                                  <span className="text-[10px] font-mono text-[#85697A] dark:text-neutral-400">
-                                    {ws.type}
-                                  </span>
-                                </div>
-                                <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
-                                  {ws.summary}
-                                </p>
-                                {ws.contributions && (
-                                  <ul className="mt-1 space-y-0.5 text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-3 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
-                                    {ws.contributions.map((c, cIdx) => (
-                                      <li key={cIdx}>{c}</li>
-                                    ))}
-                                  </ul>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Outcomes */}
-                      {exp.outcomes && exp.outcomes.length > 0 && (
-                        <div className="space-y-1.5 pt-2">
-                          <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
-                            Recorded Outcomes
-                          </span>
-                          <ul className="space-y-1 text-xs font-heading dark:font-sans text-[#4A3540] dark:text-neutral-300 pl-4 list-disc marker:text-[#6B4B5C] dark:marker:text-white">
-                            {exp.outcomes.map((out, oIdx) => (
-                              <li key={oIdx}>{out}</li>
+                          <ul className="space-y-1.5 text-xs sm:text-[13px] font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-4 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                            {exp.responsibilities.map((resp, rIdx) => (
+                              <li key={rIdx} className="leading-relaxed">
+                                {resp}
+                              </li>
                             ))}
                           </ul>
                         </div>
-                      )}
 
-                      {/* Tools as clean unboxed text tags */}
-                      {exp.tools && exp.tools.length > 0 && (
-                        <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#85697A] dark:text-neutral-400">
-                          <span className="text-[#85697A] dark:text-neutral-500 font-heading">Tools:</span>
-                          {exp.tools.map((t, tIdx, arr) => (
-                            <span key={tIdx} className="text-[#6B5261] dark:text-neutral-300">
-                              {t}{tIdx < arr.length - 1 ? ' ·' : ''}
+                        {/* Workstreams */}
+                        {exp.workstreams && exp.workstreams.length > 0 && (
+                          <div className="space-y-3 pt-2">
+                            <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                              Assigned Workstreams
                             </span>
-                          ))}
-                        </div>
-                      )}
+                            <div className="grid grid-cols-1 gap-2.5">
+                              {exp.workstreams.map((ws, wIdx) => (
+                                <div
+                                  key={wIdx}
+                                  className="p-3 bg-[#F8F2EF] dark:bg-[#181818] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1"
+                                >
+                                  <div className="flex items-baseline justify-between gap-2">
+                                    <h4 className="text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                      {ws.title}
+                                    </h4>
+                                    <span className="text-[10px] font-mono text-[#85697A] dark:text-neutral-400">
+                                      {ws.type}
+                                    </span>
+                                  </div>
+                                  <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+                                    {ws.summary}
+                                  </p>
+                                  {ws.contributions && (
+                                    <ul className="mt-1 space-y-0.5 text-xs font-heading dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-3 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                                      {ws.contributions.map((c, cIdx) => (
+                                        <li key={cIdx}>{c}</li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Outcomes */}
+                        {exp.outcomes && exp.outcomes.length > 0 && (
+                          <div className="space-y-1.5 pt-2">
+                            <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
+                              Recorded Outcomes
+                            </span>
+                            <ul className="space-y-1 text-xs font-heading dark:font-sans text-[#4A3540] dark:text-neutral-200 pl-4 list-disc marker:text-[#6B4B5C] dark:marker:text-white">
+                              {exp.outcomes.map((out, oIdx) => (
+                                <li key={oIdx}>{out}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {/* Tools as clean unboxed text tags */}
+                        {exp.tools && exp.tools.length > 0 && (
+                          <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#85697A] dark:text-neutral-400">
+                            <span className="text-[#85697A] dark:text-neutral-400 font-heading">Tools:</span>
+                            {exp.tools.map((t, tIdx, arr) => (
+                              <span key={tIdx} className="text-[#6B5261] dark:text-neutral-300">
+                                {t}{tIdx < arr.length - 1 ? ' ·' : ''}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </article>
               );
             })}

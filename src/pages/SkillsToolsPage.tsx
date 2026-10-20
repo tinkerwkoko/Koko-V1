@@ -3,8 +3,7 @@ import {
   Search,
   Layers,
   Wrench,
-  ChevronDown,
-  ChevronUp
+  ChevronDown
 } from 'lucide-react';
 import { skillsCategories, toolsCategories } from '../data/skillsTools';
 import { PullUpSection } from '../components/PullUpSection';
@@ -69,12 +68,12 @@ export const SkillsToolsPage: React.FC = () => {
               Skills & Tools
             </h1>
             <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-              A structured inventory distinguishing <strong className="text-[#4A3540] dark:text-white font-semibold">Skills</strong> (what I can do) from <strong className="text-[#4A3540] dark:text-white font-semibold">Tools & Technologies</strong> (what I use). Default collapsed; hover over any card to expand.
+              A structured inventory distinguishing <strong className="text-[#4A3540] dark:text-white font-semibold">Skills</strong> (what I can do) from <strong className="text-[#4A3540] dark:text-white font-semibold">Tools & Technologies</strong> (what I use). Grounded in verified project evidence and technical specifications.
             </p>
           </div>
         </PullUpSection>
 
-        {/* View Controls & Search Bar (Expand/Collapse buttons removed per request) */}
+        {/* View Controls & Search Bar */}
         <PullUpSection delay={100} duration={700} distance={24}>
           <div className="pb-4 border-b border-[#E4D0D9] dark:border-[#222222] flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Text-based Segmented View Filter */}
@@ -194,33 +193,41 @@ export const SkillsToolsPage: React.FC = () => {
                           {category.description}
                         </p>
                       </div>
-                      <div className="text-[#85697A] dark:text-neutral-400 shrink-0">
-                        {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0 transition-transform duration-300 ${
+                          expanded ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
                     </div>
 
-                    {/* Expanded Content on Hover */}
-                    {expanded && (
-                      <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111] animate-fadeIn">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
-                          {category.skills.map((skill, idx) => (
-                            <div
-                              key={idx}
-                              className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
-                            >
-                              <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                                {skill.name}
-                              </div>
-                              {skill.context && (
-                                <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
-                                  {skill.context}
+                    {/* Smooth CSS Grid Expansion */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111]">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+                            {category.skills.map((skill, idx) => (
+                              <div
+                                key={idx}
+                                className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
+                              >
+                                <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                  {skill.name}
                                 </div>
-                              )}
-                            </div>
-                          ))}
+                                {skill.context && (
+                                  <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                                    {skill.context}
+                                  </div>
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -267,33 +274,41 @@ export const SkillsToolsPage: React.FC = () => {
                           {category.description}
                         </p>
                       </div>
-                      <div className="text-[#85697A] dark:text-neutral-400 shrink-0">
-                        {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0 transition-transform duration-300 ${
+                          expanded ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
                     </div>
 
-                    {/* Expanded Content on Hover */}
-                    {expanded && (
-                      <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111] animate-fadeIn">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
-                          {category.tools.map((tool, idx) => (
-                            <div
-                              key={idx}
-                              className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
-                            >
-                              <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                                {tool.name}
-                              </div>
-                              {tool.purpose && (
-                                <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
-                                  {tool.purpose}
+                    {/* Smooth CSS Grid Expansion */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111]">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+                            {category.tools.map((tool, idx) => (
+                              <div
+                                key={idx}
+                                className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
+                              >
+                                <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                  {tool.name}
                                 </div>
-                              )}
-                            </div>
-                          ))}
+                                {tool.purpose && (
+                                  <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                                    {tool.purpose}
+                                  </div>
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
