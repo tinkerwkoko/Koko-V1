@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { skillsCategories, toolsCategories } from '../data/skillsTools';
 import { PullUpSection } from '../components/PullUpSection';
+import { useHoverExpansion } from '../hooks/useHoverExpansion';
 
 type ViewMode = 'all' | 'skills' | 'tools';
 
@@ -14,18 +15,13 @@ export const SkillsToolsPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('all');
   const [searchQuery, setSearchQuery] = useState('');
   
-  // Hover & pin state for hover expand/collapse
-  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
-  const [pinnedCategory, setPinnedCategory] = useState<string | null>(null);
+  // Hover & pin state managed with scroll suppression
+  const categoriesControl = useHoverExpansion<string>();
 
   const isExpanded = (id: string) => {
     // If user is actively searching, expand matching categories
     if (searchQuery.trim().length > 0) return true;
-    return hoveredCategory === id || pinnedCategory === id;
-  };
-
-  const togglePin = (id: string) => {
-    setPinnedCategory((prev) => (prev === id ? null : id));
+    return categoriesControl.isExpanded(id);
   };
 
   // Filter skills
@@ -174,10 +170,10 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onMouseEnter={() => setHoveredCategory(category.id)}
-                    onMouseLeave={() => setHoveredCategory(null)}
-                    onClick={() => togglePin(category.id)}
-                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+                    onMouseEnter={() => categoriesControl.handleMouseEnter(category.id)}
+                    onMouseLeave={categoriesControl.handleMouseLeave}
+                    onClick={() => categoriesControl.togglePin(category.id)}
+                    className={`hover-expand-card bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
                       expanded
                         ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                         : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
@@ -202,7 +198,7 @@ export const SkillsToolsPage: React.FC = () => {
 
                     {/* Smooth CSS Grid Expansion */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      className={`hover-expand-grid ${
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
@@ -255,10 +251,10 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onMouseEnter={() => setHoveredCategory(category.id)}
-                    onMouseLeave={() => setHoveredCategory(null)}
-                    onClick={() => togglePin(category.id)}
-                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+                    onMouseEnter={() => categoriesControl.handleMouseEnter(category.id)}
+                    onMouseLeave={categoriesControl.handleMouseLeave}
+                    onClick={() => categoriesControl.togglePin(category.id)}
+                    className={`hover-expand-card bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
                       expanded
                         ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                         : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
@@ -283,7 +279,7 @@ export const SkillsToolsPage: React.FC = () => {
 
                     {/* Smooth CSS Grid Expansion */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      className={`hover-expand-grid ${
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >

@@ -68,23 +68,16 @@ const pillars: Pillar[] = [
 ];
 
 export const ExperiencePage: React.FC = () => {
-  // Collapsible state for Pillars (expanded on hover or click)
-  const [hoveredPillar, setHoveredPillar] = useState<string | null>(null);
-  const [pinnedPillar, setPinnedPillar] = useState<string | null>(null);
+  // Manual click-to-toggle state (no hover trigger)
+  const [openPillars, setOpenPillars] = useState<Record<string, boolean>>({});
+  const [openExps, setOpenExps] = useState<Record<string, boolean>>({});
 
-  // Collapsible state for Experience cards (expanded on hover or click)
-  const [hoveredExp, setHoveredExp] = useState<string | null>(null);
-  const [pinnedExp, setPinnedExp] = useState<string | null>(null);
-
-  const isPillarExpanded = (id: string) => hoveredPillar === id || pinnedPillar === id;
-  const isExpExpanded = (company: string) => hoveredExp === company || pinnedExp === company;
-
-  const togglePinPillar = (id: string) => {
-    setPinnedPillar((prev) => (prev === id ? null : id));
+  const togglePillar = (id: string) => {
+    setOpenPillars((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const togglePinExp = (company: string) => {
-    setPinnedExp((prev) => (prev === company ? null : company));
+  const toggleExp = (company: string) => {
+    setOpenExps((prev) => ({ ...prev, [company]: !prev[company] }));
   };
 
   return (
@@ -123,16 +116,14 @@ export const ExperiencePage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {pillars.map((pillar) => {
-              const expanded = isPillarExpanded(pillar.id);
+              const expanded = !!openPillars[pillar.id];
               return (
                 <div
                   key={pillar.id}
-                  onMouseEnter={() => setHoveredPillar(pillar.id)}
-                  onMouseLeave={() => setHoveredPillar(null)}
-                  onClick={() => togglePinPillar(pillar.id)}
-                  className={`bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded p-5 flex flex-col justify-between cursor-pointer select-none ${
+                  onClick={() => togglePillar(pillar.id)}
+                  className={`bg-[#FFFCFA] dark:bg-[#141414] border transition-colors duration-150 rounded-lg dark:rounded p-5 flex flex-col justify-between cursor-pointer select-none ${
                     expanded
-                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-sm'
+                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                       : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
                   }`}
                 >
@@ -156,9 +147,9 @@ export const ExperiencePage: React.FC = () => {
                       {pillar.teaser}
                     </p>
 
-                    {/* Hardware-accelerated Smooth CSS Grid Transition */}
+                    {/* Butter-Smooth Hardware-Accelerated Expansion */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      className={`hover-expand-grid ${
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
@@ -196,14 +187,14 @@ export const ExperiencePage: React.FC = () => {
 
           <div className="space-y-4">
             {experienceData.map((exp) => {
-              const expanded = isExpExpanded(exp.company);
+              const expanded = expControl.isExpanded(exp.company);
               return (
                 <article
                   key={exp.company}
-                  onMouseEnter={() => setHoveredExp(exp.company)}
-                  onMouseLeave={() => setHoveredExp(null)}
-                  onClick={() => togglePinExp(exp.company)}
-                  className={`p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded cursor-pointer select-none ${
+                  onMouseEnter={() => expControl.handleMouseEnter(exp.company)}
+                  onMouseLeave={expControl.handleMouseLeave}
+                  onClick={() => expControl.togglePin(exp.company)}
+                  className={`hover-expand-card p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded cursor-pointer select-none ${
                     expanded
                       ? 'border-[#D9BFCC] dark:border-[#383838] shadow-sm'
                       : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
@@ -256,9 +247,9 @@ export const ExperiencePage: React.FC = () => {
                     {exp.summary}
                   </p>
 
-                  {/* Hardware-accelerated Smooth CSS Grid Transition on Hover */}
+                  {/* Butter-Smooth Hardware-Accelerated Expansion */}
                   <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    className={`hover-expand-grid ${
                       expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
