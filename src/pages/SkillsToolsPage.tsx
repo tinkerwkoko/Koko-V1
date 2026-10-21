@@ -7,21 +7,23 @@ import {
 } from 'lucide-react';
 import { skillsCategories, toolsCategories } from '../data/skillsTools';
 import { PullUpSection } from '../components/PullUpSection';
-import { useHoverExpansion } from '../hooks/useHoverExpansion';
-
 type ViewMode = 'all' | 'skills' | 'tools';
 
 export const SkillsToolsPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('all');
   const [searchQuery, setSearchQuery] = useState('');
   
-  // Hover & pin state managed with scroll suppression
-  const categoriesControl = useHoverExpansion<string>();
+  // Manual click-to-toggle state
+  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>({});
+
+  const toggleCategory = (id: string) => {
+    setOpenCategories((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const isExpanded = (id: string) => {
     // If user is actively searching, expand matching categories
     if (searchQuery.trim().length > 0) return true;
-    return categoriesControl.isExpanded(id);
+    return !!openCategories[id];
   };
 
   // Filter skills
@@ -170,10 +172,8 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onMouseEnter={() => categoriesControl.handleMouseEnter(category.id)}
-                    onMouseLeave={categoriesControl.handleMouseLeave}
-                    onClick={() => categoriesControl.togglePin(category.id)}
-                    className={`hover-expand-card bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+                    onClick={() => toggleCategory(category.id)}
+                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-colors duration-150 cursor-pointer select-none ${
                       expanded
                         ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                         : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
@@ -251,10 +251,8 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onMouseEnter={() => categoriesControl.handleMouseEnter(category.id)}
-                    onMouseLeave={categoriesControl.handleMouseLeave}
-                    onClick={() => categoriesControl.togglePin(category.id)}
-                    className={`hover-expand-card bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+                    onClick={() => toggleCategory(category.id)}
+                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-colors duration-150 cursor-pointer select-none ${
                       expanded
                         ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                         : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'

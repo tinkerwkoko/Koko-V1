@@ -187,16 +187,14 @@ export const ExperiencePage: React.FC = () => {
 
           <div className="space-y-4">
             {experienceData.map((exp) => {
-              const expanded = expControl.isExpanded(exp.company);
+              const expanded = !!openExps[exp.company];
               return (
                 <article
                   key={exp.company}
-                  onMouseEnter={() => expControl.handleMouseEnter(exp.company)}
-                  onMouseLeave={expControl.handleMouseLeave}
-                  onClick={() => expControl.togglePin(exp.company)}
-                  className={`hover-expand-card p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#141414] border transition-all duration-200 rounded-lg dark:rounded cursor-pointer select-none ${
+                  onClick={() => toggleExp(exp.company)}
+                  className={`p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#141414] border transition-colors duration-150 rounded-lg dark:rounded cursor-pointer select-none ${
                     expanded
-                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-sm'
+                      ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
                       : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
                   }`}
                 >

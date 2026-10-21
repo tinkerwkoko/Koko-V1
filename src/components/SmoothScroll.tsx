@@ -41,15 +41,6 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     lenisRef.current = lenis;
     window.__lenisInstance = lenis;
 
-    let scrollTimeout: number;
-    lenis.on('scroll', () => {
-      document.body.classList.add('is-scrolling');
-      window.clearTimeout(scrollTimeout);
-      scrollTimeout = window.setTimeout(() => {
-        document.body.classList.remove('is-scrolling');
-      }, 140);
-    });
-
     let rafId: number;
     function raf(time: number) {
       lenis.raf(time);

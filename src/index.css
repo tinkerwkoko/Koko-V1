@@ -188,14 +188,10 @@ html.lenis, html.lenis body {
   overflow: clip;
 }
 
-/* Suppress hover events on collapsible cards during active scrolling */
-body.is-scrolling .hover-expand-card {
-  pointer-events: none !important;
-}
-
-/* Butter-smooth grid transition for expand/collapse */
-.hover-expand-grid {
+/* Butter-smooth grid transition for manual expand/collapse */
+.hover-expand-grid,
+.collapsible-grid {
   display: grid;
-  transition: grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+  transition: grid-template-rows 250ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
   will-change: grid-template-rows, opacity;
 }
