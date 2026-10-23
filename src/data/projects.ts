@@ -12,7 +12,7 @@ export const projectsData: Project[] = [
     role: 'Technical Product Manager',
     timeframe: 'March 2026 – Present',
     featured: true,
-    coverImage: '/src/assets/images/credlane_platform_1791896935442.jpg',
+    coverImage: '/assets/aistudio/image_2c8745a6.png',
     accentVisual: 'workflow',
     liveUrl: 'https://skillsift.online',
     problem:
