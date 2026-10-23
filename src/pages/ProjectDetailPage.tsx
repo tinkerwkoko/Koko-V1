@@ -7,7 +7,9 @@ import {
   FileText,
   ChevronLeft,
   ChevronRight,
-  CheckCircle2
+  CheckCircle2,
+  Maximize2,
+  X
 } from 'lucide-react';
 import { projectsData } from '../data/projects';
 import { PullUpSection } from '../components/PullUpSection';
@@ -16,6 +18,7 @@ export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = projectsData.find((p) => p.slug === slug);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [diagramModalOpen, setDiagramModalOpen] = useState(false);
 
   if (!project) {
     return <Navigate to="/projects" replace />;
@@ -42,13 +45,25 @@ export const ProjectDetailPage: React.FC = () => {
           <header className="space-y-6 border-b border-[#E4D0D9] dark:border-[#1C1C1C] pb-10">
             {/* Cover image banner if available */}
             {project.coverImage && (
-              <div className="w-full h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl dark:rounded overflow-hidden border border-[#E4D0D9] dark:border-[#1F1F1F] bg-[#F1E7E6] dark:bg-[#0A0A0A] relative shadow-[0_8px_30px_rgba(74,53,64,0.05)] dark:shadow-none">
-                <img
-                  src={project.coverImage}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#FFFCFA]/40 dark:from-black via-transparent to-transparent pointer-events-none" />
+              <div className="relative group">
+                <div
+                  onClick={() => setDiagramModalOpen(true)}
+                  className="w-full h-64 sm:h-80 md:h-[420px] rounded-2xl overflow-hidden border border-[#E5E0DB] dark:border-[#242426] bg-white dark:bg-[#121214] relative shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-none cursor-pointer"
+                  title="Click to view full diagram"
+                >
+                  <img
+                    src={project.coverImage}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+                  
+                  {/* Subtle expand indicator */}
+                  <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-neutral-900/80 hover:bg-neutral-900 text-white text-xs font-mono font-medium flex items-center gap-1.5 backdrop-blur-xs transition-colors shadow-md">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View full diagram</span>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -328,10 +343,10 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Bottom Navigation */}
         <PullUpSection duration={650} distance={20}>
-          <div className="pt-8 border-t border-[#E4D0D9] dark:border-[#1C1C1C] flex items-center justify-between flex-wrap gap-4">
+          <div className="pt-8 border-t border-[#E5E0DB] dark:border-[#222224] flex items-center justify-between flex-wrap gap-4">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-heading dark:font-sans font-medium text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-neutral-300 dark:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Project Library</span>
@@ -339,13 +354,46 @@ export const ProjectDetailPage: React.FC = () => {
 
             <Link
               to="/skills-tools"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-neutral-300 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-neutral-300 dark:hover:text-white transition-colors"
             >
               <span>View Related Skills & Tools →</span>
             </Link>
           </div>
         </PullUpSection>
       </div>
+
+      {/* Fullscreen Diagram / Image Modal */}
+      {diagramModalOpen && project.coverImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xs transition-opacity"
+          onClick={() => setDiagramModalOpen(false)}
+        >
+          <div
+            className="relative max-w-7xl w-full max-h-[92vh] bg-white dark:bg-[#141416] border border-neutral-300 dark:border-neutral-700 rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#18181A]">
+              <div className="text-sm font-semibold text-neutral-900 dark:text-white truncate pr-4">
+                {project.title} — Artifact & Process Architecture
+              </div>
+              <button
+                onClick={() => setDiagramModalOpen(false)}
+                className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors cursor-pointer shrink-0"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-auto p-4 sm:p-6 bg-white dark:bg-black flex items-center justify-center">
+              <img
+                src={project.coverImage}
+                alt={project.title}
+                className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-xs"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 };

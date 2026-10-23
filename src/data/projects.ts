@@ -107,7 +107,7 @@ export const projectsData: Project[] = [
     role: 'Business Analyst / Business Process Analyst',
     timeframe: '2024 – 2025',
     featured: true,
-    coverImage: '/src/assets/images/ealing_asset_management_1791896935990.jpg',
+    coverImage: '/assets/aistudio/image__2__85ed51f1.png',
     accentVisual: 'diagram',
     problem:
       'In a municipal portfolio of approximately 1,900 garage assets that lacked reliable visibility for 4 to 5 years, inconsistent records across Housing ERP and Finance ledgers led to lost rental income, tenant disputes, and uncoordinated contractor dispatches.',
@@ -465,6 +465,7 @@ export const projectsData: Project[] = [
     role: 'Business Process Analyst',
     timeframe: '2024',
     featured: false,
+    coverImage: '/assets/aistudio/image__1__7c92bd90.png',
     accentVisual: 'diagram',
     problem:
       'Statutory leasehold enfranchisement procedures involve strict legal deadlines, valuation disputes, and cross-coordination between freeholders, leaseholders, surveyors, and lenders. Missing a statutory notice date can invalidate an entire multi-month claim.',
@@ -541,6 +542,7 @@ export const projectsData: Project[] = [
     role: 'Systems Analyst',
     timeframe: '2024',
     featured: false,
+    coverImage: '/assets/aistudio/image__3__bedc568a.png',
     accentVisual: 'workflow',
     problem:
       'Food delivery marketplaces struggle with asynchronous order friction when kitchen prep times diverge from courier arrival times, leading to cold food or frustrated waiting drivers.',
