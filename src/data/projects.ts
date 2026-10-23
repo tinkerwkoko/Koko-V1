@@ -60,7 +60,7 @@ export const projectsData: Project[] = [
     role: 'Lead Product Manager',
     timeframe: '2024 – Present',
     featured: true,
-    coverImage: '/src/assets/images/storytime_kids_app_1791896935369.jpg',
+    coverImage: '/assets/aistudio/Frame_30417_02b4b174.png',
     accentVisual: 'interface',
     problem:
       'Parents and early educators needed an engaging, culturally resonant mobile reading library for children aged 1–12 with guided audio narration, offline accessibility, and child-safe controls.',
