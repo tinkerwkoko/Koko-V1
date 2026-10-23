@@ -53,69 +53,51 @@ export const ProjectDetailPage: React.FC = () => {
             )}
 
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-heading dark:font-mono">
-                <span className="px-3 py-1 rounded-full dark:rounded bg-[#EADCE4] dark:bg-[#1C1C1C] text-[#452D3E] dark:text-white font-semibold uppercase tracking-wider text-[11px]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span className="px-3.5 py-1 rounded-md bg-[#F0E6EC] dark:bg-[#252023] text-[#7A3353] dark:text-[#E8A5C0] font-semibold uppercase tracking-wider text-[11px]">
                   {project.category}
                 </span>
-                <span className="px-3 py-1 rounded-full dark:rounded bg-[#FFFCFA] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#222222] text-[#6B5261] dark:text-neutral-300 font-medium">
-                  {project.status}
-                </span>
-                {project.timeframe && (
-                  <span className="px-3 py-1 rounded-full dark:rounded bg-[#FFFCFA] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#222222] text-[#6B5261] dark:text-neutral-300 font-mono tabular-nums">
-                    {project.timeframe}
-                  </span>
-                )}
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white">
                 {project.title}
               </h1>
             </div>
 
-            <p className="text-lg sm:text-xl font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed max-w-4xl">
+            <p className="text-lg sm:text-xl text-neutral-700 dark:text-neutral-200 leading-relaxed max-w-4xl">
               {project.summary}
             </p>
 
             {/* Role & Context Meta */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-5 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl dark:rounded shadow-[0_8px_30px_rgba(74,53,64,0.04)] dark:shadow-none text-xs">
+            <div className="grid grid-cols-2 gap-4 p-5 bg-white dark:bg-[#151515] border border-[#E5E0DB] dark:border-[#242426] rounded-xl shadow-xs text-xs">
               <div>
-                <span className="text-[#85697A] dark:text-neutral-500 font-heading dark:font-mono uppercase tracking-wider text-[10px] sm:text-[11px] block">
+                <span className="text-neutral-500 dark:text-neutral-400 font-mono uppercase tracking-wider text-[11px] block font-semibold">
                   Role
                 </span>
-                <span className="text-[#4A3540] dark:text-white font-heading dark:font-sans font-semibold text-sm mt-0.5 block">
+                <span className="text-neutral-900 dark:text-white font-semibold text-sm sm:text-base mt-0.5 block">
                   {project.role}
                 </span>
               </div>
               <div>
-                <span className="text-[#85697A] dark:text-neutral-500 font-heading dark:font-mono uppercase tracking-wider text-[10px] sm:text-[11px] block">
+                <span className="text-neutral-500 dark:text-neutral-400 font-mono uppercase tracking-wider text-[11px] block font-semibold">
                   Discipline
                 </span>
-                <span className="text-[#4A3540] dark:text-white font-heading dark:font-sans font-semibold text-sm mt-0.5 block">
+                <span className="text-neutral-900 dark:text-white font-semibold text-sm sm:text-base mt-0.5 block">
                   {project.category.split('·')[0].trim()}
                 </span>
               </div>
-              {project.timeframe && (
-                <div>
-                  <span className="text-[#85697A] dark:text-neutral-500 font-heading dark:font-mono uppercase tracking-wider text-[10px] sm:text-[11px] block">
-                    Timeline
-                  </span>
-                  <span className="text-[#4A3540] dark:text-white font-mono font-medium text-sm mt-0.5 block tabular-nums">
-                    {project.timeframe}
-                  </span>
-                </div>
-              )}
             </div>
 
-            {/* Action Links - tactile buttons */}
+            {/* Action Links */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              {project.liveUrl && (
+              {(project.liveUrl || project.status === 'Live product') && (
                 <a
-                  href={project.liveUrl}
+                  href={project.liveUrl || 'https://storytimeforkids.app'}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#38232F] bg-[#D9BFCC] hover:bg-[#CFB0C0] dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] rounded-full dark:rounded transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-neutral-900 hover:bg-neutral-800 dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] rounded-lg transition-all cursor-pointer shadow-sm"
                 >
-                  <span>Live Project / Demo</span>
+                  <span>View Live</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -124,9 +106,9 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.repositoryUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-heading dark:font-sans font-medium text-[#4A3540] bg-[#FFFCFA] border border-[#E4D0D9] hover:bg-[#F5ECE9] hover:border-[#D9BFCC] dark:text-white dark:bg-[#0D0D0D] dark:border-[#2B2B2B] dark:hover:border-neutral-400 active:scale-[0.98] rounded-full dark:rounded transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-neutral-800 bg-white border border-[#E5E0DB] hover:bg-neutral-50 dark:text-white dark:bg-[#1A1A1A] dark:border-[#2B2B2B] dark:hover:border-neutral-400 active:scale-[0.98] rounded-lg transition-all cursor-pointer shadow-xs"
                 >
-                  <Github className="w-3.5 h-3.5 text-[#85697A] dark:text-neutral-400" />
+                  <Github className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
                   <span>Source Code</span>
                 </a>
               )}
@@ -135,9 +117,9 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.presentationUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-heading dark:font-sans font-medium text-[#4A3540] bg-[#FFFCFA] border border-[#E4D0D9] hover:bg-[#F5ECE9] hover:border-[#D9BFCC] dark:text-white dark:bg-[#0D0D0D] dark:border-[#2B2B2B] dark:hover:border-neutral-400 active:scale-[0.98] rounded-full dark:rounded transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-neutral-800 bg-white border border-[#E5E0DB] hover:bg-neutral-50 dark:text-white dark:bg-[#1A1A1A] dark:border-[#2B2B2B] dark:hover:border-neutral-400 active:scale-[0.98] rounded-lg transition-all cursor-pointer shadow-xs"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#85697A] dark:text-neutral-400" />
+                  <FileText className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
                   <span>View Full Presentation ↗</span>
                 </a>
               )}

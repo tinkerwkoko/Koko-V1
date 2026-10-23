@@ -61,6 +61,7 @@ export const projectsData: Project[] = [
     timeframe: '2024 – Present',
     featured: true,
     coverImage: '/assets/aistudio/Frame_30417_02b4b174.png',
+    liveUrl: 'https://storytimeforkids.app',
     accentVisual: 'interface',
     problem:
       'Parents and early educators needed an engaging, culturally resonant mobile reading library for children aged 1–12 with guided audio narration, offline accessibility, and child-safe controls.',
@@ -621,6 +622,7 @@ export const projectsData: Project[] = [
     role: 'Business Analyst',
     timeframe: '2024',
     featured: false,
+    coverImage: '/assets/aistudio/image_23fd43e8.png',
     accentVisual: 'diagram',
     problem:
       'Customer support was burdened by an overwhelming volume of tier-1 repetitive inquiries because the existing FAQ structure was buried, unstructured, and non-searchable.',

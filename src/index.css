@@ -8,24 +8,24 @@
 }
 
 :root {
-  --font-display: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Clean Editorial Light Theme Tokens */
-  --bg-page: #F8F2EF;
-  --bg-sidebar: #F1E7E6;
-  --bg-surface: #FFFCFA;
+  --bg-page: #FAF9F6;
+  --bg-sidebar: #F4F2EE;
+  --bg-surface: #FFFFFF;
   --bg-surface-elevated: #FFFFFF;
-  --bg-surface-subtle: #F5ECE9;
-  --accent-primary: #D9BFCC;
-  --accent-primary-hover: #CFB0C0;
-  --accent-primary-text: #38232F;
-  --border-subtle: #E4D0D9;
-  --border-strong: #D9BFCC;
-  --text-main: #4A3540;
-  --text-secondary: #6B5261;
-  --text-muted: #85697A;
+  --bg-surface-subtle: #F6F4F0;
+  --accent-primary: #18181B;
+  --accent-primary-hover: #27272A;
+  --accent-primary-text: #FFFFFF;
+  --border-subtle: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text-main: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
   
   /* Supporting pastel accents */
   --pastel-peach: #F6DDD3;
@@ -41,8 +41,8 @@
   --pastel-lilac: #EADCE4;
   --pastel-lilac-text: #452D3E;
 
-  --card-shadow: none;
-  --card-shadow-hover: none;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 16px 32px -4px rgba(0, 0, 0, 0.08);
 
   color-scheme: light;
 }
@@ -61,7 +61,7 @@
 
 /* 
   DARK MODE PREVIOUS DESIGN SYSTEM RESTORATION:
-  Charcoal black background (#0C0C0C), Geist Sans & Mono, crisp borders (#222222),
+  Charcoal black background (#0C0C0C), Geist Sans & Mono, crisp borders (#27272A),
   flat surfaces, zero glassmorphism, zero pastel glow.
 */
 .dark {
@@ -72,20 +72,20 @@
   /* Charcoal Dark Theme Tokens */
   --bg-page: #0C0C0C;
   --bg-sidebar: #121212;
-  --bg-surface: #141414;
-  --bg-surface-elevated: #1A1A1A;
-  --bg-surface-subtle: #161616;
+  --bg-surface: #171717;
+  --bg-surface-elevated: #1F1F1F;
+  --bg-surface-subtle: #141414;
   --accent-primary: #FFFFFF;
-  --accent-primary-hover: #E5E5E5;
+  --accent-primary-hover: #F4F4F5;
   --accent-primary-text: #000000;
-  --border-subtle: #222222;
-  --border-strong: #2E2E2E;
-  --text-main: #F7F7F7;
-  --text-secondary: #D4D4D4;
-  --text-muted: #9E9E9E;
+  --border-subtle: #27272A;
+  --border-strong: #3F3F46;
+  --text-main: #FFFFFF;
+  --text-secondary: #E4E4E7;
+  --text-muted: #A1A1AA;
 
-  --card-shadow: none;
-  --card-shadow-hover: none;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 16px 32px -4px rgba(0, 0, 0, 0.6);
 
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;

@@ -79,25 +79,25 @@ export const SkillsPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#1F1F1F] bg-[#F8F2EF] dark:bg-[#0C0C0C] transition-colors duration-200">
+    <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F] bg-[#FAF9F6] dark:bg-[#0C0C0C] transition-colors duration-200">
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with PullUp */}
         <PullUpSection duration={750} distance={32}>
-          <div className="max-w-3xl">
-            <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
+          <div className="max-w-3xl space-y-2">
+            <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
               CAPABILITIES & TOOLING
             </div>
-            <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
               What I work with
             </h2>
-            <p className="text-sm sm:text-base font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
               I work across product definition, software development, technical systems, business analysis, and data workflows. I combine structured problem-solving with hands-on prototyping, technical documentation, and implementation-focused work.
             </p>
           </div>
         </PullUpSection>
 
         {/* 4 Curated Groups Grid */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {groups.map((group, idx) => (
             <PullUpSection
               key={group.title}
@@ -106,33 +106,33 @@ export const SkillsPreview: React.FC = () => {
               distance={36}
               className="h-full"
             >
-              <div className="h-full bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-lg dark:rounded p-5 flex flex-col justify-between hover:border-[#D9BFCC] dark:hover:border-[#383838] shadow-xs dark:shadow-none transition-all duration-200">
+              <div className="h-full bg-white dark:bg-[#151515] border border-[#E5E0DB] dark:border-[#242426] rounded-xl p-5 flex flex-col justify-between hover:border-[#C4B7BF] dark:hover:border-[#383838] shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-none transition-all duration-200">
                 <div>
-                  <div className={`w-8 h-8 rounded-md dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center mb-3 ${group.iconBg}`}>
+                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3.5 ${group.iconBg}`}>
                     {group.icon}
                   </div>
-                  <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white leading-snug">
+                  <h3 className="text-base sm:text-[17px] font-bold text-neutral-900 dark:text-white leading-snug">
                     {group.title}
                   </h3>
-                  <div className="text-xs font-heading dark:font-mono text-[#85697A] dark:text-neutral-400 mt-1">
+                  <div className="text-xs font-mono font-medium text-[#8D4164] dark:text-[#E8A5C0] mt-1.5">
                     {group.tagline}
                   </div>
-                  <p className="text-[14px] font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 mt-2.5 sm:mt-3 leading-relaxed">
+                  <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-2.5 leading-relaxed">
                     {group.description}
                   </p>
                 </div>
 
                 {/* Curated highlights list */}
-                <div className="mt-5 sm:mt-6 pt-4 border-t border-[#EBDCE3] dark:border-[#1C1C1C]">
-                  <div className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 mb-2">
+                <div className="mt-5 sm:mt-6 pt-4 border-t border-[#EAE5DF] dark:border-[#222224]">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-semibold">
                     Featured Capabilities
                   </div>
-                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-[#5C4652] dark:text-neutral-300 font-body dark:font-mono">
+                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-neutral-800 dark:text-neutral-200 font-mono">
                     {group.keyItems.map((item, i) => (
                       <React.Fragment key={item}>
                         <span>{item}</span>
                         {i < group.keyItems.length - 1 && (
-                          <span aria-hidden="true" className="text-[#D9BFCC] dark:text-neutral-600">·</span>
+                          <span aria-hidden="true" className="text-neutral-400 dark:text-neutral-600">·</span>
                         )}
                       </React.Fragment>
                     ))}
@@ -145,10 +145,10 @@ export const SkillsPreview: React.FC = () => {
 
         {/* Clear link to full /skills-tools page */}
         <PullUpSection delay={150} duration={700} distance={24}>
-          <div className="mt-8 sm:mt-10 flex items-center justify-end pt-4 border-t border-[#EBDCE3] dark:border-[#171717]">
+          <div className="mt-8 sm:mt-10 flex items-center justify-end pt-4 border-t border-[#E5E0DB] dark:border-[#222224]">
             <Link
               to="/skills-tools"
-              className="inline-flex items-center gap-1.5 text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-white dark:hover:text-neutral-300 transition-colors py-1 underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-white dark:hover:text-pink-300 transition-colors py-1 underline underline-offset-4"
             >
               <span>Explore all skills and tools</span>
               <ArrowRight className="w-4 h-4" />

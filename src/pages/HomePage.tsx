@@ -18,19 +18,19 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <div className="relative bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 overflow-hidden transition-colors duration-200">
+      <div className="relative bg-[#FAF9F6] dark:bg-[#0C0C0C] text-neutral-900 dark:text-neutral-100 overflow-hidden transition-colors duration-200">
         
         {/* SECTION 1: EXPANSIVE HERO */}
         <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 flex flex-col items-center justify-center text-center">
           <PullUpSection duration={850} distance={28} className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
             
             {/* Eyebrow - Clean unboxed text with subtle typographic separators */}
-            <div className="text-xs sm:text-sm font-heading dark:font-mono font-medium tracking-wider uppercase text-[#85697A] dark:text-neutral-400 mb-5 sm:mb-6 select-none">
+            <div className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-neutral-500 dark:text-neutral-400 mb-5 sm:mb-6 select-none">
               Technical Product Manager · Business Analyst · Project Manager
             </div>
 
             {/* Expressive Headline - Spread out across 2 to 3 lines on tablet/desktop */}
-            <h1 className="font-heading dark:font-sans font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[68px] text-[#4A3540] dark:text-white leading-[1.15] sm:leading-[1.10] max-w-5xl px-2 text-balance">
+            <h1 className="font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[68px] text-neutral-900 dark:text-white leading-[1.15] sm:leading-[1.10] max-w-5xl px-2 text-balance">
               I turn complex problems into systems and solutions that work.
             </h1>
 
@@ -40,7 +40,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Supporting Paragraph - Generous width to eliminate empty feel */}
-            <p className="font-heading dark:font-sans text-base sm:text-lg md:text-xl text-[#6B5261] dark:text-neutral-300 leading-relaxed max-w-3xl mt-2 sm:mt-3 px-2 text-balance">
+            <p className="text-base sm:text-lg md:text-xl text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-3xl mt-2 sm:mt-3 px-2 text-balance">
               Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
             </p>
 
@@ -48,7 +48,7 @@ export const HomePage: React.FC = () => {
             <div className="pt-8 sm:pt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-heading dark:font-sans font-semibold text-[#38232F] bg-[#D9BFCC] hover:bg-[#CFB0C0] dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] transition-all rounded-md shadow-xs cursor-pointer w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-neutral-900 hover:bg-neutral-800 dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] transition-all rounded-md shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 <span>Explore my work</span>
                 <ArrowRight className="w-4 h-4" />
@@ -56,35 +56,35 @@ export const HomePage: React.FC = () => {
 
               <button
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-heading dark:font-sans font-semibold text-[#4A3540] bg-[#FFFCFA] border border-[#E4D0D9] hover:bg-[#F5ECE9] hover:border-[#D9BFCC] dark:text-white dark:bg-[#141414] dark:border-[#262626] dark:hover:bg-[#1C1C1C] dark:hover:border-neutral-500 active:scale-[0.98] transition-all rounded-md cursor-pointer w-full sm:w-auto shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-900 bg-white border border-[#E5E0DB] hover:bg-neutral-50 dark:text-white dark:bg-[#141414] dark:border-[#262626] dark:hover:bg-[#1C1C1C] dark:hover:border-neutral-500 active:scale-[0.98] transition-all rounded-md cursor-pointer w-full sm:w-auto shadow-xs"
               >
-                <ArrowDown className="w-4 h-4 text-[#85697A] dark:text-neutral-400" />
+                <ArrowDown className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
                 <span>Download resume</span>
               </button>
             </div>
 
             {/* Specialism Discipline Strip */}
-            <div className="pt-8 sm:pt-10 text-[11px] sm:text-xs font-heading dark:font-mono font-medium tracking-wider text-[#85697A] dark:text-neutral-500 uppercase px-2 text-balance select-none">
+            <div className="pt-8 sm:pt-10 text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 uppercase px-2 text-balance select-none">
               TECHNICAL PRODUCT MANAGEMENT · BUSINESS ANALYSIS · SOFTWARE ENGINEERING
             </div>
           </PullUpSection>
         </section>
 
         {/* SECTION 2: ABOUT SECTION (POSITIONED DIRECTLY ABOVE SELECTED WORK) */}
-        <section id="about" className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#1F1F1F]">
+        <section id="about" className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F]">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={750} distance={32}>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
                 {/* Text Column: Below picture on mobile, left column on desktop */}
                 <div className="order-2 md:order-1 md:col-span-7 space-y-4">
-                  <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
+                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
                     ABOUT ME
                   </div>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
                     How I think about problems.
                   </h2>
-                  <div className="space-y-3.5 text-sm sm:text-base font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+                  <div className="space-y-3.5 text-base sm:text-[17px] text-neutral-700 dark:text-neutral-200 leading-relaxed">
                     <p>
                       I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
                     </p>
@@ -98,7 +98,7 @@ export const HomePage: React.FC = () => {
                   <div className="pt-2">
                     <Link
                       to="/experience"
-                      className="inline-flex items-center gap-1.5 text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-white dark:hover:text-neutral-300 underline underline-offset-4 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-white dark:hover:text-pink-300 underline underline-offset-4 transition-colors"
                     >
                       <span>Explore full experience & capabilities →</span>
                     </Link>
@@ -124,22 +124,22 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION 3: SELECTED PROJECTS */}
-        <section className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#1F1F1F]">
+        <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F]">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={700} distance={32}>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
                     Selected projects
                   </h2>
-                  <p className="text-xs sm:text-sm font-heading dark:font-sans text-[#85697A] dark:text-neutral-400 mt-1">
+                  <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 mt-1">
                     Work explored in detail
                   </p>
                 </div>
 
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-neutral-300 dark:hover:text-white transition-colors self-start sm:self-auto py-1"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-neutral-200 dark:hover:text-white transition-colors self-start sm:self-auto py-1"
                 >
                   <span>See all projects</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export const HomePage: React.FC = () => {
               <div className="mt-8 sm:mt-12 text-center sm:text-right">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-neutral-300 dark:hover:text-white transition-colors group py-2"
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-white dark:hover:text-pink-300 transition-colors group py-2"
                 >
                   <span>See all projects</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -181,22 +181,22 @@ export const HomePage: React.FC = () => {
         <SkillsPreview />
 
         {/* SECTION 5: CONTACT INVITATION */}
-        <section className="py-14 sm:py-20 border-t border-[#E4D0D9] dark:border-[#1F1F1F] bg-[#F1E7E6]/60 dark:bg-[#101010] transition-colors duration-200">
+        <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F] bg-[#F5F2ED] dark:bg-[#101010] transition-colors duration-200">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={750} distance={36} className="max-w-2xl space-y-4">
-              <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
                 START A CONVERSATION
               </div>
-              <h2 className="text-xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white leading-snug">
                 Have a complex problem that needs structure?
               </h2>
-              <p className="text-sm sm:text-base font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+              <p className="text-base sm:text-[17px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 Whether you need product discovery, process redesign, or technical execution across business and engineering, I’m ready to contribute.
               </p>
               <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-heading dark:font-sans font-semibold text-[#38232F] bg-[#D9BFCC] hover:bg-[#CFB0C0] dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] rounded-md transition-all cursor-pointer shadow-xs w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-neutral-900 hover:bg-neutral-800 dark:text-black dark:bg-white dark:hover:bg-neutral-200 active:scale-[0.98] rounded-md transition-all cursor-pointer shadow-xs w-full sm:w-auto"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Get in touch</span>

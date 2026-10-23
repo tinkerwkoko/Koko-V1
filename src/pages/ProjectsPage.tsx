@@ -24,18 +24,18 @@ export const ProjectsPage: React.FC = () => {
   });
 
   return (
-    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
+    <div className="py-12 md:py-20 bg-[#FAF9F6] dark:bg-[#0C0C0C] text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-200">
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <PullUpSection duration={750} distance={32}>
-          <div className="max-w-2xl space-y-2">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white">
               Selected projects
             </h1>
-            <p className="text-sm sm:text-base font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400">
+            <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-medium">
               Work explored in detail
             </p>
-            <p className="text-xs sm:text-sm font-heading dark:font-sans text-[#85697A] dark:text-neutral-400 leading-relaxed pt-1">
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed pt-1">
               Products, processes and technical builds, documented from the original problem through decisions, execution and evidence.
             </p>
           </div>
@@ -43,8 +43,8 @@ export const ProjectsPage: React.FC = () => {
 
         {/* Filter Navigation Bar - Clean Unboxed Text Tabs (No buttons / No pills) */}
         <PullUpSection delay={100} duration={700} distance={24}>
-          <div className="mt-8 sm:mt-10 pb-3 border-b border-[#E4D0D9] dark:border-[#222222] flex items-center gap-6 overflow-x-auto no-scrollbar">
-            <span className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 shrink-0">
+          <div className="mt-8 sm:mt-10 pb-3 border-b border-[#E5E0DB] dark:border-[#222224] flex items-center gap-6 overflow-x-auto no-scrollbar">
+            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 shrink-0 font-semibold">
               Discipline:
             </span>
             <div
@@ -60,17 +60,17 @@ export const ProjectsPage: React.FC = () => {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter)}
-                    className={`relative pb-1.5 text-xs sm:text-sm font-heading dark:font-mono transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative pb-1.5 text-xs sm:text-sm font-mono transition-colors cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'text-[#4A3540] dark:text-white font-bold'
-                        : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
+                        ? 'text-neutral-900 dark:text-white font-bold'
+                        : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white font-medium'
                     }`}
                   >
                     <span>{filter}</span>
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D9BFCC] dark:bg-white"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-white"
                       />
                     )}
                   </button>
