@@ -7,11 +7,14 @@ import {
   Briefcase,
   Building2,
   ChevronRight,
-  ExternalLink
+  ExternalLink,
+  FileText,
+  ArrowUpRight
 } from 'lucide-react';
 import { trajectoryMilestones } from '../data/trajectory';
 import { experienceData } from '../data/experience';
 import { PullUpSection } from '../components/PullUpSection';
+import { RESUME_URL } from '../data/links';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -36,6 +39,28 @@ export const AboutPage: React.FC = () => {
               <p>
                 With a Computer Science academic background and hands-on experience building software tools, I draw upon Python, SQL, and engineering principles to understand technical constraints without claiming to personally implement systems that were built by engineering teams. I move between these perspectives: understanding the business need, defining what must change, and translating the solution into clear, executable engineering direction.
               </p>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white bg-white dark:bg-[#141416] border border-[#E5E0DB] dark:border-[#262628] hover:bg-neutral-50 dark:hover:bg-[#1E1E22] rounded-lg transition-all shadow-xs cursor-pointer group"
+                title="View / Download official CV on Google Drive"
+              >
+                <FileText className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+                <span>View Full CV / Resume (Drive)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
+              </a>
+
+              <Link
+                to="/experience"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-neutral-700 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white transition-colors"
+              >
+                <span>Explore Track Record</span>
+                <ChevronRight className="w-4 h-4" />
+              </Link>
             </div>
           </section>
         </PullUpSection>

@@ -6,11 +6,14 @@ import {
   Briefcase,
   Building2,
   ExternalLink,
-  ChevronDown
+  ChevronDown,
+  FileText,
+  ArrowUpRight
 } from 'lucide-react';
 import { experienceData } from '../data/experience';
 import { trajectoryMilestones } from '../data/trajectory';
 import { PullUpSection } from '../components/PullUpSection';
+import { RESUME_URL } from '../data/links';
 
 interface Pillar {
   id: string;
@@ -86,16 +89,32 @@ export const ExperiencePage: React.FC = () => {
         
         {/* Header */}
         <PullUpSection duration={750} distance={32}>
-          <div className="max-w-3xl space-y-3">
-            <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-              EXPERIENCE & TRACK RECORD
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E5E0DB] dark:border-[#222222]">
+            <div className="max-w-3xl space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
+                EXPERIENCE & TRACK RECORD
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white">
+                Experience & Capabilities
+              </h1>
+              <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                Professional history across technical product management, business analysis, software development, and systems engineering.
+              </p>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
-              Experience & Capabilities
-            </h1>
-            <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-              Professional history across technical product management, business analysis, software development, and systems engineering.
-            </p>
+
+            <div className="shrink-0">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white bg-white dark:bg-[#141416] border border-[#E5E0DB] dark:border-[#262628] hover:bg-neutral-50 dark:hover:bg-[#1E1E22] rounded-lg transition-all shadow-xs cursor-pointer group"
+                title="View / Download official CV on Google Drive"
+              >
+                <FileText className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+                <span>Download CV (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
+              </a>
+            </div>
           </div>
         </PullUpSection>
 

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowDown, Mail } from 'lucide-react';
+import { ArrowRight, ArrowDown, Mail, ExternalLink } from 'lucide-react';
 import { RoleRotator } from '../components/RoleRotator';
 import { ProjectCard } from '../components/ProjectCard';
 import { SkillsPreview } from '../components/SkillsPreview';
 import { ResumeModal } from '../components/ResumeModal';
 import { PullUpSection } from '../components/PullUpSection';
 import { projectsData, featuredProjectSlugs } from '../data/projects';
+import { RESUME_URL } from '../data/links';
 import kosiPortrait from '../assets/images/kosi-portrait.png';
 
 export const HomePage: React.FC = () => {
@@ -54,12 +55,26 @@ export const HomePage: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <button
-                onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-900 bg-white border border-[#E5E0DB] hover:bg-neutral-50 dark:text-white dark:bg-[#141414] dark:border-[#262626] dark:hover:bg-[#1C1C1C] dark:hover:border-neutral-500 active:scale-[0.98] transition-all rounded-md cursor-pointer w-full sm:w-auto shadow-xs"
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-900 bg-white border border-[#E5E0DB] hover:bg-neutral-50 dark:text-white dark:bg-[#141414] dark:border-[#262626] dark:hover:bg-[#1C1C1C] dark:hover:border-neutral-500 active:scale-[0.98] transition-all rounded-md cursor-pointer w-full sm:w-auto shadow-xs group"
+                title="View / Download official CV on Google Drive"
               >
-                <ArrowDown className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
-                <span>Download resume</span>
+                <ArrowDown className="w-4 h-4 text-neutral-500 dark:text-neutral-400 group-hover:translate-y-0.5 transition-transform" />
+                <span>View CV / Resume</span>
+                <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-white transition-colors" />
+              </a>
+            </div>
+
+            <div className="pt-3 flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                className="text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white underline underline-offset-4 cursor-pointer transition-colors"
+              >
+                Or preview interactive CV in-browser
               </button>
             </div>
 
