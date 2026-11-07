@@ -235,7 +235,7 @@ export const SkillsToolsPage: React.FC = () => {
         {(viewMode === 'all' || viewMode === 'tools') && (
           <section className="space-y-4 pt-4">
             <PullUpSection duration={700} distance={28}>
-              <div className="flex items-center gap-2.5 pb-2 border-t border-[#E4D0D9] dark:border-[#222222] pt-6">
+              <div className="flex items-center gap-2.5 pb-2 pt-6">
                 <div className="w-7 h-7 rounded-md flex items-center justify-center bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-neutral-200">
                   <Wrench className="w-3.5 h-3.5" />
                 </div>

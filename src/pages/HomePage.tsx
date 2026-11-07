@@ -1,25 +1,21 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowDown, Mail, ExternalLink } from 'lucide-react';
 import { RoleRotator } from '../components/RoleRotator';
 import { ProjectCard } from '../components/ProjectCard';
 import { SkillsPreview } from '../components/SkillsPreview';
-import { ResumeModal } from '../components/ResumeModal';
 import { PullUpSection } from '../components/PullUpSection';
 import { projectsData, featuredProjectSlugs } from '../data/projects';
 import { RESUME_URL } from '../data/links';
 import kosiPortrait from '../assets/images/kosi-portrait.png';
 
 export const HomePage: React.FC = () => {
-  const [resumeOpen, setResumeOpen] = useState(false);
-
   const featuredProjects = projectsData.filter((p) =>
     featuredProjectSlugs.includes(p.slug)
   );
 
   return (
-    <>
-      <div className="relative bg-[#FAF9F6] dark:bg-[#0C0C0C] text-neutral-900 dark:text-neutral-100 overflow-hidden transition-colors duration-200">
+    <div className="relative bg-[#FAF9F6] dark:bg-[#0C0C0C] text-neutral-900 dark:text-neutral-100 overflow-hidden transition-colors duration-200">
         
         {/* SECTION 1: EXPANSIVE HERO */}
         <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 flex flex-col items-center justify-center text-center">
@@ -68,16 +64,6 @@ export const HomePage: React.FC = () => {
               </a>
             </div>
 
-            <div className="pt-3 flex items-center justify-center">
-              <button
-                type="button"
-                onClick={() => setResumeOpen(true)}
-                className="text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white underline underline-offset-4 cursor-pointer transition-colors"
-              >
-                Or preview interactive CV in-browser
-              </button>
-            </div>
-
             {/* Specialism Discipline Strip */}
             <div className="pt-8 sm:pt-10 text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 uppercase px-2 text-balance select-none">
               TECHNICAL PRODUCT MANAGEMENT · BUSINESS ANALYSIS · SOFTWARE ENGINEERING
@@ -86,7 +72,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION 2: ABOUT SECTION (POSITIONED DIRECTLY ABOVE SELECTED WORK) */}
-        <section id="about" className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F]">
+        <section id="about" className="py-16 sm:py-24">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={750} distance={32}>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -139,7 +125,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION 3: SELECTED PROJECTS */}
-        <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F]">
+        <section className="py-16 sm:py-24">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={700} distance={32}>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
@@ -196,7 +182,7 @@ export const HomePage: React.FC = () => {
         <SkillsPreview />
 
         {/* SECTION 5: CONTACT INVITATION */}
-        <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F] bg-[#F5F2ED] dark:bg-[#101010] transition-colors duration-200">
+        <section className="py-16 sm:py-24 bg-[#F5F2ED] dark:bg-[#101010] transition-colors duration-200">
           <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <PullUpSection duration={750} distance={36} className="max-w-2xl space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
@@ -221,8 +207,5 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
       </div>
-
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
-    </>
   );
 };

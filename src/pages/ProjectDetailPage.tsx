@@ -306,7 +306,7 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* SECTION F: RESULTS & REFLECTIONS */}
         <PullUpSection duration={750} distance={36}>
-          <section className="space-y-6 border-t border-[#E4D0D9] dark:border-[#1C1C1C] pt-10">
+          <section className="space-y-6 pt-12">
             <div>
               <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
                 IMPACT & INSIGHTS
@@ -343,7 +343,7 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Bottom Navigation */}
         <PullUpSection duration={650} distance={20}>
-          <div className="pt-8 border-t border-[#E5E0DB] dark:border-[#222224] flex items-center justify-between flex-wrap gap-4">
+          <div className="pt-8 flex items-center justify-between flex-wrap gap-4">
             <Link
               to="/projects"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-neutral-300 dark:hover:text-white transition-colors"

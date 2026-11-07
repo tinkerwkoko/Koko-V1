@@ -79,7 +79,7 @@ export const SkillsPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-14 sm:py-20 border-t border-[#E5E0DB] dark:border-[#1F1F1F] bg-[#FAF9F6] dark:bg-[#0C0C0C] transition-colors duration-200">
+    <section className="py-16 sm:py-24 bg-[#FAF9F6] dark:bg-[#0C0C0C] transition-colors duration-200">
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with PullUp */}
         <PullUpSection duration={750} distance={32}>
@@ -145,7 +145,7 @@ export const SkillsPreview: React.FC = () => {
 
         {/* Clear link to full /skills-tools page */}
         <PullUpSection delay={150} duration={700} distance={24}>
-          <div className="mt-8 sm:mt-10 flex items-center justify-end pt-4 border-t border-[#E5E0DB] dark:border-[#222224]">
+          <div className="mt-8 sm:mt-10 flex items-center justify-end pt-2">
             <Link
               to="/skills-tools"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-white dark:hover:text-pink-300 transition-colors py-1 underline underline-offset-4"

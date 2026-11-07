@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles, FileText, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { scrollToTop } from './SmoothScroll';
 import { ThemeToggle } from './ThemeToggle';
-import { RESUME_URL } from '../data/links';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,10 +64,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full backdrop-blur-md transition-all duration-200 ${
-        scrolled
-          ? 'bg-[#F8F2EF]/95 dark:bg-[#0C0C0C]/95 border-b border-[#E4D0D9] dark:border-[#222222] shadow-sm shadow-[#4A3540]/5'
-          : 'bg-[#F8F2EF]/85 dark:bg-[#0C0C0C]/85 border-b border-[#EBDCE3] dark:border-[#1F1F1F]'
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? 'bg-[#FAF9F6]/95 dark:bg-[#0C0C0C]/95 backdrop-blur-md border-b border-neutral-200/60 dark:border-neutral-800/60 shadow-xs'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-6">
@@ -120,20 +119,8 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Right side: CV Link, Theme Toggle and Mobile Menu Button */}
+        {/* Right side: Theme Toggle and Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold text-neutral-900 dark:text-white bg-white dark:bg-[#18181A] hover:bg-neutral-100 dark:hover:bg-[#222226] border border-[#E5E0DB] dark:border-[#2C2C30] rounded-lg transition-all shadow-xs"
-            title="View / Download official CV on Google Drive"
-          >
-            <FileText className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
-            <span>CV</span>
-            <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-          </a>
-
           {/* Animated Theme Toggle */}
           <ThemeToggle />
 
@@ -181,22 +168,6 @@ export const Navbar: React.FC = () => {
                 </Link>
               );
             })}
-
-            {/* Mobile CV Link */}
-            <div className="pt-2">
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="px-4 py-3 text-sm rounded-md font-semibold text-neutral-900 dark:text-white bg-[#F1E7E6] dark:bg-[#1C1C1C] border border-[#E4D0D9] dark:border-transparent flex items-center justify-between transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
-                  <span>Curriculum Vitae (PDF)</span>
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
-              </a>
-            </div>
           </nav>
         </div>
       )}

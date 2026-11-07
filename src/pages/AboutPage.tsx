@@ -338,7 +338,7 @@ export const AboutPage: React.FC = () => {
 
         {/* SECTION E: CURRENT FOCUS */}
         <PullUpSection duration={750} distance={36}>
-          <section className="space-y-6 pt-4 border-t border-[#E4D0D9] dark:border-[#1C1C1C]">
+          <section className="space-y-6 pt-10">
             <div>
               <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
                 ACTIVE PURSUITS
@@ -384,7 +384,7 @@ export const AboutPage: React.FC = () => {
 
         {/* Contact CTA */}
         <PullUpSection duration={650} distance={20}>
-          <div className="pt-8 border-t border-[#E4D0D9] dark:border-[#1C1C1C] flex items-center justify-between flex-wrap gap-4">
+          <div className="pt-8 flex items-center justify-between flex-wrap gap-4">
             <span className="text-xs sm:text-sm font-body dark:font-sans text-[#85697A] dark:text-neutral-400">
               Ready to collaborate or discuss an opportunity?
             </span>

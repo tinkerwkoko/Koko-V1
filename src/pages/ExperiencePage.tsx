@@ -357,7 +357,7 @@ export const ExperiencePage: React.FC = () => {
         </section>
 
         {/* SECTION 3: DEVELOPMENT TRAJECTORY */}
-        <section className="space-y-6 pt-4 border-t border-[#E4D0D9] dark:border-[#222222]">
+        <section className="space-y-6 pt-10">
           <PullUpSection duration={700} distance={28}>
             <div>
               <span className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400 block">
