@@ -192,7 +192,7 @@ interface ScallopedLabelButtonProps {
   target?: string;
   rel?: string;
   title?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   className?: string;
@@ -251,7 +251,14 @@ export const ScallopedLabelButton: React.FC<ScallopedLabelButtonProps> = ({
 
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} title={title} className={wrapperClass}>
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        title={title}
+        onClick={onClick}
+        className={wrapperClass}
+      >
         {decorativeHalo}
         <span className="btn-floral-seal">{inner}</span>
       </a>

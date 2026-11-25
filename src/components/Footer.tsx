@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Footer Content Overlay */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pt-20 sm:pb-12">
+      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10 sm:pt-20 sm:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end pb-10 sm:pb-12">
           {/* Left: Colophon Quote & Handwritten Signature */}
           <div className="md:col-span-6 space-y-3">

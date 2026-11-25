@@ -89,7 +89,7 @@ export const ExperiencePage: React.FC = () => {
 
   return (
     <div className="py-10 md:py-16 text-[#4B3021]">
-      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12 sm:space-y-14">
         {/* Header */}
         <PullUpSection duration={650} distance={24}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -111,7 +111,7 @@ export const ExperiencePage: React.FC = () => {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noreferrer"
-                title="Peruse or download official Curriculum Vitae on Google Drive"
+                title="Peruse or download official Curriculum Vitae (PDF)"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Curriculum Vitae (PDF)</span>

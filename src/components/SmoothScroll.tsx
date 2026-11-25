@@ -21,7 +21,7 @@ export function scrollToTop(smooth: boolean = true) {
 }
 
 export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -56,14 +56,29 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
-  // When route changes, scroll smoothly to top
+  // When route or hash changes, scroll to hash target or top of page
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -84 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return <>{children}</>;
 };

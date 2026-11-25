@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="h-[68px] flex items-center justify-between gap-6">
           {/* Zone 1: Editorial Masthead Wordmark */}
           <Link

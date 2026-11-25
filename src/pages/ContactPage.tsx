@@ -145,7 +145,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="py-10 md:py-16 text-[#4B3021]">
-      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
         {/* Header */}
         <PullUpSection duration={650} distance={24}>
           <div className="max-w-2xl space-y-3">
@@ -251,7 +251,7 @@ export const ContactPage: React.FC = () => {
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <FileText className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
-                        <span>Peruse Curriculum Vitae (Drive)</span>
+                        <span>Peruse Curriculum Vitae (PDF)</span>
                       </span>
                       <ExternalLink className="w-3 h-3 text-[#6C4D35]" />
                     </a>

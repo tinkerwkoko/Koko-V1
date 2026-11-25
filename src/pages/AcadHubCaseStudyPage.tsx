@@ -44,7 +44,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
 
   return (
     <article className="py-10 sm:py-14 text-[#4B3021]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14 sm:space-y-16">
         {/* 1. PROJECT HERO — ACADEMIC LIBRARY MONOGRAPH */}
         <section className="space-y-7">
           <div>

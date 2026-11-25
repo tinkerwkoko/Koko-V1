@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, FileText, ArrowUpRight, ArrowRight } from 'lucide-react';
-import { trajectoryMilestones } from '../data/trajectory';
-import { experienceData } from '../data/experience';
+import { ArrowRight } from 'lucide-react';
 import { PullUpSection } from '../components/PullUpSection';
 import {
   OrnamentalDivider,
@@ -10,330 +8,269 @@ import {
   CornerFlourishes,
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
-import { RESUME_URL } from '../data/links';
+import { trajectoryMilestones } from '../data/trajectory';
 
-const disciplinaryPillars = [
+const fourDimensions = [
   {
-    code: 'I.',
-    title: 'Technical Product/Project Management',
-    body: 'I define MVP scope, author comprehensive PRD/FRD/TRD documentation, break requirements into screen-specific tickets with Gherkin acceptance criteria, and coordinate cross-functional squads through design reviews, staging QA, and releases.'
+    numeral: 'I.',
+    title: 'Product Management & Project Delivery',
+    paragraphs: [
+      'I work across the product lifecycle, from understanding the opportunity and defining the problem to shaping scope, prioritising work and coordinating delivery.',
+      'This includes product discovery, user and stakeholder research, MVP definition, roadmapping, backlog management, user stories, acceptance criteria and cross-functional coordination. I work with designers and engineers to clarify requirements, resolve dependencies and keep implementation aligned with product priorities.',
+      'My focus is on making sure the team understands what it is building, why it matters and what a successful outcome should look like.'
+    ]
   },
   {
-    code: 'II.',
-    title: 'Business Analysis & Operations',
-    body: 'I examine how operational systems run, uncover root causes of data inaccuracy, map As-Is/To-Be BPMN workflows, author audit-ready BRDs and SOPs, establish RACI governance, and design inventory and reconciliation controls.'
+    numeral: 'II.',
+    title: 'Business & Systems Analysis',
+    paragraphs: [
+      'I examine business processes and existing systems to understand how work gets done, where problems occur and what needs to change.',
+      'This involves stakeholder discussions, process investigation, requirements elicitation, gap analysis, workflow documentation, business rules, data analysis and translating findings into functional requirements.',
+      'I pay attention to the relationship between people, processes, information and technology. A problem that appears to be a software issue may originate in an unclear process, inconsistent data or a missing business rule. Understanding that distinction is important before defining a solution.'
+    ]
   },
   {
-    code: 'III.',
-    title: 'Software Engineering & Systems',
-    body: 'I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes. I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications. I work with AI tools, structured JSON prompt architectures, and autonomous coding agents to support technical and data-related workflows.'
+    numeral: 'III.',
+    title: 'Technical Analysis & Systems Documentation',
+    paragraphs: [
+      'I work closely with the technical details that connect product requirements to implementation.',
+      'My documentation and analysis work includes functional and technical specifications, screen behaviour, system workflows, data models, entity relationships, REST API contracts, authentication flows, business logic and acceptance criteria.',
+      'I use tools such as SQL, PostgreSQL, Python, Swagger/OpenAPI and Postman to examine data, understand interfaces and support technical validation. I also build software prototypes and use AI-assisted coding tools to explore and test ideas.',
+      "I don't claim engineering work performed by other people as my own. My strength is being technically involved enough to define, discuss and evaluate implementation while respecting the responsibilities of the engineering team."
+    ]
   },
   {
-    code: 'IV.',
-    title: 'AI & Data Workflows',
-    body: 'My data work includes extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets, alongside data analysis, exploratory analysis, and investigating patterns in datasets.'
+    numeral: 'IV.',
+    title: 'Quality, Analysis & Continuous Improvement',
+    paragraphs: [
+      'Defining a solution is only part of the work. It also needs to be checked against the problem it was intended to solve.',
+      'I review implementations against requirements and acceptance criteria, run functional testing, support API testing and UAT, investigate defects, and work with teams to resolve discrepancies between specifications and actual behaviour.',
+      'I also use data and product analytics to understand performance, investigate patterns and identify opportunities for improvement. My experience includes working with SQL, Python, spreadsheets and analytics tools to extract, clean, reconcile and interpret information.',
+      'The aim is to make sure that what gets delivered is usable, consistent with the agreed requirements and responsive to the needs that informed it.'
+    ]
+  }
+];
+
+const workingStages = [
+  {
+    code: '01',
+    title: 'Understand the context',
+    paragraphs: [
+      'I start by understanding the organisation, users, stakeholders and the situation prompting the work. I ask questions, review available information and establish what the business is trying to achieve.'
+    ],
+    output: 'A shared understanding of the problem, objectives, stakeholders and constraints.'
+  },
+  {
+    code: '02',
+    title: 'Investigate and analyse',
+    paragraphs: [
+      'I examine existing processes, workflows, data and system behaviour. I look for gaps, bottlenecks, inconsistencies, dependencies and root causes rather than immediately assuming that a new feature or system is the answer.'
+    ],
+    output: 'Documented findings, process insights, identified gaps, and clearly defined needs.'
+  },
+  {
+    code: '03',
+    title: 'Define the solution',
+    paragraphs: [
+      'I translate the findings into a workable direction. Depending on the project, this may involve product scope, functional requirements, user flows, business rules, data models, API contracts, technical specifications and acceptance criteria.',
+      'I also consider feasibility, dependencies, edge cases and what should be included in the initial release.'
+    ],
+    output: 'An agreed solution direction and clear documentation that stakeholders and technical teams can work from.'
+  },
+  {
+    code: '04',
+    title: 'Coordinate implementation',
+    paragraphs: [
+      "I work with designers and engineers to clarify requirements, break work into manageable tasks, prioritise the backlog, address questions and track dependencies. As implementation progresses, I help resolve gaps between the intended behaviour and the team's understanding of the requirements."
+    ],
+    output: 'Aligned stakeholders, actionable engineering tasks and coordinated progress towards delivery.'
+  },
+  {
+    code: '05',
+    title: 'Test, evaluate and improve',
+    paragraphs: [
+      'I review the implementation against the agreed requirements, support functional testing and UAT, investigate defects and coordinate their resolution. Where product data or user feedback is available, I use it to assess what is working and what needs further attention.'
+    ],
+    output: 'Verified functionality, documented issues and evidence to guide the next improvement.'
   }
 ];
 
 export const AboutPage: React.FC = () => {
   return (
     <div className="py-10 md:py-16 text-[#4B3021]">
-      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        {/* SECTION A: INTRODUCTION */}
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
+        {/* 1 & 2. PREFATORY DISCOURSE & PROFESSIONAL INTRODUCTION */}
         <PullUpSection duration={650} distance={24}>
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
-                <BotanicalSprig className="w-4 h-4" />
-                <span>Prefatory Discourse · Archival Note</span>
-              </div>
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-                On method &amp; inquiry.
-              </h1>
-              <div className="space-y-4 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-                <p className="editorial-dropcap">
-                  I am a Technical Product/Project Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, delivery coordination, and quality assurance.
-                </p>
-                <p>
-                  My work often sits directly between business needs, product design, and engineering implementation. I am comfortable working through how a product should behave, documenting its requirements, defining system and workflow constraints, breaking work into engineering tasks, reviewing implementations against specifications, and coordinating the resolution of gaps.
-                </p>
-                <p>
-                  With a Computer Science academic background and hands-on experience building software tools, I draw upon Python, SQL, and engineering principles to understand technical constraints without claiming to personally implement systems that were built by engineering teams. I move between these perspectives: understanding the business need, defining what must change, and translating the solution into clear, executable engineering direction.
-                </p>
-              </div>
-
-              <div className="pt-3 flex flex-wrap items-center gap-4">
-                <ScallopedLabelButton
-                  href={RESUME_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Peruse or download official Curriculum Vitae on Google Drive"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Curriculum Vitae</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </ScallopedLabelButton>
-
-                <Link to="/experience" className="btn-outline-ink">
-                  <span>Inspect Chronicle</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+          <section className="max-w-4xl space-y-5">
+            <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
+              <BotanicalSprig className="w-4 h-4" />
+              <span>Prefatory Discourse · Folio I</span>
             </div>
 
-            {/* Archival Particulars Dossier Card (Bias-Free, No Portrait) */}
-            <aside className="lg:col-span-4">
-              <div className="relative paper-directory p-6 space-y-4">
-                <CornerFlourishes className="text-[#4B3021]/30" />
-                <div className="flex items-center justify-between border-b border-dotted border-[#4B3021]/30 pb-2.5">
-                  <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32]">
-                    Archival Particulars
-                  </span>
-                  <span className="font-archive text-[10px] tracking-[0.08em] text-[#6C4D35]">
-                    Folio I
-                  </span>
-                </div>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.1] text-balance">
+              On understanding problems and making systems work.
+            </h1>
 
-                <dl className="space-y-3 text-sm">
-                  <div className="space-y-0.5">
-                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
-                      Designation
-                    </dt>
-                    <dd className="font-display text-[15px] text-[#362015] leading-snug">
-                      Technical Product/Project Manager &amp; Business Analyst
-                    </dd>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 space-y-0.5">
-                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
-                      Scholastic Foundation
-                    </dt>
-                    <dd className="font-editorial text-sm text-[#4B3021]">
-                      B.Sc. Computer Science · Lagos State University (LASU)
-                    </dd>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 space-y-0.5">
-                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
-                      Principal Instruments
-                    </dt>
-                    <dd className="font-editorial text-sm text-[#4B3021]">
-                      PRD/FRD/TRD, BPMN, ER Schemas, Python, SQL, Jira &amp; Staging QA
-                    </dd>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 flex items-baseline justify-between gap-2">
-                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
-                      Provenance
-                    </dt>
-                    <dd className="font-editorial italic text-sm text-[#5E5B40]">
-                      Lagos · Remote Worldwide
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </aside>
+            <div className="space-y-4 font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-[1.8]">
+              <p className="editorial-dropcap">
+                I&apos;m a Technical Product Manager, Project Manager and Business Analyst working across business analysis, product development and technical delivery.
+              </p>
+              <p>
+                My work sits between the people who understand a business problem, the people who need a solution and the teams responsible for building it. I help bring those perspectives together: understanding the problem, examining how existing processes and systems operate, defining what needs to change, and translating those decisions into requirements that can be implemented.
+              </p>
+              <p>
+                I have worked across SaaS, e-commerce, consumer applications, talent platforms and operational systems. This has involved product discovery, requirements definition, workflow design, technical documentation, stakeholder coordination, prototyping, testing and product improvement.
+              </p>
+              <p>
+                My approach is grounded in understanding the context before proposing a solution. I want to know how a process currently works, where it breaks down, what users and stakeholders need, what the system must do, and what constraints the team has to work within.
+              </p>
+              <p>
+                With a B.Sc. Computer Science background at Lagos State University, I bring technical fluency to this work. I use that foundation to engage with data models, business logic, APIs, system behaviour and implementation constraints. I also have hands-on experience with Python, SQL, JavaScript, TypeScript and software prototyping. This allows me to contribute to technical discussions and validate ideas without confusing product ownership with the engineering work of the wider team.
+              </p>
+            </div>
           </section>
         </PullUpSection>
 
         <OrnamentalDivider variant="floral" />
 
-        {/* SECTION B: WHAT I BRING */}
-        <section className="space-y-6">
+        {/* 3. FOUR DIMENSIONS OF MY WORK — CONNECTED CAPABILITIES */}
+        <section className="space-y-7">
           <PullUpSection duration={600} distance={20}>
             <div className="flex items-center gap-2.5">
               <BotanicalSprig className="w-5 h-5" />
               <div>
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                  Four Pillars of Craft
+                  Connected Capabilities · Folio II
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                  What I Bring
+                <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+                  Four Dimensions of My Work
                 </h2>
               </div>
             </div>
           </PullUpSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {disciplinaryPillars.map((pillar, idx) => (
-              <PullUpSection key={pillar.code} delay={idx * 60} duration={650} distance={20} className="h-full">
-                <div className="h-full paper-catalogue p-5 sm:p-6 space-y-2.5">
-                  <div className="flex items-baseline gap-2.5 pb-2 border-b border-dotted border-[rgba(75,48,33,0.28)]">
-                    <span className="font-archive text-xs text-[#762F32] tracking-wider">
-                      {pillar.code}
-                    </span>
-                    <h3 className="font-display text-lg text-[#362015]">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed">
-                    {pillar.body}
-                  </p>
-                </div>
-              </PullUpSection>
-            ))}
+          <div className="relative paper-catalogue p-6 sm:p-8 lg:p-10">
+            <CornerFlourishes className="text-[#4B3021]/26" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              {fourDimensions.map((dim, idx) => (
+                <PullUpSection
+                  key={dim.numeral}
+                  delay={idx * 55}
+                  duration={650}
+                  distance={18}
+                  className="h-full"
+                >
+                  <article className="h-full flex flex-col space-y-3.5 pb-6 md:pb-0 border-b md:border-b-0 border-dotted border-[#4B3021]/26 last:border-b-0 last:pb-0">
+                    <div className="flex items-baseline gap-2.5 pb-2.5 border-b border-dotted border-[#4B3021]/30">
+                      <span className="font-archive text-xs text-[#762F32] tracking-wider shrink-0">
+                        {dim.numeral}
+                      </span>
+                      <h3 className="font-display text-lg sm:text-[19px] text-[#362015] leading-snug">
+                        {dim.title}
+                      </h3>
+                    </div>
+
+                    <div className="space-y-3 font-editorial text-[14px] sm:text-[14.5px] text-[#4B3021] leading-[1.78]">
+                      {dim.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
+                  </article>
+                </PullUpSection>
+              ))}
+            </div>
           </div>
         </section>
 
         <OrnamentalDivider variant="fleuron" />
 
-        {/* SECTION C: EXPERIENCE REGISTER */}
-        <section className="space-y-6">
+        {/* 4. HOW I WORK — NUMBERED ARCHIVAL CHAPTERS */}
+        <section id="how-i-work" className="scroll-mt-24 space-y-8">
           <PullUpSection duration={600} distance={20}>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div>
-                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                  Chronicle of Service
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
-                  Experience
-                </h2>
+            <div className="max-w-4xl space-y-3">
+              <div className="inline-flex items-center gap-2 font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32]">
+                <BotanicalSprig className="w-4 h-4" />
+                <span>How I Work · Folio III</span>
               </div>
-              <Link to="/experience" className="btn-outline-ink text-xs">
-                <span>Inspect Interactive Ledger</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </PullUpSection>
-
-          <div className="space-y-5">
-            {experienceData.map((exp, idx) => (
-              <PullUpSection key={exp.company} delay={idx * 50} duration={650} distance={22}>
-                <article className="paper-catalogue p-5 sm:p-7 space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-3 border-b border-dotted border-[rgba(75,48,33,0.28)]">
-                    <div>
-                      <div className="flex items-baseline gap-2.5 flex-wrap">
-                        <span className="font-archive text-xs text-[#762F32]">0{idx + 1}.</span>
-                        <h3 className="font-display text-xl text-[#362015]">
-                          {exp.company}
-                        </h3>
-                        {exp.website && (
-                          <a
-                            href={exp.website}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-archive text-[11px] text-[#6C4D35] hover:text-[#762F32] transition-colors"
-                          >
-                            <span>{exp.website.replace('https://', '')}</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
-                      </div>
-                      <div className="font-editorial italic text-sm sm:text-[15px] text-[#762F32] mt-0.5">
-                        {exp.role}
-                      </div>
-                    </div>
-                    <div className="font-archive text-[11px] text-[#6C4D35] sm:text-right shrink-0">
-                      <div className="text-[#362015]">{exp.period}</div>
-                      <div>
-                        {exp.arrangement}
-                        {exp.location ? ` · ${exp.location}` : ''}
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed max-w-4xl">
-                    {exp.summary}
-                  </p>
-
-                  <div className="space-y-1.5">
-                    <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#762F32] block">
-                      Core Responsibilities &amp; Delivery
-                    </span>
-                    <ul className="space-y-1 font-editorial text-sm text-[#4B3021] pl-4 list-disc marker:text-[#762F32]">
-                      {exp.responsibilities.map((resp, rIdx) => (
-                        <li key={rIdx} className="leading-relaxed">
-                          {resp}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {exp.workstreams && exp.workstreams.length > 0 && (
-                    <div className="pt-2 space-y-2.5">
-                      <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#6C4D35] block">
-                        Workstreams &amp; Assigned Products
-                      </span>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {exp.workstreams.map((ws, wIdx) => (
-                          <div key={wIdx} className="paper-inset p-3.5 space-y-1.5">
-                            <div className="flex items-baseline justify-between gap-2">
-                              <h4 className="font-display text-sm text-[#362015]">
-                                {ws.title}
-                              </h4>
-                              <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] shrink-0">
-                                {ws.type}
-                              </span>
-                            </div>
-                            <p className="font-editorial text-xs text-[#4B3021] leading-relaxed">
-                              {ws.summary}
-                            </p>
-                            {ws.contributions && (
-                              <ul className="mt-1 space-y-0.5 font-editorial text-xs text-[#4B3021] pl-3.5 list-disc marker:text-[#6C4D35]">
-                                {ws.contributions.map((c, cIdx) => (
-                                  <li key={cIdx} className="leading-relaxed">
-                                    {c}
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {exp.outcomes && exp.outcomes.length > 0 && (
-                    <div className="pt-2 space-y-1">
-                      <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#5E5B40] block">
-                        Recorded Outcomes
-                      </span>
-                      <ul className="space-y-1 font-editorial text-sm text-[#362015] pl-4 list-disc marker:text-[#5E5B40]">
-                        {exp.outcomes.map((out, oIdx) => (
-                          <li key={oIdx} className="leading-relaxed">
-                            {out}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {exp.tools && exp.tools.length > 0 && (
-                    <div className="pt-2 border-t border-dotted border-[rgba(75,48,33,0.22)] font-archive text-[11px] text-[#6C4D35]">
-                      <span className="uppercase tracking-wider text-[#762F32] mr-2">Tools:</span>
-                      <span>{exp.tools.join(' · ')}</span>
-                    </div>
-                  )}
-                </article>
-              </PullUpSection>
-            ))}
-          </div>
-        </section>
-
-        <OrnamentalDivider variant="double" />
-
-        {/* SECTION D: PROFESSIONAL TRAJECTORY */}
-        <section className="space-y-6">
-          <PullUpSection duration={600} distance={20}>
-            <div className="space-y-1">
-              <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                Course of Study &amp; Service
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                The Path Here.
+              <h2 className="font-display text-2xl sm:text-3xl md:text-[34px] text-[#362015] leading-snug text-balance">
+                From an unclear problem to a solution a team can deliver.
               </h2>
-              <p className="font-editorial text-sm text-[#6C4D35] max-w-2xl">
-                How my practice across business analysis, technical product/project management, systems thinking, and software engineering has matured over time.
+              <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-[1.8]">
+                I don&apos;t assume that the first request is always the right solution. My process starts by understanding the context, investigating the underlying problem and giving the team enough clarity to make sound decisions.
               </p>
             </div>
           </PullUpSection>
 
-          <div className="relative border-l border-dashed border-[rgba(75,48,33,0.36)] ml-2 sm:ml-3 pl-6 sm:pl-8 space-y-8">
+          <ol className="space-y-6">
+            {workingStages.map((stage, idx) => (
+              <PullUpSection key={stage.code} delay={idx * 45} duration={650} distance={20}>
+                <li className="relative paper-directory p-6 sm:p-8">
+                  <CornerFlourishes className="text-[#4B3021]/24" />
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start">
+                    {/* Chapter Marker Column */}
+                    <div className="md:col-span-4 space-y-2">
+                      <div className="inline-flex items-center gap-2.5">
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#762F32]/60 bg-[#762F32]/[0.07] font-archive text-xs text-[#762F32] tabular-nums shrink-0">
+                          {stage.code}
+                        </span>
+                        <span className="font-archive text-[10px] uppercase tracking-[0.14em] text-[#7C5E44]">
+                          Stage {stage.code} of 05
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-xl sm:text-[22px] text-[#362015] leading-snug">
+                        {stage.code} · {stage.title}
+                      </h3>
+                    </div>
+
+                    {/* Stage Narrative & Output Strip */}
+                    <div className="md:col-span-8 space-y-4">
+                      <div className="space-y-3 font-editorial text-[14.5px] sm:text-[15px] text-[#4B3021] leading-[1.78]">
+                        {stage.paragraphs.map((para, pIdx) => (
+                          <p key={pIdx}>{para}</p>
+                        ))}
+                      </div>
+
+                      <div className="paper-inset px-4 py-3 border-l-2 border-l-[#762F32]/65">
+                        <p className="font-editorial text-[13.5px] sm:text-sm text-[#362015] leading-relaxed">
+                          <span className="font-archive text-[11px] uppercase tracking-[0.08em] text-[#762F32] mr-2">
+                            The output:
+                          </span>
+                          <span>{stage.output}</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </PullUpSection>
+            ))}
+          </ol>
+        </section>
+
+        <OrnamentalDivider variant="floral" />
+
+        {/* 5. THE PATH HERE — CHRONOLOGICAL PROGRESSION */}
+        <section className="space-y-7">
+          <PullUpSection duration={600} distance={20}>
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32]">
+                <BotanicalSprig className="w-4 h-4" />
+                <span>Chronology · Folio IV</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
+                The Path Here
+              </h2>
+            </div>
+          </PullUpSection>
+
+          <div className="relative border-l border-dashed border-[rgba(75,48,33,0.36)] ml-2 sm:ml-3 pl-6 sm:pl-9 space-y-8">
             {trajectoryMilestones.map((milestone, idx) => (
-              <PullUpSection key={idx} delay={idx * 50} duration={650} distance={20}>
-                <div className="relative space-y-1.5">
+              <PullUpSection key={`${milestone.period}-${milestone.title}`} delay={idx * 35} duration={600} distance={18}>
+                <article className="relative space-y-2">
                   <span
-                    className="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rotate-45 border border-[#762F32] bg-[#EFE1C6]"
+                    className="absolute -left-[29px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rotate-45 border border-[#762F32] bg-[#EFE1C6]"
                     aria-hidden="true"
                   />
 
@@ -347,103 +284,98 @@ export const AboutPage: React.FC = () => {
                     )}
                   </div>
 
-                  <h3 className="font-display text-lg text-[#362015]">
+                  <h3 className="font-display text-lg sm:text-xl text-[#362015] leading-snug">
                     {milestone.title}
                   </h3>
 
-                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed max-w-3xl">
+                  <p className="font-editorial text-sm sm:text-[14.5px] text-[#4B3021] leading-relaxed max-w-4xl">
                     {milestone.summary}
                   </p>
 
                   {milestone.learnings && milestone.learnings.length > 0 && (
-                    <ul className="mt-1.5 space-y-1 font-editorial text-xs text-[#6C4D35] pl-4 list-disc marker:text-[rgba(75,48,33,0.4)]">
-                      {milestone.learnings.map((learning, lIdx) => (
+                    <ul className="pt-1 space-y-1 font-editorial text-[13px] sm:text-[13.5px] text-[#5B3D2C] pl-4 list-disc marker:text-[#762F32]/75 max-w-4xl">
+                      {milestone.learnings.map((item, lIdx) => (
                         <li key={lIdx} className="leading-relaxed">
-                          {learning}
+                          {item}
                         </li>
                       ))}
                     </ul>
                   )}
-                </div>
+                </article>
               </PullUpSection>
             ))}
           </div>
         </section>
 
-        <OrnamentalDivider variant="floral" />
+        <OrnamentalDivider variant="double" />
 
-        {/* SECTION E: PRESENT PURSUITS */}
-        <PullUpSection duration={650} distance={24}>
+        {/* 6. CONTINUE EXPLORING */}
+        <PullUpSection duration={650} distance={20}>
           <section className="space-y-6">
             <div>
-              <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                Present Pursuits
+              <div className="font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#6C4D35]">
+                Archive Index · Further Reading
               </div>
               <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
-                Current Focus
+                Continue Exploring
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="relative paper-directory p-6 space-y-2.5">
-                <CornerFlourishes className="text-[#4B3021]/28" />
-                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  01 · In Construction
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Professional Experience Card */}
+              <div className="relative paper-catalogue paper-layered p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <CornerFlourishes className="text-[#4B3021]/26" />
+                <div className="space-y-2.5">
+                  <div className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32] pb-2 border-b border-dotted border-[#4B3021]/28">
+                    Chronicle of Service
+                  </div>
+                  <h3 className="font-display text-xl text-[#362015]">
+                    Professional Experience
+                  </h3>
+                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed">
+                    A record of the roles, organisations and projects that have shaped my work.
+                  </p>
                 </div>
-                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
-                  Working on product ideas, software builds, data intensive products and practical implementation.
-                </p>
-                <p className="font-editorial text-xs text-[#6C4D35] leading-relaxed">
-                  Developing AcadHub and Threadline, preparing SkillSift for launch, and exploring merchant interaction models through working prototypes like PriceX.
-                </p>
+
+                <div>
+                  <ScallopedLabelButton to="/experience">
+                    <span>Explore My Experience</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </ScallopedLabelButton>
+                </div>
               </div>
 
-              <div className="relative paper-catalogue paper-layered p-6 space-y-2.5">
-                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  02 · In Study
+              {/* Skills & Instruments Card */}
+              <div className="relative paper-directory paper-layered p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <CornerFlourishes className="text-[#4B3021]/26" />
+                <div className="space-y-2.5">
+                  <div className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32] pb-2 border-b border-dotted border-[#4B3021]/28">
+                    Compendium of Craft
+                  </div>
+                  <h3 className="font-display text-xl text-[#362015]">
+                    Skills &amp; Instruments
+                  </h3>
+                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed">
+                    The technical tools, methods and working knowledge I bring to product, analysis and delivery.
+                  </p>
                 </div>
-                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
-                  Deepening technical skills in Python, SQL, database systems, and data engineering fundamentals alongside Computer Science degree studies at LASU.
-                </p>
-              </div>
 
-              <div className="relative paper-dossier p-6 space-y-2.5">
-                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  03 · In Inquiry
+                <div>
+                  <Link to="/skills-tools" className="btn-outline-ink">
+                    <span>Consult Skills &amp; Instruments</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
-                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
-                  The intersection of systems thinking, software engineering, AI workflows, and empirical data validation in complex multi-stakeholder operations.
-                </p>
               </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-center font-archive text-[11px] text-[#76573C] tracking-[0.12em] select-none">
+              — Folio I · Kosiso’s Archive —
             </div>
           </section>
-        </PullUpSection>
-
-        <OrnamentalDivider variant="fleuron" />
-
-        {/* Closing Correspondence Note */}
-        <PullUpSection duration={600} distance={18}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div className="space-y-1.5">
-              <p className="font-editorial italic text-base text-[#362015]">
-                Should you wish to confer upon a venture or mandate—
-              </p>
-              <div className="flex flex-wrap gap-5 font-archive text-[11px] text-[#6C4D35]">
-                <Link to="/skills-tools" className="archive-link">
-                  Compendium of Skills &amp; Instruments
-                </Link>
-                <Link to="/education-recognition" className="archive-link">
-                  Scholastic Record &amp; Distinctions
-                </Link>
-              </div>
-            </div>
-            <ScallopedLabelButton to="/contact">
-              <span>Dispatch Correspondence</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </ScallopedLabelButton>
-          </div>
         </PullUpSection>
       </div>
     </div>
   );
 };
+
