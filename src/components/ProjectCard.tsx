@@ -5,7 +5,6 @@ import { Project } from '../types';
 import { CornerFlourishes, PhotoCornerMounts } from './VintageOrnaments';
 import acadhubBooksImg from '../assets/images/archive_acadhub_books_1795602823174.jpg';
 import threadlineLedgerImg from '../assets/images/archive_threadline_ledger_1795602824338.jpg';
-import skillsiftGlobeImg from '../assets/images/archive_skillsift_globe_1795602824399.jpg';
 
 interface ProjectCardProps {
   project: Project;
@@ -95,8 +94,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       ? acadhubBooksImg
       : variant === 'dossier'
       ? threadlineLedgerImg
-      : variant === 'directory'
-      ? skillsiftGlobeImg
       : undefined;
 
   const showBookplateCorners =

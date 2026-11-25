@@ -151,13 +151,13 @@ export const ContactPage: React.FC = () => {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
               <BotanicalSprig className="w-4 h-4" />
-              <span>Correspondence &amp; Inquiries</span>
+              <span>Correspondence &amp; Dispatches</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-              Let’s talk.
+              Send a dispatch.
             </h1>
             <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-              If you’re working on a product, untangling a complex process, or looking for someone who can connect business needs with technical execution, I’d be glad to hear from you.
+              Should you be shaping a product, untangling a complex operational process, or seeking counsel at the junction of business intent and technical execution, I should be glad to hear from you.
             </p>
           </div>
         </PullUpSection>
@@ -181,7 +181,7 @@ export const ContactPage: React.FC = () => {
                   {/* Email with copy button */}
                   <div className="space-y-1">
                     <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] block">
-                      Electronic Mail
+                      Electronic Post
                     </span>
                     <div className="flex items-center justify-between gap-2 paper-inset px-3.5 py-2.5">
                       <a
@@ -251,7 +251,7 @@ export const ContactPage: React.FC = () => {
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <FileText className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
-                        <span>View CV / Resume (Drive)</span>
+                        <span>Peruse Curriculum Vitae (Drive)</span>
                       </span>
                       <ExternalLink className="w-3 h-3 text-[#6C4D35]" />
                     </a>
@@ -263,10 +263,10 @@ export const ContactPage: React.FC = () => {
             <PullUpSection delay={100} duration={650} distance={22}>
               <div className="paper-dossier p-5 space-y-2.5">
                 <div className="archive-stamp-olive text-[9.5px]">
-                  Availability Note
+                  Availability Memorandum
                 </div>
                 <p className="font-editorial text-sm text-[#362015] leading-relaxed">
-                  Open to technical product management, business systems analysis, and software development engagements.
+                  Open to technical product/project management, business systems analysis, and software development mandates.
                 </p>
               </div>
             </PullUpSection>
@@ -280,7 +280,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="flex items-baseline justify-between border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3 mb-6">
                   <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
-                    Dispatch a Note
+                    Compose a Dispatch
                   </h2>
                   <span className="font-hand text-2xl sm:text-3xl text-[#762F32]/85 select-none">
                     Kosiso’s Desk
@@ -292,12 +292,12 @@ export const ContactPage: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#5E5B40] shrink-0" />
                       <h3 className="font-display text-xl text-[#362015]">
-                        Message Sent Successfully
+                        Dispatch Delivered
                       </h3>
                     </div>
 
                     <p className="font-editorial text-sm text-[#4B3021] leading-relaxed">
-                      Thank you, <span className="font-semibold text-[#362015]">{submittedPayload.name}</span>. Your message has been sent directly to Kosiso. A copy of your inquiry has also been sent to your email address at{' '}
+                      With thanks, <span className="font-semibold text-[#362015]">{submittedPayload.name}</span>. Your note has been delivered directly to Kosiso, and a duplicate copy has been dispatched to{' '}
                       <span className="font-archive text-xs text-[#362015]">{submittedPayload.email}</span>.
                     </p>
 
@@ -310,7 +310,7 @@ export const ContactPage: React.FC = () => {
                         }}
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>Send Another Message</span>
+                        <span>Compose Another Dispatch</span>
                       </ScallopedLabelButton>
                     </div>
                   </div>
@@ -419,12 +419,12 @@ export const ContactPage: React.FC = () => {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>Sending message...</span>
+                            <span>Dispatching letter...</span>
                           </>
                         ) : (
                           <>
                             <Send className="w-3.5 h-3.5" />
-                            <span>Send Message</span>
+                            <span>Dispatch Letter</span>
                           </>
                         )}
                       </ScallopedLabelButton>

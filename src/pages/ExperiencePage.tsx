@@ -30,7 +30,7 @@ const pillars: Pillar[] = [
   {
     id: 'tpm',
     numeral: 'I',
-    title: 'Technical Product Management',
+    title: 'Technical Product/Project Management',
     teaser: 'MVP scoping, PRD/FRD/TRD specs, screen-level acceptance criteria & squad release coordination.',
     fullText: [
       'I define MVP scope, author comprehensive PRD/FRD/TRD documentation, and break requirements into screen-specific tickets with Gherkin acceptance criteria.',
@@ -96,13 +96,13 @@ export const ExperiencePage: React.FC = () => {
             <div className="max-w-3xl space-y-2.5">
               <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
                 <BotanicalSprig className="w-4 h-4" />
-                <span>Experience &amp; Track Record · Ledger</span>
+                <span>Chronicle of Service · Professional Ledger</span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-                Experience &amp; Capabilities
+                Chronicle &amp; Capabilities
               </h1>
               <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-                Professional history across technical product management, business analysis, software development, and systems engineering.
+                Recorded appointments and delivery history across technical product/project management, business analysis, software development, and systems engineering.
               </p>
             </div>
 
@@ -111,10 +111,10 @@ export const ExperiencePage: React.FC = () => {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noreferrer"
-                title="View / Download official CV on Google Drive"
+                title="Peruse or download official Curriculum Vitae on Google Drive"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Download CV (PDF)</span>
+                <span>Curriculum Vitae (PDF)</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </ScallopedLabelButton>
             </div>
@@ -129,14 +129,14 @@ export const ExperiencePage: React.FC = () => {
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                  Core Domains
+                  Domains of Craft
                 </span>
                 <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                  What I bring
+                  What I Bring
                 </h2>
               </div>
               <span className="font-editorial italic text-xs text-[#6C4D35] hidden sm:inline">
-                Select any folio to inspect notes
+                Select any folio to peruse notes
               </span>
             </div>
           </PullUpSection>
@@ -206,14 +206,14 @@ export const ExperiencePage: React.FC = () => {
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                  Roles &amp; Workstreams
+                  Appointments &amp; Mandates
                 </span>
                 <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                  Professional Experience
+                  Professional Record
                 </h2>
               </div>
               <span className="archive-stamp-olive text-[10px] hidden sm:inline-flex">
-                {experienceData.length} Verified Entries
+                {experienceData.length} Recorded Appointments
               </span>
             </div>
           </PullUpSection>
@@ -384,7 +384,7 @@ export const ExperiencePage: React.FC = () => {
                 Chronology
               </span>
               <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                Development Over Time
+                Progression Over Time
               </h2>
             </div>
           </PullUpSection>
@@ -422,14 +422,14 @@ export const ExperiencePage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
             <Link to="/skills-tools" className="archive-link text-[#4B3021]">
-              Skills &amp; Tools Index →
+              Compendium of Skills &amp; Instruments →
             </Link>
             <Link to="/education-recognition" className="archive-link text-[#4B3021]">
-              Education &amp; Credentials →
+              Scholastic Record &amp; Distinctions →
             </Link>
           </div>
           <Link to="/projects" className="btn-outline-ink">
-            <span>Inspect Selected Work</span>
+            <span>Examine Selected Work</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

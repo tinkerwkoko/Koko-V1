@@ -8,12 +8,12 @@ const primaryNavLinks = [
   { label: 'About', path: '/about' },
   { label: 'Projects', path: '/projects' },
   { label: 'Experience', path: '/experience' },
-  { label: 'Contact', path: '/contact' }
+  { label: 'Correspondence', path: '/contact' }
 ];
 
 const mobileExtraLinks = [
-  { label: 'Skills & Tools', path: '/skills-tools' },
-  { label: 'Education & Recognition', path: '/education-recognition' }
+  { label: 'Skills & Instruments', path: '/skills-tools' },
+  { label: 'Scholastic Record', path: '/education-recognition' }
 ];
 
 export const Navbar: React.FC = () => {

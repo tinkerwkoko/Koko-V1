@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { RESUME_URL, LINKEDIN_URL, GITHUB_URL, EMAIL_ADDRESS } from '../data/links';
+import { LINKEDIN_URL, GITHUB_URL, EMAIL_ADDRESS } from '../data/links';
 import footerFloralImg from '../assets/images/footer_vintage_floral_1795602821945.jpg';
 
 export const Footer: React.FC = () => {
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Verified Contact & Archive Index Links */}
+          {/* Right: Direct Channels & Archive Index Links */}
           <div className="md:col-span-6 md:text-right space-y-4">
             <div className="flex flex-wrap md:justify-end items-center gap-x-6 gap-y-2.5 text-sm font-editorial">
               <a
@@ -65,16 +65,6 @@ export const Footer: React.FC = () => {
                 <span>GitHub</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
               </a>
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-[#F4EAD6]/35 bg-[#F4EAD6]/10 text-[#F4EAD6] hover:bg-[#F4EAD6]/20 hover:border-[#F4EAD6]/65 font-medium transition-colors"
-                title="View or download official CV on Google Drive"
-              >
-                <span>CV / Resume</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-85" />
-              </a>
             </div>
 
             <div className="flex flex-wrap md:justify-end items-center gap-x-4 gap-y-1.5 font-archive text-[11px] tracking-[0.07em] text-[#D9C5A4]/90">
@@ -86,16 +76,16 @@ export const Footer: React.FC = () => {
                 Projects
               </Link>
               <span aria-hidden="true">·</span>
+              <Link to="/experience" className="hover:text-[#F4EAD6] transition-colors">
+                Experience
+              </Link>
+              <span aria-hidden="true">·</span>
               <Link to="/skills-tools" className="hover:text-[#F4EAD6] transition-colors">
-                Skills &amp; Tools
+                Skills &amp; Instruments
               </Link>
               <span aria-hidden="true">·</span>
               <Link to="/education-recognition" className="hover:text-[#F4EAD6] transition-colors">
-                Education &amp; Recognition
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/contact" className="hover:text-[#F4EAD6] transition-colors">
-                Correspondence
+                Scholastic Record
               </Link>
             </div>
           </div>
@@ -119,7 +109,7 @@ export const Footer: React.FC = () => {
 
         {/* Printed Colophon Footer Line */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-archive text-[11px] tracking-[0.07em] text-[#DFCCA8]/90">
-          <div>© {currentYear} Kosiso’s Archive · Set in Young Serif, Lora &amp; Special Elite</div>
+          <div>© {currentYear} Kosiso’s Archive</div>
           <div>Lagos, Nigeria · Available Globally</div>
         </div>
       </div>

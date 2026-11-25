@@ -1,11 +1,11 @@
 {
-  "name": "Kosi Amamchukwu Portfolio",
-  "short_name": "Kosi Amamchukwu",
-  "description": "Portfolio of Kosi Amamchukwu — Product Management, Systems Architecture & Software Engineering.",
+  "name": "Kosiso's Archive",
+  "short_name": "Kosiso's Archive",
+  "description": "Kosiso's Archive — Technical Product/Project Manager & Business Analyst turning complex problems into clear specifications, workflows, and working systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#EFE1C6",
+  "theme_color": "#EFE1C6",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -13,7 +13,12 @@
       "type": "image/svg+xml"
     },
     {
-      "src": "/favicon.png",
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     },

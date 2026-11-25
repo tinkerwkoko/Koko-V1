@@ -8,7 +8,6 @@ import {
   OrnamentalDivider,
   BotanicalSprig,
   CornerFlourishes,
-  PhotoCornerMounts,
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
 import { RESUME_URL } from '../data/links';
@@ -16,7 +15,7 @@ import { RESUME_URL } from '../data/links';
 const disciplinaryPillars = [
   {
     code: 'I.',
-    title: 'Technical Product Management',
+    title: 'Technical Product/Project Management',
     body: 'I define MVP scope, author comprehensive PRD/FRD/TRD documentation, break requirements into screen-specific tickets with Gherkin acceptance criteria, and coordinate cross-functional squads through design reviews, staging QA, and releases.'
   },
   {
@@ -46,14 +45,14 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-8 space-y-5">
               <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
                 <BotanicalSprig className="w-4 h-4" />
-                <span>Philosophy &amp; Perspective · Archival Note</span>
+                <span>Prefatory Discourse · Archival Note</span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-                How I think about problems.
+                On method &amp; inquiry.
               </h1>
               <div className="space-y-4 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
                 <p className="editorial-dropcap">
-                  I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
+                  I am a Technical Product/Project Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, delivery coordination, and quality assurance.
                 </p>
                 <p>
                   My work often sits directly between business needs, product design, and engineering implementation. I am comfortable working through how a product should behave, documenting its requirements, defining system and workflow constraints, breaking work into engineering tasks, reviewing implementations against specifications, and coordinating the resolution of gaps.
@@ -68,35 +67,70 @@ export const AboutPage: React.FC = () => {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noreferrer"
-                  title="View / Download official CV on Google Drive"
+                  title="Peruse or download official Curriculum Vitae on Google Drive"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>View Full CV / Resume</span>
+                  <span>Curriculum Vitae</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </ScallopedLabelButton>
 
                 <Link to="/experience" className="btn-outline-ink">
-                  <span>Explore Track Record</span>
+                  <span>Inspect Chronicle</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
-            {/* Archival Portrait Plate with Photo Corners */}
+            {/* Archival Particulars Dossier Card (Bias-Free, No Portrait) */}
             <aside className="lg:col-span-4">
-              <div className="relative paper-directory p-3.5 max-w-[280px] lg:max-w-none mx-auto">
-                <PhotoCornerMounts />
-                <div className="aspect-[4/5] overflow-hidden rounded-[4px] border border-[rgba(75,48,33,0.24)] bg-[#E3D2B2]">
-                  <img
-                    src="/kosi-portrait.png"
-                    alt="Kosisochukwu Amamchukwu"
-                    className="w-full h-full object-cover object-top vintage-plate"
-                  />
+              <div className="relative paper-directory p-6 space-y-4">
+                <CornerFlourishes className="text-[#4B3021]/30" />
+                <div className="flex items-center justify-between border-b border-dotted border-[#4B3021]/30 pb-2.5">
+                  <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32]">
+                    Archival Particulars
+                  </span>
+                  <span className="font-archive text-[10px] tracking-[0.08em] text-[#6C4D35]">
+                    Folio I
+                  </span>
                 </div>
-                <div className="pt-2.5 px-1 flex items-center justify-between font-archive text-[10px] tracking-[0.08em] uppercase text-[#6C4D35]">
-                  <span>K. Amamchukwu</span>
-                  <span>Lagos · LASU CS</span>
-                </div>
+
+                <dl className="space-y-3 text-sm">
+                  <div className="space-y-0.5">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Designation
+                    </dt>
+                    <dd className="font-display text-[15px] text-[#362015] leading-snug">
+                      Technical Product/Project Manager &amp; Business Analyst
+                    </dd>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 space-y-0.5">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Scholastic Foundation
+                    </dt>
+                    <dd className="font-editorial text-sm text-[#4B3021]">
+                      B.Sc. Computer Science · Lagos State University (LASU)
+                    </dd>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 space-y-0.5">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Principal Instruments
+                    </dt>
+                    <dd className="font-editorial text-sm text-[#4B3021]">
+                      PRD/FRD/TRD, BPMN, ER Schemas, Python, SQL, Jira &amp; Staging QA
+                    </dd>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 flex items-baseline justify-between gap-2">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Provenance
+                    </dt>
+                    <dd className="font-editorial italic text-sm text-[#5E5B40]">
+                      Lagos · Remote Worldwide
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </aside>
           </section>
@@ -111,10 +145,10 @@ export const AboutPage: React.FC = () => {
               <BotanicalSprig className="w-5 h-5" />
               <div>
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                  Disciplinary Pillars
+                  Four Pillars of Craft
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                  What I bring
+                  What I Bring
                 </h2>
               </div>
             </div>
@@ -149,14 +183,14 @@ export const AboutPage: React.FC = () => {
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div>
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                  Record of Practice
+                  Chronicle of Service
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
                   Experience
                 </h2>
               </div>
               <Link to="/experience" className="btn-outline-ink text-xs">
-                <span>Open interactive ledger</span>
+                <span>Inspect Interactive Ledger</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -283,13 +317,13 @@ export const AboutPage: React.FC = () => {
           <PullUpSection duration={600} distance={20}>
             <div className="space-y-1">
               <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                Development Over Time
+                Course of Study &amp; Service
               </div>
               <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                The path here.
+                The Path Here.
               </h2>
               <p className="font-editorial text-sm text-[#6C4D35] max-w-2xl">
-                How my work across business analysis, technical product management, systems thinking, and software engineering has developed over time.
+                How my practice across business analysis, technical product/project management, systems thinking, and software engineering has matured over time.
               </p>
             </div>
           </PullUpSection>
@@ -338,15 +372,15 @@ export const AboutPage: React.FC = () => {
 
         <OrnamentalDivider variant="floral" />
 
-        {/* SECTION E: CURRENT FOCUS */}
+        {/* SECTION E: PRESENT PURSUITS */}
         <PullUpSection duration={650} distance={24}>
           <section className="space-y-6">
             <div>
               <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                Active Pursuits
+                Present Pursuits
               </div>
               <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
-                Current focus
+                Current Focus
               </h2>
             </div>
 
@@ -354,7 +388,7 @@ export const AboutPage: React.FC = () => {
               <div className="relative paper-directory p-6 space-y-2.5">
                 <CornerFlourishes className="text-[#4B3021]/28" />
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  01 · Building
+                  01 · In Construction
                 </div>
                 <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   Working on product ideas, software builds, data intensive products and practical implementation.
@@ -366,7 +400,7 @@ export const AboutPage: React.FC = () => {
 
               <div className="relative paper-catalogue paper-layered p-6 space-y-2.5">
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  02 · Learning
+                  02 · In Study
                 </div>
                 <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   Deepening technical skills in Python, SQL, database systems, and data engineering fundamentals alongside Computer Science degree studies at LASU.
@@ -375,7 +409,7 @@ export const AboutPage: React.FC = () => {
 
               <div className="relative paper-dossier p-6 space-y-2.5">
                 <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32] border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
-                  03 · Exploring
+                  03 · In Inquiry
                 </div>
                 <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   The intersection of systems thinking, software engineering, AI workflows, and empirical data validation in complex multi-stakeholder operations.
@@ -392,19 +426,19 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="space-y-1.5">
               <p className="font-editorial italic text-base text-[#362015]">
-                Ready to collaborate or discuss an opportunity?
+                Should you wish to confer upon a venture or mandate—
               </p>
               <div className="flex flex-wrap gap-5 font-archive text-[11px] text-[#6C4D35]">
                 <Link to="/skills-tools" className="archive-link">
-                  Skills &amp; Tools Index
+                  Compendium of Skills &amp; Instruments
                 </Link>
                 <Link to="/education-recognition" className="archive-link">
-                  Education &amp; Credentials
+                  Scholastic Record &amp; Distinctions
                 </Link>
               </div>
             </div>
             <ScallopedLabelButton to="/contact">
-              <span>Correspondence &amp; Inquiries</span>
+              <span>Dispatch Correspondence</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </ScallopedLabelButton>
           </div>

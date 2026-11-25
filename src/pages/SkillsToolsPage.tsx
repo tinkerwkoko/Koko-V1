@@ -62,15 +62,15 @@ export const SkillsToolsPage: React.FC = () => {
           <div className="max-w-3xl space-y-2.5">
             <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
               <BotanicalSprig className="w-4 h-4" />
-              <span>Comprehensive Inventory · Reference Catalogue</span>
+              <span>Compendium of Craft · Reference Catalogue</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-              Skills &amp; Tools
+              Skills &amp; Instruments
             </h1>
             <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-              A structured inventory distinguishing{' '}
-              <strong className="font-semibold text-[#362015]">Skills</strong> (what I can do) from{' '}
-              <strong className="font-semibold text-[#362015]">Tools &amp; Technologies</strong> (what I use). Grounded in verified project evidence and technical specifications.
+              A structured reference compendium distinguishing{' '}
+              <strong className="font-semibold text-[#362015]">Disciplines &amp; Skills</strong> (matters of craft) from{' '}
+              <strong className="font-semibold text-[#362015]">Apparatus &amp; Instruments</strong> (tools employed)—grounded in verified deliverables and technical specifications.
             </p>
           </div>
         </PullUpSection>
@@ -87,9 +87,9 @@ export const SkillsToolsPage: React.FC = () => {
             >
               {(
                 [
-                  { id: 'all', label: 'All Categories' },
-                  { id: 'skills', label: 'Skills' },
-                  { id: 'tools', label: 'Tools & Technologies' }
+                  { id: 'all', label: 'Complete Compendium' },
+                  { id: 'skills', label: 'Disciplines & Skills' },
+                  { id: 'tools', label: 'Apparatus & Tools' }
                 ] as { id: ViewMode; label: string }[]
               ).map((tab) => {
                 const active = viewMode === tab.id;
@@ -140,7 +140,7 @@ export const SkillsToolsPage: React.FC = () => {
             <PullUpSection duration={600} distance={18}>
               <div className="flex items-baseline justify-between pb-1">
                 <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
-                  I. Skills — What I can do
+                  I. Disciplines — Matters of Craft
                 </h2>
                 <span className="font-archive text-[10px] uppercase tracking-widest text-[#6C4D35]">
                   {filteredSkillsCategories.length} Divisions
@@ -228,7 +228,7 @@ export const SkillsToolsPage: React.FC = () => {
             <PullUpSection duration={600} distance={18}>
               <div className="flex items-baseline justify-between pb-1">
                 <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
-                  II. Tools &amp; Technologies — What I use
+                  II. Apparatus — Tools &amp; Technologies
                 </h2>
                 <span className="font-archive text-[10px] uppercase tracking-widest text-[#6C4D35]">
                   {filteredToolsCategories.length} Apparatus Groups

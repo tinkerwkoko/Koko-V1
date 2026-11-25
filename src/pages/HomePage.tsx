@@ -5,15 +5,12 @@ import { ProjectCard } from '../components/ProjectCard';
 import { PullUpSection } from '../components/PullUpSection';
 import {
   OrnamentalDivider,
-  BotanicalSprig,
-  PhotoCornerMounts,
+  CornerFlourishes,
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
 import { projectsData, featuredProjectSlugs } from '../data/projects';
 import { experienceData } from '../data/experience';
 import { RESUME_URL } from '../data/links';
-import kosiPortrait from '../assets/images/kosi-portrait.png';
-import heroBotanicalImg from '../assets/images/hero_botanical_engraving_1795602820705.jpg';
 
 export const HomePage: React.FC = () => {
   const featuredProjects = featuredProjectSlugs
@@ -24,18 +21,18 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="text-[#4B3021]">
-      {/* 1. COMPACT EDITORIAL SPLIT HERO */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14">
+      {/* 1. ARCHIVAL TITLE-PAGE HERO */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-16 sm:pb-14">
         <PullUpSection duration={700} distance={20}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Editorial Column */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 font-archive text-[11px] sm:text-xs tracking-[0.1em] text-[#6C4D35]">
-                <BotanicalSprig className="w-4 h-4" />
-                <span>Kosiso Racheal Amamchukwu · Technical Product Manager &amp; Business Analyst</span>
+            {/* Left Editorial Title Column */}
+            <div className="lg:col-span-8 space-y-5">
+              <div className="inline-flex items-center gap-2 font-archive text-[11px] sm:text-xs tracking-[0.11em] uppercase text-[#6C4D35]">
+                <span aria-hidden="true" className="text-[#762F32]">§</span>
+                <span>Technical Product/Project Manager &amp; Business Analyst</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] text-[#362015] leading-[1.08] text-balance">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] text-[#362015] leading-[1.07] text-balance">
                 Turning complex problems into{' '}
                 <span className="font-editorial italic font-normal text-[#762F32]">
                   systems
@@ -43,27 +40,23 @@ export const HomePage: React.FC = () => {
                 that work.
               </h1>
 
-              <p className="font-editorial text-base sm:text-[17px] text-[#4B3021] leading-relaxed max-w-xl">
-                A personal archive of product specifications, operational investigations, technical architecture, and software built at the intersection of business needs and engineering execution.
+              <p className="font-editorial text-base sm:text-[17.5px] text-[#4B3021] leading-relaxed max-w-2xl">
+                A curated archival ledger of product specifications, operational investigations, technical architecture, and software built at the meeting point of business intent and engineering execution.
               </p>
 
-              {/* Distinctive Vintage Stationery Controls */}
+              {/* Vintage Stationery Primary & Secondary Controls */}
               <div className="pt-3 flex flex-wrap items-center gap-x-5 gap-y-4">
                 <ScallopedLabelButton to="/projects">
-                  <span>Explore Selected Work</span>
+                  <span>Examine Selected Work</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </ScallopedLabelButton>
-
-                <Link to="/contact" className="btn-outline-ink">
-                  <span>Correspondence</span>
-                </Link>
 
                 <a
                   href={RESUME_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-editorial italic text-[14.5px] text-[#5E412D] archive-link"
-                  title="View or download official CV on Google Drive"
+                  className="btn-outline-ink"
+                  title="Peruse or download official Curriculum Vitae on Google Drive"
                 >
                   <span>Curriculum Vitae</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -71,26 +64,59 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Botanical Copperplate Engraving */}
-            <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-none">
-                <img
-                  src={heroBotanicalImg}
-                  alt="Nineteenth-century style botanical copperplate engraving of wild heritage roses"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto max-h-[300px] sm:max-h-[345px] object-contain engraving-print select-none pointer-events-none"
-                />
+            {/* Right Archival Volume Index Card (No flower, no portrait) */}
+            <div className="lg:col-span-4 relative">
+              <div className="relative paper-directory p-6 space-y-4">
+                <CornerFlourishes className="text-[#4B3021]/30" />
 
-                {/* Authentic Double-Ring Circular Archival Library Seal */}
+                <div className="flex items-center justify-between border-b border-dotted border-[#4B3021]/30 pb-2.5">
+                  <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32]">
+                    Archive Register
+                  </span>
+                  <span className="font-archive text-[10px] tracking-[0.1em] text-[#6C4D35]">
+                    Vol. 01
+                  </span>
+                </div>
+
+                <dl className="space-y-3 text-sm">
+                  <div className="space-y-0.5">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Practice
+                    </dt>
+                    <dd className="font-editorial font-medium text-[#362015] leading-snug">
+                      Technical Product/Project Management, Business Analysis &amp; Systems
+                    </dd>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 flex items-baseline justify-between gap-4">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Catalogued Works
+                    </dt>
+                    <dd className="font-display text-base text-[#362015] tabular-nums">
+                      {projectsData.length} Dossiers
+                    </dd>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-dotted border-[#4B3021]/24 flex items-baseline justify-between gap-4">
+                    <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
+                      Availability
+                    </dt>
+                    <dd className="font-editorial italic text-[13.5px] text-[#5E5B40]">
+                      Lagos · Worldwide
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* Double-Ring Archival Library Seal */}
                 <div
                   aria-hidden="true"
-                  className="hidden sm:flex flex-col items-center justify-center w-[86px] h-[86px] rounded-full border border-[#4B3021]/40 bg-[#EFE1C6]/75 shadow-[inset_0_0_0_3px_rgba(239,225,198,0.85),inset_0_0_0_4px_rgba(75,48,33,0.28)] absolute -bottom-1 right-2 rotate-[-8deg] select-none"
+                  className="hidden sm:flex flex-col items-center justify-center w-[76px] h-[76px] rounded-full border border-[#4B3021]/40 bg-[#EFE1C6]/85 shadow-[inset_0_0_0_3px_rgba(239,225,198,0.88),inset_0_0_0_4px_rgba(75,48,33,0.28)] absolute -bottom-5 -right-3 rotate-[-8deg] select-none"
                 >
-                  <span className="font-archive text-[7.5px] uppercase tracking-[0.13em] text-[#6C4D35]">
+                  <span className="font-archive text-[7px] uppercase tracking-[0.12em] text-[#6C4D35]">
                     K.A. Archive
                   </span>
-                  <span className="text-[#762F32] text-[9px] leading-none my-0.5">✦</span>
-                  <span className="font-archive text-[9.5px] text-[#362015] tabular-nums">
+                  <span className="text-[#762F32] text-[8.5px] leading-none my-0.5">✦</span>
+                  <span className="font-archive text-[9px] text-[#362015] tabular-nums">
                     No. 01
                   </span>
                 </div>
@@ -100,32 +126,78 @@ export const HomePage: React.FC = () => {
         </PullUpSection>
       </section>
 
-      {/* Ornamental Botanical Section Divider */}
+      {/* Ornamental Divider */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <OrnamentalDivider variant="floral" />
+        <OrnamentalDivider variant="fleuron" />
       </div>
 
-      {/* 2. SELECTED WORK — ARCHIVAL PAPER OBJECTS */}
+      {/* 2. ABOUT ME — PREFATORY NOTE (BEFORE SELECTED WORK, NO PORTRAIT) */}
+      <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <PullUpSection duration={650} distance={20}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Editorial Folio Heading */}
+            <div className="lg:col-span-5 space-y-3">
+              <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#762F32]">
+                Folio I · Prefatory Note
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015] leading-snug text-balance">
+                Bridging business ambiguity, product design, and engineering execution.
+              </h2>
+              <p className="font-editorial italic text-sm text-[#6C4D35] leading-relaxed">
+                On method, technical rigour, and bringing orderly systems out of complex operational mandates.
+              </p>
+            </div>
+
+            {/* Right Printed Prose with Drop Cap */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="space-y-3.5 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
+                <p className="editorial-dropcap">
+                  I am a Technical Product/Project Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, delivery coordination, and quality assurance.
+                </p>
+                <p>
+                  With a Computer Science academic foundation, I draw upon Python, SQL, and systems thinking to weigh technical constraints, draft unambiguous requirements, and shepherd initiatives from initial problem framing through verified release.
+                </p>
+              </div>
+              <div className="pt-2 flex flex-wrap items-center gap-5">
+                <Link to="/about" className="btn-outline-ink">
+                  <span>Peruse Full Discourse</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/skills-tools"
+                  className="font-editorial italic text-sm text-[#5E412D] archive-link"
+                >
+                  Consult Skills &amp; Instruments →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </PullUpSection>
+      </section>
+
+      {/* Ornamental Divider */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+        <OrnamentalDivider variant="double" />
+      </div>
+
+      {/* 3. SELECTED WORK — ARCHIVAL PAPER OBJECTS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <PullUpSection duration={650} distance={20}>
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
-            <div className="flex items-center gap-2.5">
-              <BotanicalSprig className="w-5 h-5" />
-              <div>
-                <span className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                  Folio I · Curated Dossiers
-                </span>
-                <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                  Selected Work
-                </h2>
-              </div>
+            <div>
+              <span className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35] block">
+                Folio II · Curated Dossiers
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+                Selected Work
+              </h2>
             </div>
 
             <Link
               to="/projects"
               className="btn-outline-ink text-xs sm:text-sm"
             >
-              <span>View all {projectsData.length} works</span>
+              <span>Inspect Complete Catalogue ({projectsData.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -146,93 +218,29 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Ornamental Fleuron Divider */}
+      {/* Ornamental Divider */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
         <OrnamentalDivider variant="fleuron" />
       </div>
 
-      {/* 3. ABOUT PREVIEW — PRINTED EDITORIAL NOTE */}
-      <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <PullUpSection duration={650} distance={20}>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Mounted Vintage Portrait Plate */}
-            <div className="md:col-span-4 flex justify-center md:justify-start">
-              <figure className="space-y-2.5 text-center md:text-left">
-                <div className="relative p-2.5 paper-directory inline-block">
-                  <PhotoCornerMounts />
-                  <div className="w-44 h-52 sm:w-52 sm:h-60 overflow-hidden rounded-[4px] bg-[#DFCCA8] border border-[#4B3021]/24">
-                    <img
-                      src={kosiPortrait}
-                      alt="Portrait of Kosiso Amamchukwu"
-                      className="w-full h-full object-cover object-[center_20%] vintage-plate select-none"
-                    />
-                  </div>
-                </div>
-                <figcaption className="font-archive text-[10.5px] tracking-[0.09em] text-[#6C4D35]">
-                  Plate I · Kosiso Amamchukwu
-                </figcaption>
-              </figure>
-            </div>
-
-            {/* Verified Editorial Bio with Drop Cap */}
-            <div className="md:col-span-8 space-y-4">
-              <div className="flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
-                <span>Folio II · Editorial Note</span>
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl text-[#362015] leading-snug text-balance">
-                Bridging business ambiguity, product design, and engineering execution.
-              </h2>
-              <div className="space-y-3 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-                <p className="editorial-dropcap">
-                  I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
-                </p>
-                <p>
-                  With a Computer Science academic background, I draw upon Python, SQL, and systems thinking to understand technical constraints, document clear requirements, and guide work from problem framing through verified delivery.
-                </p>
-              </div>
-              <div className="pt-2 flex flex-wrap items-center gap-5">
-                <Link to="/about" className="btn-outline-ink">
-                  <span>Read full perspective &amp; focus</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  to="/skills-tools"
-                  className="font-editorial italic text-sm text-[#5E412D] archive-link"
-                >
-                  Inspect Skills &amp; Tools →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </PullUpSection>
-      </section>
-
-      {/* Ornamental Double Divider */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-        <OrnamentalDivider variant="double" />
-      </div>
-
-      {/* 4. CHRONOLOGICAL EXPERIENCE REGISTER */}
+      {/* 4. CHRONICLE OF SERVICE (EXPERIENCE REGISTER) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-20">
         <PullUpSection duration={650} distance={20}>
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="flex items-center gap-2.5">
-                <BotanicalSprig className="w-5 h-5" />
-                <div>
-                  <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                    Folio III · Chronological Register
-                  </div>
-                  <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
-                    Selected Experience
-                  </h2>
+              <div>
+                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
+                  Folio III · Chronicle of Service
                 </div>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+                  Selected Experience
+                </h2>
               </div>
               <Link
                 to="/experience"
                 className="btn-outline-ink self-start sm:self-auto"
               >
-                <span>Examine complete career record</span>
+                <span>Examine Complete Chronicle</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

@@ -25,13 +25,13 @@ export const ProjectsPage: React.FC = () => {
           <header className="max-w-3xl space-y-3 pb-7">
             <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#6C4D35]">
               <BotanicalSprig className="w-4 h-4" />
-              <span>Complete Index · {projectsData.length} Archived Works</span>
+              <span>Complete Catalogue · {projectsData.length} Archived Dossiers</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-tight">
               Projects &amp; Case Studies
             </h1>
             <p className="font-editorial text-base sm:text-[17px] text-[#4B3021] leading-relaxed">
-              Products, operational investigations, technical specifications, and software builds—documented from the original problem through decisions, architecture, and evidence.
+              Products, operational investigations, technical specifications, and software builds—chronicled from the original problem through decisions, architecture, and verified evidence.
             </p>
           </header>
         </PullUpSection>

@@ -23,10 +23,10 @@ export const EducationRecognitionPage: React.FC = () => {
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
               <BotanicalSprig className="w-4 h-4" />
-              <span>Academic Standing &amp; Credentials · Transcript</span>
+              <span>Scholastic Standing &amp; Credentials · Transcript</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-              Education &amp; Recognition
+              Scholastic Record &amp; Distinctions
             </h1>
           </div>
         </PullUpSection>
@@ -38,10 +38,10 @@ export const EducationRecognitionPage: React.FC = () => {
           <PullUpSection duration={600} distance={18}>
             <div>
               <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                Section I
+                Folio I
               </span>
               <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                Higher Education
+                University Studies
               </h2>
             </div>
           </PullUpSection>
@@ -112,10 +112,10 @@ export const EducationRecognitionPage: React.FC = () => {
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                  Section II
+                  Folio II
                 </span>
                 <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                  Professional Certifications
+                  Professional Credentials
                 </h2>
               </div>
               <span className="font-editorial italic text-xs text-[#6C4D35]">
@@ -171,10 +171,10 @@ export const EducationRecognitionPage: React.FC = () => {
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                  Section III
+                  Folio III
                 </span>
                 <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                  Specialised Training &amp; Programmes
+                  Specialised Instruction &amp; Programmes
                 </h2>
               </div>
               <span className="font-editorial italic text-xs text-[#6C4D35] hidden sm:inline">
@@ -229,10 +229,10 @@ export const EducationRecognitionPage: React.FC = () => {
           <PullUpSection duration={600} distance={18}>
             <div>
               <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                Section IV
+                Folio IV
               </span>
               <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                Awards &amp; Recognition
+                Honours &amp; Distinctions
               </h2>
             </div>
           </PullUpSection>
@@ -273,10 +273,10 @@ export const EducationRecognitionPage: React.FC = () => {
           <PullUpSection duration={600} distance={18}>
             <div>
               <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                Section V
+                Folio V
               </span>
               <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                Academic Research &amp; Investigation
+                Scholarly Research &amp; Inquiry
               </h2>
             </div>
           </PullUpSection>
