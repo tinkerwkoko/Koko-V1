@@ -10,12 +10,47 @@ import {
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
 import { projectsData, featuredProjectSlugs } from '../data/projects';
-import { experienceData } from '../data/experience';
 import { RESUME_URL } from '../data/links';
 
 const PORTRAIT_IMAGE_URL =
   '/assets/aistudio/file_00000000643c81f49caf9ba50d3f169b_42553a6d.png';
 const EXPLORE_WORK_URL = 'https://www.kosiso.site/projects';
+const EXPERIENCE_URL = 'https://www.kosiso.site/experience';
+
+const selectedExperienceHighlights = [
+  {
+    code: '01',
+    period: 'March 2026 – November 2026',
+    company: 'SkillSift',
+    role: 'Technical Product Manager',
+    summary:
+      'Worked on a talent platform connecting early-career African professionals with employers. Led product definition and technical delivery across authentication, talent onboarding, employer onboarding and the talent dashboard.'
+  },
+  {
+    code: '02',
+    period: 'June 2026 – September 2026',
+    company: 'PriceX',
+    role: 'Technical Product Manager',
+    summary:
+      'Led product development for an e-commerce platform serving Nigerian merchants. Conducted merchant research, defined technical specifications and built an AI-assisted prototype to demonstrate the proposed solution.'
+  },
+  {
+    code: '03',
+    period: 'October 2025 – October 2026',
+    company: 'Emerj LLC',
+    role: 'Technical Product Manager',
+    summary:
+      "Worked across client and incubator products, including StoryTime, a children's reading app taken from concept to App Store and Google Play launch in six months."
+  },
+  {
+    code: '04',
+    period: 'November 2025 – May 2026',
+    company: 'Table4Thirteen',
+    role: 'Product Manager & Project Manager',
+    summary:
+      "Managed product and operational delivery for an invitation-only members' community. Coordinated 12 events across Nigeria and the UK, working with 15+ vendors and generating 180+ leads."
+  }
+];
 
 const workingMethodSummary = [
   {
@@ -52,14 +87,20 @@ export const HomePage: React.FC = () => {
     .map((slug) => projectsData.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-  const experienceHighlights = experienceData.slice(0, 4);
-
   const handleExploreWorkClick = (e: React.MouseEvent<HTMLElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
     e.preventDefault();
     navigate('/projects');
+  };
+
+  const handleExperienceClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    navigate('/experience');
   };
 
   return (
@@ -329,39 +370,43 @@ export const HomePage: React.FC = () => {
         <OrnamentalDivider variant="double" />
       </div>
 
-      {/* 4. SELECTED EXPERIENCE — CHRONICLE OF SERVICE */}
+      {/* 4. SELECTED EXPERIENCE — FOLIO III · CHRONICLE OF SERVICE */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12">
         <PullUpSection duration={650} distance={20}>
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <div className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35]">
-                  Chronicle of Service
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+              <div className="max-w-2xl space-y-2">
+                <div className="font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32]">
+                  Folio III · Chronicle of Service
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+                <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
                   Selected Experience
                 </h2>
+                <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
+                  Product, project and business analysis experience across technology, commerce, consumer products and operations.
+                </p>
               </div>
-              <Link
-                to="/experience"
-                className="btn-outline-ink self-start sm:self-auto"
+              <a
+                href={EXPERIENCE_URL}
+                onClick={handleExperienceClick}
+                className="btn-outline-ink self-start md:self-auto shrink-0"
               >
                 <span>Examine Complete Chronicle</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             </div>
 
             <div className="paper-catalogue p-5 sm:p-7 divide-y divide-dotted divide-[#4B3021]/28">
-              {experienceHighlights.map((exp, idx) => (
+              {selectedExperienceHighlights.map((exp) => (
                 <div
-                  key={`${exp.company}-${exp.period}`}
-                  className="py-4 first:pt-1 last:pb-1 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+                  key={`${exp.code}-${exp.company}`}
+                  className="py-5 first:pt-1 last:pb-1 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline"
                 >
                   <div className="md:col-span-3 flex items-baseline gap-2 font-archive text-xs text-[#6C4D35] tabular-nums">
-                    <span className="text-[#762F32]">0{idx + 1}.</span>
+                    <span className="text-[#762F32]">{exp.code} ·</span>
                     <span>{exp.period}</span>
                   </div>
-                  <div className="md:col-span-4">
+                  <div className="md:col-span-3">
                     <div className="font-display text-base sm:text-lg text-[#362015] leading-snug">
                       {exp.company}
                     </div>
@@ -369,7 +414,7 @@ export const HomePage: React.FC = () => {
                       {exp.role}
                     </div>
                   </div>
-                  <p className="md:col-span-5 font-editorial text-sm text-[#4B3021] leading-relaxed line-clamp-2">
+                  <p className="md:col-span-6 font-editorial text-sm sm:text-[14.5px] text-[#4B3021] leading-relaxed">
                     {exp.summary}
                   </p>
                 </div>

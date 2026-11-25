@@ -35,8 +35,7 @@ const fourDimensions = [
     paragraphs: [
       'I work closely with the technical details that connect product requirements to implementation.',
       'My documentation and analysis work includes functional and technical specifications, screen behaviour, system workflows, data models, entity relationships, REST API contracts, authentication flows, business logic and acceptance criteria.',
-      'I use tools such as SQL, PostgreSQL, Python, Swagger/OpenAPI and Postman to examine data, understand interfaces and support technical validation. I also build software prototypes and use AI-assisted coding tools to explore and test ideas.',
-      "I don't claim engineering work performed by other people as my own. My strength is being technically involved enough to define, discuss and evaluate implementation while respecting the responsibilities of the engineering team."
+      'I use tools such as SQL, PostgreSQL, Python, Swagger/OpenAPI and Postman to examine data, understand interfaces and support technical validation. I also build software prototypes and use AI-assisted coding tools to explore and test ideas.'
     ]
   },
   {
