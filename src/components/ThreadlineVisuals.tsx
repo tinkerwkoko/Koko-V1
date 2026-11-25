@@ -10,6 +10,7 @@ import {
   Lock
 } from 'lucide-react';
 import { threadlineIdentity, threadlineWorkflowStages } from '../data/threadline';
+import { ScallopedLabelButton } from './VintageOrnaments';
 
 /**
  * Interactive Worked Example Diagram (Section 4):
@@ -42,18 +43,14 @@ export const ThreadlineWorkedExampleDiagram: React.FC = () => {
         <div
           role="tablist"
           aria-label="Comparison view mode"
-          className="inline-flex border border-[#4B3021]/35 bg-[#EFE2C8] self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'connected'}
             onClick={() => setViewMode('connected')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-archive text-[11px] tracking-[0.05em] transition-colors cursor-pointer whitespace-nowrap ${
-              viewMode === 'connected'
-                ? 'bg-[#4B3021] text-[#F4EAD6]'
-                : 'text-[#5A3D2B] hover:text-[#3A2316]'
-            }`}
+            className="vintage-tab text-xs"
           >
             <Network className="w-3.5 h-3.5" />
             <span>Connected View</span>
@@ -63,11 +60,7 @@ export const ThreadlineWorkedExampleDiagram: React.FC = () => {
             role="tab"
             aria-selected={viewMode === 'isolated'}
             onClick={() => setViewMode('isolated')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-archive text-[11px] tracking-[0.05em] transition-colors cursor-pointer whitespace-nowrap border-l border-[#4B3021]/30 ${
-              viewMode === 'isolated'
-                ? 'bg-[#4B3021] text-[#F4EAD6]'
-                : 'text-[#5A3D2B] hover:text-[#3A2316]'
-            }`}
+            className="vintage-tab text-xs"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>Isolated Rows</span>
@@ -268,10 +261,10 @@ export const ThreadlineWorkedExampleDiagram: React.FC = () => {
         )}
 
         {/* Accuracy Caveat */}
-        <div className="mt-5 p-4 bg-[#F4EAD4]/80 border border-[#4B3021]/22 flex items-start gap-3">
+        <div className="mt-5 p-4 rounded-[8px] bg-[#F6ECD8]/80 border border-[#4B3021]/24 flex items-start gap-3">
           <AlertTriangle className="w-4 h-4 text-[#762F32] shrink-0 mt-0.5" />
           <p className="font-editorial text-xs sm:text-[13px] text-[#4B3021] leading-relaxed">
-            <strong className="font-semibold text-[#3A2316]">Qualification:</strong>{' '}
+            <strong className="font-semibold text-[#362015]">Qualification:</strong>{' '}
             This ₦500,000 scenario is an illustrative worked example explaining multi-hop layering. In real Nigerian banking operations, external receiving accounts sit at other banks and appear in a single bank’s records only as counterparty references (account number and bank code), not full external histories.
           </p>
         </div>
@@ -381,10 +374,10 @@ export const ThreadlineWhoDecidesFlow: React.FC = () => {
         {steps.map((item) => (
           <div
             key={item.step}
-            className={`p-4 border space-y-2 ${
+            className={`p-4 rounded-[8px] border space-y-2 ${
               item.highlight
                 ? 'bg-[#762F32]/[0.07] border-[#762F32]/45'
-                : 'bg-[#F4EAD4]/80 border-[#4B3021]/22'
+                : 'bg-[#F6ECD8]/80 border-[#4B3021]/22'
             }`}
           >
             <div className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#76573C]">
@@ -420,15 +413,14 @@ export const ThreadlinePitchDeckEmbed: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <a
+          <ScallopedLabelButton
             href={threadlineIdentity.pitchDeckUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn-letterpress"
           >
             <span>Open PDF in New Tab</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </ScallopedLabelButton>
           <a
             href={threadlineIdentity.pitchDeckUrl}
             download="Threadline_PitchDeck.pdf"

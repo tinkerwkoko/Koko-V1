@@ -12,6 +12,12 @@ import {
   FileText
 } from 'lucide-react';
 import { PullUpSection } from '../components/PullUpSection';
+import {
+  OrnamentalDivider,
+  BotanicalSprig,
+  CornerFlourishes,
+  ScallopedLabelButton
+} from '../components/VintageOrnaments';
 import { RESUME_URL } from '../data/links';
 
 export const ContactPage: React.FC = () => {
@@ -22,9 +28,7 @@ export const ContactPage: React.FC = () => {
     message: ''
   });
 
-  // Honeypot field for bot spam prevention
   const [honeypot, setHoneypot] = useState('');
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedPayload, setSubmittedPayload] = useState({
@@ -141,12 +145,13 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="py-10 md:py-16 text-[#4B3021]">
-      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
         <PullUpSection duration={650} distance={24}>
-          <div className="max-w-2xl space-y-3 border-b border-[rgba(75,48,33,0.22)] pb-8">
-            <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#762F32]">
-              Correspondence &amp; Inquiries
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
+              <BotanicalSprig className="w-4 h-4" />
+              <span>Correspondence &amp; Inquiries</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
               Let’s talk.
@@ -157,13 +162,16 @@ export const ContactPage: React.FC = () => {
           </div>
         </PullUpSection>
 
+        <OrnamentalDivider variant="floral" />
+
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
           {/* Direct Channels Column */}
           <div className="md:col-span-5 space-y-6">
             <PullUpSection delay={60} duration={650} distance={22}>
-              <div className="paper-directory p-6 space-y-5">
-                <div className="flex items-center justify-between border-b border-[rgba(75,48,33,0.2)] pb-3">
-                  <h2 className="font-archive text-xs tracking-[0.14em] uppercase text-[#362015]">
+              <div className="relative paper-directory p-6 space-y-5">
+                <CornerFlourishes className="text-[#4B3021]/30" />
+                <div className="flex items-center justify-between border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3">
+                  <h2 className="font-archive text-xs tracking-[0.12em] uppercase text-[#362015]">
                     Direct Channels
                   </h2>
                   <span className="font-archive text-[10px] text-[#762F32]">Lagos · Remote</span>
@@ -172,10 +180,10 @@ export const ContactPage: React.FC = () => {
                 <div className="space-y-4">
                   {/* Email with copy button */}
                   <div className="space-y-1">
-                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6E5037] block">
+                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] block">
                       Electronic Mail
                     </span>
-                    <div className="flex items-center justify-between gap-2 paper-inset px-3 py-2.5">
+                    <div className="flex items-center justify-between gap-2 paper-inset px-3.5 py-2.5">
                       <a
                         href="mailto:kosiamamchukwu@gmail.com"
                         className="font-archive text-xs text-[#362015] hover:text-[#762F32] truncate transition-colors"
@@ -186,11 +194,11 @@ export const ContactPage: React.FC = () => {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy email address"
-                        className="p-1 text-[#6E5037] hover:text-[#762F32] transition-colors cursor-pointer shrink-0"
+                        className="p-1.5 rounded-full text-[#6C4D35] hover:text-[#762F32] hover:bg-[#4B3021]/8 transition-colors cursor-pointer shrink-0"
                         title={copied ? 'Copied!' : 'Copy email'}
                       >
                         {copied ? (
-                          <Check className="w-3.5 h-3.5 text-[#626044]" />
+                          <Check className="w-3.5 h-3.5 text-[#5E5B40]" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -200,52 +208,52 @@ export const ContactPage: React.FC = () => {
 
                   {/* LinkedIn */}
                   <div className="space-y-1">
-                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6E5037] block">
+                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] block">
                       LinkedIn
                     </span>
                     <a
                       href="https://www.linkedin.com/in/kosisoamamchukwu/"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 paper-inset px-3 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
+                      className="flex items-center gap-2.5 paper-inset px-3.5 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
                     >
-                      <Linkedin className="w-3.5 h-3.5 text-[#6E5037] shrink-0" />
+                      <Linkedin className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
                       <span className="truncate">linkedin.com/in/kosisoamamchukwu</span>
                     </a>
                   </div>
 
                   {/* GitHub */}
                   <div className="space-y-1">
-                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6E5037] block">
+                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] block">
                       GitHub
                     </span>
                     <a
                       href="https://github.com/tinkerwkoko"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 paper-inset px-3 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
+                      className="flex items-center gap-2.5 paper-inset px-3.5 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
                     >
-                      <Github className="w-3.5 h-3.5 text-[#6E5037] shrink-0" />
+                      <Github className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
                       <span className="truncate">github.com/tinkerwkoko</span>
                     </a>
                   </div>
 
                   {/* CV / Resume */}
                   <div className="space-y-1">
-                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6E5037] block">
+                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] block">
                       Curriculum Vitae
                     </span>
                     <a
                       href={RESUME_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between gap-2 paper-inset px-3 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
+                      className="flex items-center justify-between gap-2 paper-inset px-3.5 py-2.5 font-editorial text-xs sm:text-sm text-[#362015] hover:border-[#762F32] hover:text-[#762F32] transition-colors"
                     >
                       <span className="inline-flex items-center gap-2.5">
-                        <FileText className="w-3.5 h-3.5 text-[#6E5037] shrink-0" />
+                        <FileText className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
                         <span>View CV / Resume (Drive)</span>
                       </span>
-                      <ExternalLink className="w-3 h-3 text-[#6E5037]" />
+                      <ExternalLink className="w-3 h-3 text-[#6C4D35]" />
                     </a>
                   </div>
                 </div>
@@ -253,26 +261,28 @@ export const ContactPage: React.FC = () => {
             </PullUpSection>
 
             <PullUpSection delay={100} duration={650} distance={22}>
-              <div className="paper-dossier p-5 space-y-2">
-                <div className="archive-stamp-olive text-[10px]">
+              <div className="paper-dossier p-5 space-y-2.5">
+                <div className="archive-stamp-olive text-[9.5px]">
                   Availability Note
                 </div>
-                <p className="font-editorial text-sm text-[#362015] leading-relaxed pt-1">
+                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   Open to technical product management, business systems analysis, and software development engagements.
                 </p>
               </div>
             </PullUpSection>
           </div>
 
-          {/* Correspondence Sheet Form */}
+          {/* Correspondence Stationery Sheet Form */}
           <div className="md:col-span-7">
             <PullUpSection delay={90} duration={700} distance={24}>
-              <div className="paper-catalogue p-6 sm:p-8">
-                <div className="flex items-baseline justify-between border-b border-[rgba(75,48,33,0.2)] pb-3 mb-6">
-                  <h2 className="font-display text-xl text-[#362015]">
+              <div className="relative paper-catalogue paper-layered p-6 sm:p-8">
+                <CornerFlourishes className="text-[#4B3021]/28" />
+
+                <div className="flex items-baseline justify-between border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3 mb-6">
+                  <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
                     Dispatch a Note
                   </h2>
-                  <span className="font-hand text-2xl text-[#6E5037]">
+                  <span className="font-hand text-2xl sm:text-3xl text-[#762F32]/85 select-none">
                     Kosiso’s Desk
                   </span>
                 </div>
@@ -280,7 +290,7 @@ export const ContactPage: React.FC = () => {
                 {submitted ? (
                   <div className="py-6 space-y-5">
                     <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#626044] shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[#5E5B40] shrink-0" />
                       <h3 className="font-display text-xl text-[#362015]">
                         Message Sent Successfully
                       </h3>
@@ -292,23 +302,22 @@ export const ContactPage: React.FC = () => {
                     </p>
 
                     <div className="pt-2">
-                      <button
+                      <ScallopedLabelButton
                         type="button"
                         onClick={() => {
                           setSubmitted(false);
                           setError('');
                         }}
-                        className="btn-letterpress"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Send Another Message</span>
-                      </button>
+                      </ScallopedLabelButton>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                     {error && (
-                      <div className="p-3.5 border border-[#762F32] bg-[rgba(118,47,50,0.08)] text-xs text-[#762F32] flex items-start gap-2.5">
+                      <div className="p-3.5 rounded-[8px] border border-[#762F32] bg-[rgba(118,47,50,0.08)] text-xs text-[#762F32] flex items-start gap-2.5">
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                         <span className="leading-relaxed font-editorial">{error}</span>
                       </div>
@@ -329,7 +338,7 @@ export const ContactPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label htmlFor="name" className="font-archive text-[11px] uppercase tracking-wider text-[#6E5037] block">
+                        <label htmlFor="name" className="font-archive text-[11px] uppercase tracking-wider text-[#6C4D35] block">
                           Your Name *
                         </label>
                         <input
@@ -341,12 +350,12 @@ export const ContactPage: React.FC = () => {
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Alex Morgan"
                           maxLength={100}
-                          className="w-full px-3.5 py-2.5 font-editorial text-sm bg-[#F8F0DF] border border-[rgba(75,48,33,0.3)] text-[#362015] placeholder-[#8A6D53] focus:outline-none focus:border-[#762F32] disabled:opacity-50 transition-colors"
+                          className="stationery-input disabled:opacity-50"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label htmlFor="email" className="font-archive text-[11px] uppercase tracking-wider text-[#6E5037] block">
+                        <label htmlFor="email" className="font-archive text-[11px] uppercase tracking-wider text-[#6C4D35] block">
                           Email Address *
                         </label>
                         <input
@@ -358,13 +367,13 @@ export const ContactPage: React.FC = () => {
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="e.g. alex@company.com"
                           maxLength={100}
-                          className="w-full px-3.5 py-2.5 font-editorial text-sm bg-[#F8F0DF] border border-[rgba(75,48,33,0.3)] text-[#362015] placeholder-[#8A6D53] focus:outline-none focus:border-[#762F32] disabled:opacity-50 transition-colors"
+                          className="stationery-input disabled:opacity-50"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="subject" className="font-archive text-[11px] uppercase tracking-wider text-[#6E5037] block">
+                      <label htmlFor="subject" className="font-archive text-[11px] uppercase tracking-wider text-[#6C4D35] block">
                         Subject
                       </label>
                       <input
@@ -375,16 +384,16 @@ export const ContactPage: React.FC = () => {
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         placeholder="e.g. Product Collaboration / Role Opportunity"
                         maxLength={200}
-                        className="w-full px-3.5 py-2.5 font-editorial text-sm bg-[#F8F0DF] border border-[rgba(75,48,33,0.3)] text-[#362015] placeholder-[#8A6D53] focus:outline-none focus:border-[#762F32] disabled:opacity-50 transition-colors"
+                        className="stationery-input disabled:opacity-50"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <label htmlFor="message" className="font-archive text-[11px] uppercase tracking-wider text-[#6E5037] block">
+                        <label htmlFor="message" className="font-archive text-[11px] uppercase tracking-wider text-[#6C4D35] block">
                           Message *
                         </label>
-                        <span className="font-archive text-[10px] text-[#7C6047] tabular-nums">
+                        <span className="font-archive text-[10px] text-[#7C5E44] tabular-nums">
                           {formData.message.length} / 5000
                         </span>
                       </div>
@@ -397,15 +406,15 @@ export const ContactPage: React.FC = () => {
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Describe what you are working on or how I can help..."
                         maxLength={5000}
-                        className="w-full px-3.5 py-2.5 font-editorial text-sm bg-[#F8F0DF] border border-[rgba(75,48,33,0.3)] text-[#362015] placeholder-[#8A6D53] focus:outline-none focus:border-[#762F32] resize-y disabled:opacity-50 transition-colors"
+                        className="stationery-input resize-y disabled:opacity-50"
                       />
                     </div>
 
-                    <div className="pt-2 space-y-3">
-                      <button
+                    <div className="pt-3 space-y-4">
+                      <ScallopedLabelButton
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full btn-letterpress py-3 disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="w-full"
                       >
                         {isSubmitting ? (
                           <>
@@ -418,9 +427,9 @@ export const ContactPage: React.FC = () => {
                             <span>Send Message</span>
                           </>
                         )}
-                      </button>
+                      </ScallopedLabelButton>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-archive text-[11px] text-[#6E5037] pt-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-archive text-[11px] text-[#6C4D35] pt-1">
                         <span>Delivered to kosiamamchukwu@gmail.com</span>
                         <a
                           href={getMailtoUrl()}

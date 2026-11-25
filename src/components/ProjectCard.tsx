@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Project } from '../types';
+import { CornerFlourishes, PhotoCornerMounts } from './VintageOrnaments';
 import acadhubBooksImg from '../assets/images/archive_acadhub_books_1795602823174.jpg';
 import threadlineLedgerImg from '../assets/images/archive_threadline_ledger_1795602824338.jpg';
 import skillsiftGlobeImg from '../assets/images/archive_skillsift_globe_1795602824399.jpg';
@@ -77,19 +78,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
   const statusText = project.status.toUpperCase();
 
-  // Select container surface stock per archival identity
+  // Select tactile archival stock per subject matter for organic variation
   const surfaceClass =
     variant === 'dossier'
       ? 'paper-dossier'
-      : variant === 'catalogue'
-      ? 'paper-catalogue'
-      : variant === 'directory'
-      ? 'paper-directory'
+      : variant === 'directory' || variant === 'publication'
+      ? 'paper-directory paper-layered'
       : variant === 'notebook'
       ? 'paper-notebook'
-      : 'paper-catalogue';
+      : variant === 'audit'
+      ? 'paper-catalogue'
+      : 'paper-catalogue paper-layered';
 
-  // Choose bespoke illustration or vintage plate thumbnail
   const engravingSrc =
     variant === 'catalogue'
       ? acadhubBooksImg
@@ -99,27 +99,31 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       ? skillsiftGlobeImg
       : undefined;
 
+  const showBookplateCorners =
+    variant === 'directory' || variant === 'publication' || variant === 'monograph';
+
   return (
     <article
-      className={`group relative ${surfaceClass} flex flex-col justify-between h-full transition-transform duration-200 hover:-translate-y-0.5`}
+      className={`group relative ${surfaceClass} flex flex-col justify-between h-full transition-transform duration-300 hover:-translate-y-1`}
     >
-      {/* Variant-Specific Physical Document Detail */}
+      {/* Bookplate corner ornaments on select archival sheets */}
+      {showBookplateCorners && <CornerFlourishes className="text-[#4B3021]/30" />}
+
+      {/* Investigation Dossier folder tab & wire paperclip */}
       {variant === 'dossier' && (
         <>
-          {/* Folder Top Tab */}
           <div
             aria-hidden="true"
-            className="absolute -top-3 left-4 h-3 px-3 bg-[#E3D0AC] border-t border-x border-[#4B3021]/30 flex items-center"
+            className="absolute -top-3.5 left-4 h-3.5 px-3.5 bg-[#E0CBA3] border-t border-x border-[#4B3021]/35 rounded-t-md flex items-center shadow-2xs"
           >
-            <span className="font-archive text-[9px] tracking-[0.12em] uppercase text-[#5C3D28]">
+            <span className="font-archive text-[9px] tracking-[0.11em] uppercase text-[#4B3021]">
               File TL-{recordNum}
             </span>
           </div>
-          {/* Restrained Wire Paperclip Silhouette */}
           <svg
             aria-hidden="true"
             viewBox="0 0 24 44"
-            className="absolute -top-2.5 right-4 w-4 h-7 text-[#5A3F2B]/75 pointer-events-none"
+            className="absolute -top-3 right-5 w-4 h-7 text-[#4B3021]/75 pointer-events-none drop-shadow-[0_1px_1px_rgba(54,32,21,0.2)]"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
@@ -129,45 +133,49 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         </>
       )}
 
+      {/* Library Index Card brass-rimmed punch hole */}
       {variant === 'catalogue' && (
-        /* Classic library index card punch hole near left margin */
         <span
           aria-hidden="true"
-          className="absolute top-3.5 left-3 w-2.5 h-2.5 rounded-full border border-[#4B3021]/30 bg-[#EFE2C8] shadow-inner"
+          className="absolute top-3.5 left-3.5 w-3 h-3 rounded-full border border-[#4B3021]/40 bg-[#E6D4B2] shadow-[inset_0_1px_2px_rgba(54,32,21,0.3)] ring-1 ring-[#F6ECD8]/80"
         />
       )}
 
       {/* Top Classification Masthead */}
       <div
         className={`px-5 pt-4 pb-2.5 flex items-center justify-between gap-2 ${
-          variant === 'directory'
-            ? 'border-b-[3px] border-double border-[#4B3021]/35'
-            : 'border-b border-[#4B3021]/20'
-        } ${variant === 'catalogue' ? 'pl-8' : ''}`}
+          variant === 'directory' || variant === 'publication'
+            ? 'border-b-[3px] border-double border-[#4B3021]/32'
+            : variant === 'audit'
+            ? 'border-b border-dotted border-[#4B3021]/38'
+            : 'border-b border-[#4B3021]/22'
+        } ${variant === 'catalogue' ? 'pl-9' : ''}`}
       >
-        <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6E5037] truncate">
-          {classification}
+        <span className="font-archive text-[10px] tracking-[0.1em] uppercase text-[#6C4D35] truncate inline-flex items-center gap-1.5">
+          <span className="text-[#762F32]/75" aria-hidden="true">
+            {variant === 'dossier' ? '§' : variant === 'directory' ? '✦' : '❦'}
+          </span>
+          <span className="truncate">{classification}</span>
         </span>
-        <span className="font-archive text-[10px] tracking-[0.1em] text-[#76573C] tabular-nums shrink-0">
+        <span className="font-archive text-[10px] tracking-[0.08em] text-[#76573C] tabular-nums shrink-0">
           No. {recordNum}
         </span>
       </div>
 
       {/* Main Archival Body */}
       <div className="px-5 py-4 flex-1 flex flex-col justify-between space-y-4">
-        {/* Title + Illustration / Vintage Plate Split */}
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1.5 min-w-0 flex-1">
-              <div className="font-archive text-[10.5px] tracking-[0.06em] text-[#762F32] leading-snug">
+            <div className="space-y-1 min-w-0 flex-1">
+              <div className="font-editorial italic text-[12.5px] text-[#762F32] leading-snug">
                 {project.category}
               </div>
-              <h3 className="font-display text-xl sm:text-[22px] text-[#3A2316] leading-tight group-hover:text-[#762F32] transition-colors">
+              <h3 className="font-display text-xl sm:text-[22px] text-[#362015] leading-tight group-hover:text-[#762F32] transition-colors">
                 <Link to={`/projects/${project.slug}`}>{project.title}</Link>
               </h3>
             </div>
 
-            {/* Compact Engraved Bookplate / Vignette Illustration for flagship entries */}
+            {/* Engraved Bookplate Vignette for Flagship Entries */}
             {engravingSrc && (
               <Link
                 to={`/projects/${project.slug}`}
@@ -186,55 +194,56 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             )}
           </div>
 
-          {/* Vintage-Framed Product / Diagram Plate for Projects with Real Screenshots/Diagrams */}
+          {/* Framed Archival Plate with Photo-Corner Mounts for Screenshot/Diagram Projects */}
           {!engravingSrc && project.coverImage && (
             <Link
               to={`/projects/${project.slug}`}
-              className="block overflow-hidden border border-[#4B3021]/25 bg-[#E7D8BA] p-1"
+              className="relative block p-1.5 bg-[#F6ECD8]/90 border border-[#4B3021]/28 rounded-[6px] shadow-[0_2px_8px_rgba(54,32,21,0.08)]"
             >
-              <div className="h-32 sm:h-36 w-full overflow-hidden bg-[#EFE2C8]">
+              <PhotoCornerMounts />
+              <div className="h-32 sm:h-36 w-full overflow-hidden rounded-[3px] bg-[#E8D8B8] border border-[#4B3021]/18">
                 <img
                   src={project.coverImage}
                   alt={`${project.title} archival plate`}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top vintage-plate group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-top vintage-plate group-hover:scale-[1.03]"
                 />
               </div>
             </Link>
           )}
 
           {/* Concise Editorial Summary */}
-          <p className="font-editorial text-[14px] sm:text-[14.5px] text-[#4B3021]/92 leading-relaxed line-clamp-3">
+          <p className="font-editorial text-[14px] sm:text-[14.5px] text-[#4B3021] leading-relaxed line-clamp-3">
             {project.summary}
           </p>
         </div>
 
         {/* Printed Ledger Metadata Strip */}
-        <div className="space-y-2 pt-3 border-t border-[#4B3021]/18">
+        <div className="space-y-2 pt-3 border-t border-dotted border-[#4B3021]/30">
           <div className="flex items-baseline justify-between gap-3 text-xs">
-            <span className="font-archive text-[10px] uppercase tracking-[0.09em] text-[#76573C] shrink-0">
+            <span className="font-archive text-[10px] uppercase tracking-[0.08em] text-[#76573C] shrink-0">
               Role
             </span>
-            <span className="font-editorial text-[13px] font-medium text-[#3A2316] text-right leading-snug">
+            <span className="font-editorial text-[13px] font-medium text-[#362015] text-right leading-snug">
               {project.role}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3 text-xs">
-            <span className="font-archive text-[10px] uppercase tracking-[0.09em] text-[#76573C] shrink-0">
+            <span className="font-archive text-[10px] uppercase tracking-[0.08em] text-[#76573C] shrink-0">
               Status
             </span>
             {project.slug === 'threadline' ? (
-              <span className="archive-stamp text-[10px] -rotate-1">
+              <span className="archive-stamp text-[9.5px] -rotate-1">
                 {statusText}
               </span>
             ) : project.slug === 'acadhub' ? (
-              <span className="archive-stamp text-[10px]">
+              <span className="archive-stamp text-[9.5px]">
                 {statusText}
               </span>
             ) : (
-              <span className="font-archive text-[10.5px] uppercase tracking-[0.08em] text-[#626044]">
+              <span className="archive-stamp-olive text-[9.5px]">
                 {statusText}
               </span>
             )}
@@ -242,11 +251,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         </div>
       </div>
 
-      {/* Footer Action Bar */}
-      <div className="px-5 py-3 border-t border-[#4B3021]/18 bg-[#4B3021]/[0.025] flex items-center justify-between gap-3">
+      {/* Stationery Footer Action Bar */}
+      <div className="px-5 py-3 border-t border-[#4B3021]/18 bg-[#4B3021]/[0.03] rounded-b-[inherit] flex items-center justify-between gap-3">
         <Link
           to={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 font-editorial text-[13.5px] font-semibold text-[#3A2316] group-hover:text-[#762F32] archive-link"
+          className="inline-flex items-center gap-1.5 font-editorial text-[13.5px] font-semibold text-[#362015] group-hover:text-[#762F32] archive-link"
         >
           <span>{variant === 'dossier' ? 'Open dossier' : 'Examine case study'}</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -257,7 +266,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             href={liveHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-archive text-[11px] tracking-[0.06em] text-[#6E5037] hover:text-[#762F32] transition-colors shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#4B3021]/30 bg-[#F6ECD8]/65 font-archive text-[10.5px] tracking-[0.04em] text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] transition-colors shrink-0"
             title={`Visit ${project.title} live`}
           >
             <span>View live</span>

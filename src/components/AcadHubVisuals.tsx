@@ -75,15 +75,15 @@ export const AcadHubHeroSchematic: React.FC = () => {
               ].map((mod) => (
                 <div
                   key={mod.code}
-                  className="p-2.5 bg-[#F4EAD4] border border-[#4B3021]/22"
+                  className="p-2.5 rounded-[6px] bg-[#F6ECD8]/90 border border-[#4B3021]/22"
                 >
                   <div className="font-archive text-[9.5px] text-[#762F32]">
                     Module {mod.code}
                   </div>
-                  <div className="font-display text-xs text-[#3A2316] mt-0.5 leading-snug">
+                  <div className="font-display text-xs text-[#362015] mt-0.5 leading-snug">
                     {mod.name}
                   </div>
-                  <div className="font-archive text-[9.5px] text-[#76573C] mt-0.5">
+                  <div className="font-archive text-[9.5px] text-[#6C4D35] mt-0.5">
                     {mod.tag}
                   </div>
                 </div>
@@ -290,28 +290,28 @@ export const AcadHubTechArchitectureDiagram: React.FC = () => {
         <button
           type="button"
           onClick={() => setSelectedId('frontend')}
-          className={`lg:col-span-3 text-left p-4 border transition-colors cursor-pointer flex flex-col justify-between ${
+          className={`lg:col-span-3 text-left p-4 rounded-[10px] border transition-all cursor-pointer flex flex-col justify-between ${
             selectedId === 'frontend'
-              ? 'bg-[#762F32]/[0.08] border-[#762F32]'
-              : 'bg-[#F4EAD4] border-[#4B3021]/25 hover:border-[#762F32]/60'
+              ? 'bg-[#762F32]/[0.09] border-[#762F32] shadow-[inset_0_0_0_2px_rgba(246,236,216,0.75)]'
+              : 'bg-[#F6ECD8]/85 border-[#4B3021]/26 hover:border-[#762F32]/60'
           }`}
         >
           <div>
-            <div className="flex items-center justify-between font-archive text-[10.5px] text-[#76573C]">
+            <div className="flex items-center justify-between font-archive text-[10.5px] text-[#6C4D35]">
               <span>01 · Client</span>
               {getLayerIcon('frontend')}
             </div>
-            <div className="font-display text-sm text-[#3A2316] mt-1.5">Frontend &amp; PWA</div>
+            <div className="font-display text-sm text-[#362015] mt-1.5">Frontend &amp; PWA</div>
             <div className="font-archive text-[10.5px] text-[#5A3D2B] mt-1">
               React · TypeScript · Vite
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-[#4B3021]/16 font-archive text-[10px] text-[#76573C]">
+          <div className="mt-3 pt-2 border-t border-dotted border-[#4B3021]/22 font-archive text-[10px] text-[#6C4D35]">
             Student &amp; Admin UI
           </div>
         </button>
 
-        <div className="hidden lg:flex lg:col-span-1 items-center justify-center text-[#76573C]">
+        <div className="hidden lg:flex lg:col-span-1 items-center justify-center text-[#6C4D35]">
           <div className="flex flex-col items-center gap-0.5">
             <span className="font-archive text-[9.5px]">API</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -321,28 +321,28 @@ export const AcadHubTechArchitectureDiagram: React.FC = () => {
         <button
           type="button"
           onClick={() => setSelectedId('backend')}
-          className={`lg:col-span-3 text-left p-4 border transition-colors cursor-pointer flex flex-col justify-between ${
+          className={`lg:col-span-3 text-left p-4 rounded-[10px] border transition-all cursor-pointer flex flex-col justify-between ${
             selectedId === 'backend'
-              ? 'bg-[#762F32]/[0.08] border-[#762F32]'
-              : 'bg-[#F4EAD4] border-[#4B3021]/25 hover:border-[#762F32]/60'
+              ? 'bg-[#762F32]/[0.09] border-[#762F32] shadow-[inset_0_0_0_2px_rgba(246,236,216,0.75)]'
+              : 'bg-[#F6ECD8]/85 border-[#4B3021]/26 hover:border-[#762F32]/60'
           }`}
         >
           <div>
-            <div className="flex items-center justify-between font-archive text-[10.5px] text-[#76573C]">
+            <div className="flex items-center justify-between font-archive text-[10.5px] text-[#6C4D35]">
               <span>02 · Core Backend</span>
               {getLayerIcon('backend')}
             </div>
-            <div className="font-display text-sm text-[#3A2316] mt-1.5">Supabase &amp; PostgreSQL</div>
+            <div className="font-display text-sm text-[#362015] mt-1.5">Supabase &amp; PostgreSQL</div>
             <div className="font-archive text-[10.5px] text-[#5A3D2B] mt-1">
               Postgres · RBAC · Edge Fn
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-[#4B3021]/16 font-archive text-[10px] text-[#76573C]">
+          <div className="mt-3 pt-2 border-t border-dotted border-[#4B3021]/22 font-archive text-[10px] text-[#6C4D35]">
             Server-side contracts
           </div>
         </button>
 
-        <div className="hidden lg:flex lg:col-span-1 items-center justify-center text-[#76573C]">
+        <div className="hidden lg:flex lg:col-span-1 items-center justify-center text-[#6C4D35]">
           <div className="flex flex-col items-center gap-0.5">
             <span className="font-archive text-[9.5px]">Server</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -353,17 +353,17 @@ export const AcadHubTechArchitectureDiagram: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedId('ai')}
-            className={`flex-1 text-left p-3.5 border transition-colors cursor-pointer ${
+            className={`flex-1 text-left p-3.5 rounded-[10px] border transition-all cursor-pointer ${
               selectedId === 'ai'
-                ? 'bg-[#762F32]/[0.08] border-[#762F32]'
-                : 'bg-[#F4EAD4] border-[#4B3021]/25 hover:border-[#762F32]/60'
+                ? 'bg-[#762F32]/[0.09] border-[#762F32] shadow-[inset_0_0_0_2px_rgba(246,236,216,0.75)]'
+                : 'bg-[#F6ECD8]/85 border-[#4B3021]/26 hover:border-[#762F32]/60'
             }`}
           >
-            <div className="flex items-center justify-between font-archive text-[10px] text-[#76573C]">
+            <div className="flex items-center justify-between font-archive text-[10px] text-[#6C4D35]">
               <span>03 · AI Services</span>
               {getLayerIcon('ai')}
             </div>
-            <div className="font-display text-sm text-[#3A2316] mt-1">Gemini + Abstraction</div>
+            <div className="font-display text-sm text-[#362015] mt-1">Gemini + Abstraction</div>
             <div className="font-archive text-[10px] text-[#5A3D2B] mt-0.5">
               Server-side · Decoupled
             </div>
@@ -372,17 +372,17 @@ export const AcadHubTechArchitectureDiagram: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedId('payments')}
-            className={`flex-1 text-left p-3.5 border transition-colors cursor-pointer ${
+            className={`flex-1 text-left p-3.5 rounded-[10px] border transition-all cursor-pointer ${
               selectedId === 'payments'
-                ? 'bg-[#762F32]/[0.08] border-[#762F32]'
-                : 'bg-[#F4EAD4] border-[#4B3021]/25 hover:border-[#762F32]/60'
+                ? 'bg-[#762F32]/[0.09] border-[#762F32] shadow-[inset_0_0_0_2px_rgba(246,236,216,0.75)]'
+                : 'bg-[#F6ECD8]/85 border-[#4B3021]/26 hover:border-[#762F32]/60'
             }`}
           >
-            <div className="flex items-center justify-between font-archive text-[10px] text-[#76573C]">
+            <div className="flex items-center justify-between font-archive text-[10px] text-[#6C4D35]">
               <span>04 · Payments</span>
               {getLayerIcon('payments')}
             </div>
-            <div className="font-display text-sm text-[#3A2316] mt-1">Paystack Integration</div>
+            <div className="font-display text-sm text-[#362015] mt-1">Paystack Integration</div>
             <div className="font-archive text-[10px] text-[#5A3D2B] mt-0.5">
               Phased monetisation
             </div>

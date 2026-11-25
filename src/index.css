@@ -10,22 +10,22 @@
 }
 
 :root {
-  /* Kosiso's Archive — Permanent Vintage Paper & Ink System */
-  --paper: #F0E4CB;
+  /* Kosiso's Archive — Permanent Vintage Cardstock & Walnut Ink System */
+  --paper: #EFE1C6;
   --paper-bright: #F6ECD8;
-  --paper-sheet: #F4E9D3;
-  --parchment: #E3D2B2;
-  --parchment-deep: #D9C5A4;
+  --paper-sheet: #F3E7CE;
+  --parchment: #E4D2B0;
+  --parchment-deep: #D8C29B;
   --ink: #4B3021;
   --ink-deep: #362015;
-  --ink-secondary: #6E5037;
-  --ink-muted: #7C6047;
+  --ink-secondary: #6C4D35;
+  --ink-muted: #7C5E44;
   --oxblood: #762F32;
   --oxblood-hover: #5D2225;
-  --olive: #626044;
+  --olive: #5E5B40;
   --ivory-on-dark: #F4EAD6;
-  --rule-fine: rgba(75, 48, 33, 0.22);
-  --rule-strong: rgba(75, 48, 33, 0.42);
+  --rule-fine: rgba(75, 48, 33, 0.24);
+  --rule-strong: rgba(75, 48, 33, 0.44);
 
   color-scheme: light;
 }
@@ -41,99 +41,156 @@ body {
 }
 
 /* ==========================================================================
-   TACTILE AGED PAPER SURFACES
-   Layered cellulose grain + gentle tonal ageing + subtle laid-paper fibres.
-   No tiled seams, no heavy stains, preserves crisp WCAG AA reading contrast.
+   REAL TACTILE VINTAGE CARDSTOCK PAPER SURFACE
+   Combines a high-resolution natural cotton-rag paper fibre photograph,
+   organic parchment tonal clouding, and a subtle micro-tooth grain overlay
+   so the paper feels unmistakably tangible at normal viewing distance while
+   preserving crisp ink contrast for extended reading.
    ========================================================================== */
+
+body {
+  background-color: #EFE1C6;
+  background-image:
+    radial-gradient(ellipse 95% 65% at 10% 8%, rgba(252, 245, 229, 0.48) 0%, transparent 58%),
+    radial-gradient(ellipse 85% 60% at 90% 16%, rgba(204, 178, 134, 0.34) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 55% at 18% 68%, rgba(208, 182, 139, 0.30) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 65% at 84% 88%, rgba(196, 169, 126, 0.34) 0%, transparent 64%),
+    url('./assets/images/vintage_cardstock_paper_1795605416101.jpg');
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 460px 460px;
+  background-attachment: fixed, fixed, fixed, fixed, scroll;
+}
 
 .paper-canvas {
   position: relative;
-  background-color: #EFE2C8;
-  background-image:
-    radial-gradient(ellipse 90% 60% at 12% 8%, rgba(250, 243, 226, 0.65) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 55% at 88% 18%, rgba(214, 191, 152, 0.42) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 22% 72%, rgba(217, 196, 158, 0.34) 0%, transparent 60%),
-    radial-gradient(ellipse 95% 65% at 80% 85%, rgba(206, 182, 141, 0.38) 0%, transparent 62%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(75, 48, 33, 0.014) 0px,
-      rgba(75, 48, 33, 0.014) 1px,
-      transparent 1px,
-      transparent 4px
-    );
+  background-color: transparent;
 }
 
-/* Fine organic cotton-rag paper grain overlay */
+/* Fine secondary cotton-rag paper tooth & subtle fibre noise overlay */
 .paper-canvas::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.24;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.34 0 0 0 0.56  0 0.28 0 0 0.46  0 0 0.20 0 0.34  0 0 0 0.38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperTooth'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.36 0 0 0 0.54  0 0.28 0 0 0.44  0 0 0.19 0 0.32  0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperTooth)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 280px 280px;
+  background-size: 260px 260px;
 }
 
-/* Lighter library index card / bookplate paper */
+/* ==========================================================================
+   ARCHIVAL PAPER-ON-PAPER OBJECT SURFACES
+   Each surface inherits real paper fibre texture with distinct tonal stock,
+   soft worn edges, subtle double-printed borders, and realistic sheet shadows.
+   ========================================================================== */
+
+/* Warm ivory library index card / stationery sheet */
 .paper-catalogue {
-  background-color: #F4EAD4;
+  background-color: rgba(246, 237, 217, 0.86);
   background-image:
-    radial-gradient(ellipse 85% 70% at 18% 15%, rgba(252, 246, 232, 0.72) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 70% at 88% 90%, rgba(212, 189, 149, 0.34) 0%, transparent 65%);
+    radial-gradient(ellipse 90% 70% at 15% 12%, rgba(255, 250, 238, 0.62) 0%, transparent 65%),
+    radial-gradient(ellipse 85% 75% at 88% 92%, rgba(206, 180, 138, 0.26) 0%, transparent 65%),
+    url('./assets/images/vintage_cardstock_paper_1795605416101.jpg');
+  background-size: 100% 100%, 100% 100%, 380px 380px;
+  background-blend-mode: normal, normal, multiply;
+  border: 1px solid rgba(75, 48, 33, 0.28);
+  border-radius: 10px 12px 10px 11px;
   box-shadow:
-    inset 0 0 0 1px rgba(75, 48, 33, 0.22),
-    0 2px 10px rgba(54, 32, 21, 0.07);
+    inset 0 0 0 3px rgba(246, 237, 217, 0.65),
+    inset 0 0 0 4px rgba(75, 48, 33, 0.1),
+    0 2px 6px rgba(54, 32, 21, 0.08),
+    0 8px 20px -6px rgba(54, 32, 21, 0.11);
 }
 
-/* Slightly deeper aged parchment dossier folder */
+/* Aged manila parchment investigation dossier */
 .paper-dossier {
-  background-color: #E7D6B6;
+  background-color: rgba(232, 213, 179, 0.88);
   background-image:
-    radial-gradient(ellipse 85% 65% at 15% 10%, rgba(246, 234, 210, 0.55) 0%, transparent 60%),
-    radial-gradient(ellipse 85% 70% at 90% 90%, rgba(186, 158, 114, 0.32) 0%, transparent 62%);
+    radial-gradient(ellipse 85% 65% at 12% 10%, rgba(248, 237, 214, 0.48) 0%, transparent 62%),
+    radial-gradient(ellipse 85% 70% at 90% 90%, rgba(176, 146, 102, 0.30) 0%, transparent 64%),
+    url('./assets/images/vintage_cardstock_paper_1795605416101.jpg');
+  background-size: 100% 100%, 100% 100%, 360px 360px;
+  background-blend-mode: normal, normal, multiply;
+  border: 1px solid rgba(75, 48, 33, 0.34);
+  border-radius: 4px 12px 10px 6px;
   box-shadow:
-    inset 0 0 0 1px rgba(75, 48, 33, 0.30),
-    0 4px 14px rgba(54, 32, 21, 0.11);
+    inset 0 1px 0 rgba(255, 248, 232, 0.5),
+    3px 4px 0 -1px rgba(219, 198, 162, 0.92),
+    3px 4px 0 0 rgba(75, 48, 33, 0.24),
+    0 8px 22px -6px rgba(54, 32, 21, 0.16);
 }
 
-/* Crisp printed directory sheet */
+/* Engraved bookplate / printed directory sheet with crisp double inner frame */
 .paper-directory {
-  background-color: #F1E5CC;
+  background-color: rgba(243, 232, 208, 0.86);
   background-image:
-    radial-gradient(ellipse 90% 70% at 80% 15%, rgba(249, 242, 224, 0.65) 0%, transparent 62%),
-    radial-gradient(ellipse 75% 75% at 15% 90%, rgba(206, 183, 144, 0.35) 0%, transparent 62%);
+    radial-gradient(ellipse 90% 70% at 80% 15%, rgba(252, 246, 230, 0.58) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 75% at 15% 90%, rgba(201, 176, 135, 0.28) 0%, transparent 62%),
+    url('./assets/images/vintage_cardstock_paper_1795605416101.jpg');
+  background-size: 100% 100%, 100% 100%, 400px 400px;
+  background-blend-mode: normal, normal, multiply;
+  border: 1px solid rgba(75, 48, 33, 0.32);
+  border-radius: 14px 14px 14px 14px;
   box-shadow:
-    inset 0 0 0 1px rgba(75, 48, 33, 0.25),
-    0 2px 10px rgba(54, 32, 21, 0.08);
+    inset 0 0 0 4px rgba(243, 232, 208, 0.72),
+    inset 0 0 0 5px rgba(75, 48, 33, 0.18),
+    0 3px 12px rgba(54, 32, 21, 0.1);
 }
 
-/* Engineering / field notebook sheet with subtle ruled lines */
+/* Ruled field / engineering notebook page */
 .paper-notebook {
-  background-color: #F3E8D1;
+  background-color: rgba(245, 235, 213, 0.88);
   background-image:
     repeating-linear-gradient(
       180deg,
       transparent 0px,
       transparent 27px,
-      rgba(75, 48, 33, 0.06) 27px,
-      rgba(75, 48, 33, 0.06) 28px
-    );
+      rgba(75, 48, 33, 0.075) 27px,
+      rgba(75, 48, 33, 0.075) 28px
+    ),
+    url('./assets/images/vintage_cardstock_paper_1795605416101.jpg');
+  background-size: 100% 28px, 380px 380px;
+  background-blend-mode: normal, multiply;
+  border: 1px solid rgba(75, 48, 33, 0.28);
+  border-radius: 6px 14px 14px 6px;
   box-shadow:
-    inset 0 0 0 1px rgba(75, 48, 33, 0.24),
-    0 2px 10px rgba(54, 32, 21, 0.07);
+    inset 4px 0 0 rgba(118, 47, 50, 0.14),
+    0 3px 12px rgba(54, 32, 21, 0.09);
 }
 
-/* Restrained printed secondary surface for callouts / tables */
+/* Restrained secondary paper panel for callouts, tables, and margin notes */
 .paper-inset {
-  background-color: rgba(217, 197, 164, 0.34);
-  border: 1px solid rgba(75, 48, 33, 0.22);
+  background-color: rgba(226, 209, 178, 0.44);
+  border: 1px solid rgba(75, 48, 33, 0.24);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 3px rgba(54, 32, 21, 0.06);
+}
+
+/* Stacked paper sheet peek effect for select archival cards */
+.paper-layered {
+  position: relative;
+}
+
+.paper-layered::after {
+  content: "";
+  position: absolute;
+  inset: 4px -3px -4px 4px;
+  z-index: -1;
+  background-color: rgba(232, 216, 186, 0.82);
+  border: 1px solid rgba(75, 48, 33, 0.2);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.paper-layered:hover::after {
+  transform: translate(1px, 1px);
 }
 
 /* ==========================================================================
-   TYPOGRAPHY HELPERS
+   TYPOGRAPHY HELPERS & PRINTED DETAILS
    ========================================================================== */
 
 .font-display {
@@ -153,13 +210,30 @@ body {
   font-family: var(--font-hand);
 }
 
+/* Tasteful editorial drop cap for selected monograph / bio openings */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.15rem;
+  line-height: 0.82;
+  padding-top: 0.22rem;
+  padding-right: 0.5rem;
+  padding-bottom: 0.1rem;
+  color: #762F32;
+}
+
 /* Fine letterpress printed rules */
 .rule-fine {
-  border-color: rgba(75, 48, 33, 0.22);
+  border-color: rgba(75, 48, 33, 0.24);
 }
 
 .rule-strong {
   border-color: rgba(75, 48, 33, 0.42);
+}
+
+.rule-dotted {
+  border-style: dotted;
+  border-color: rgba(75, 48, 33, 0.34);
 }
 
 .rule-double-top {
@@ -170,55 +244,235 @@ body {
   border-bottom: 3px double rgba(75, 48, 33, 0.36);
 }
 
-/* Archival oxblood / walnut rubber stamp treatment */
+/* Archival oxblood & olive rubber stamp treatments */
 .archive-stamp {
   font-family: var(--font-archive);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1.5px solid #762F32;
+  border-radius: 999px;
   color: #762F32;
-  padding: 0.18rem 0.5rem;
+  padding: 0.2rem 0.65rem;
   line-height: 1.15;
   display: inline-flex;
   align-items: center;
-  background-color: rgba(118, 47, 50, 0.04);
+  gap: 0.3rem;
+  background-color: rgba(118, 47, 50, 0.05);
+  box-shadow: inset 0 0 0 2px rgba(240, 228, 203, 0.6), inset 0 0 0 2.75px rgba(118, 47, 50, 0.28);
 }
 
 .archive-stamp-olive {
   font-family: var(--font-archive);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 1px solid #626044;
-  color: #545238;
-  padding: 0.16rem 0.45rem;
+  border: 1px solid #5E5B40;
+  border-radius: 999px;
+  color: #4D4A33;
+  padding: 0.18rem 0.6rem;
   line-height: 1.15;
   display: inline-flex;
   align-items: center;
-  background-color: rgba(98, 96, 68, 0.06);
+  gap: 0.3rem;
+  background-color: rgba(94, 91, 64, 0.07);
+  box-shadow: inset 0 0 0 2px rgba(244, 234, 212, 0.55);
 }
 
 /* Vintage photographic / artifact plate treatment for existing project screenshots */
 .vintage-plate {
-  filter: sepia(0.26) contrast(0.96) brightness(0.97);
+  filter: sepia(0.24) contrast(0.97) brightness(0.97);
   transition: filter 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .vintage-plate,
 .vintage-plate:hover {
-  filter: sepia(0.08) contrast(1) brightness(1);
+  filter: sepia(0.06) contrast(1) brightness(1);
 }
 
-/* Engraved illustration print blend — makes warm ivory paper backgrounds disappear into rag paper */
+/* Engraved illustration print blend — makes warm ivory paper backgrounds disappear into cardstock */
 .engraving-print {
   mix-blend-mode: multiply;
-  filter: contrast(1.06) sepia(0.12);
+  filter: contrast(1.07) sepia(0.14);
 }
 
-/* Editorial link hover underline */
+/* ==========================================================================
+   VINTAGE STATIONERY BUTTONS & PRINTED CONTROLS
+   1. .btn-floral-seal  — Distinctive scalloped / floral-edged botanical label
+                          for primary hero & signature actions.
+   2. .btn-letterpress  — Embossed oval stationery cartouche with double
+                          letterpress inner ring & tiny botanical flourishes.
+   3. .btn-outline-ink  — Soft parchment oval printed label with delicate
+                          double-hairline ink outline & pressed hover depth.
+   4. .archive-link     — Understated printed editorial text link.
+   ========================================================================== */
+
+.btn-floral-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.85rem;
+  background-color: #4B3021;
+  background-image: radial-gradient(ellipse 85% 75% at 50% 20%, rgba(112, 74, 52, 0.5) 0%, transparent 72%);
+  color: #F6ECD8;
+  font-family: var(--font-editorial);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1.5px solid #362015;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 3px #4B3021,
+    inset 0 0 0 4px rgba(246, 236, 216, 0.42),
+    0 3px 0 rgba(54, 32, 21, 0.22),
+    0 6px 16px -4px rgba(54, 32, 21, 0.28);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+  cursor: pointer;
+}
+
+/* Delicate botanical scalloped petals flanking the primary seal button */
+.btn-floral-seal::before,
+.btn-floral-seal::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.85;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+.btn-floral-seal::before {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 2C7.4 4.8 5.2 6.8 2 9c3.2 2.2 5.4 4.2 7 7 1.6-2.8 3.8-4.8 7-7-3.2-2.2-5.4-4.2-7-7Z' stroke='%23F6ECD8' stroke-width='1.15'/%3E%3Ccircle cx='9' cy='9' r='1.7' fill='%23F6ECD8'/%3E%3C/svg%3E");
+}
+
+.btn-floral-seal::after {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 2C7.4 4.8 5.2 6.8 2 9c3.2 2.2 5.4 4.2 7 7 1.6-2.8 3.8-4.8 7-7-3.2-2.2-5.4-4.2-7-7Z' stroke='%23F6ECD8' stroke-width='1.15'/%3E%3Ccircle cx='9' cy='9' r='1.7' fill='%23F6ECD8'/%3E%3C/svg%3E");
+}
+
+.btn-floral-seal:hover {
+  background-color: #762F32;
+  border-color: #541D20;
+  box-shadow:
+    inset 0 0 0 3px #762F32,
+    inset 0 0 0 4px rgba(246, 236, 216, 0.5),
+    0 4px 0 rgba(84, 29, 32, 0.25),
+    0 9px 20px -5px rgba(84, 29, 32, 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-floral-seal:hover::before {
+  transform: rotate(-18deg) scale(1.06);
+  opacity: 1;
+}
+
+.btn-floral-seal:hover::after {
+  transform: rotate(18deg) scale(1.06);
+  opacity: 1;
+}
+
+.btn-floral-seal:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 3px #5D2225,
+    inset 0 0 0 4px rgba(246, 236, 216, 0.4),
+    0 1px 2px rgba(54, 32, 21, 0.24);
+}
+
+/* Primary embossed oval stationery button */
+.btn-letterpress {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.5rem;
+  background-color: #4B3021;
+  color: #F6ECD8;
+  border: 1.5px solid #362015;
+  border-radius: 999px;
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 0 0 2.5px #4B3021,
+    inset 0 0 0 3.5px rgba(246, 236, 216, 0.36),
+    0 2px 8px rgba(54, 32, 21, 0.16);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-letterpress:hover {
+  background-color: #762F32;
+  border-color: #5D2225;
+  box-shadow:
+    inset 0 0 0 2.5px #762F32,
+    inset 0 0 0 3.5px rgba(246, 236, 216, 0.45),
+    0 4px 12px rgba(93, 34, 37, 0.24);
+  transform: translateY(-1px);
+}
+
+.btn-letterpress:active {
+  transform: translateY(1px);
+}
+
+.btn-letterpress:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary soft parchment oval printed-label button */
+.btn-outline-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.62rem 1.4rem;
+  background-color: rgba(246, 236, 216, 0.68);
+  color: #3A2316;
+  border: 1px solid rgba(75, 48, 33, 0.46);
+  border-radius: 999px;
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  box-shadow:
+    inset 0 0 0 2.5px rgba(246, 236, 216, 0.85),
+    inset 0 0 0 3.4px rgba(75, 48, 33, 0.18),
+    0 1px 4px rgba(54, 32, 21, 0.08);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-ink:hover {
+  background-color: rgba(246, 236, 216, 0.96);
+  border-color: #762F32;
+  color: #762F32;
+  box-shadow:
+    inset 0 0 0 2.5px rgba(246, 236, 216, 0.92),
+    inset 0 0 0 3.4px rgba(118, 47, 50, 0.28),
+    0 3px 10px rgba(75, 48, 33, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-outline-ink:active {
+  transform: translateY(1px);
+}
+
+.btn-outline-ink:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Understated editorial printed link */
 .archive-link {
   position: relative;
   text-decoration: underline;
-  text-decoration-color: rgba(75, 48, 33, 0.38);
+  text-decoration-color: rgba(75, 48, 33, 0.36);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   transition: color 180ms ease, text-decoration-color 180ms ease;
@@ -229,52 +483,64 @@ body {
   text-decoration-color: #762F32;
 }
 
-/* Primary framed letterpress button */
-.btn-letterpress {
+/* Vintage oval pill-label filter tab */
+.vintage-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  background-color: #4B3021;
-  color: #F4EAD6;
-  border: 1px solid #362015;
-  font-family: var(--font-archive);
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 0.35rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  color: #6C4D35;
+  transition: all 180ms ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.btn-letterpress:hover {
-  background-color: #762F32;
-  border-color: #5D2225;
+.vintage-tab:hover {
+  color: #362015;
+  border-color: rgba(75, 48, 33, 0.24);
+  background-color: rgba(246, 236, 216, 0.48);
 }
 
-.btn-letterpress:active {
-  transform: translateY(1px);
-}
-
-.btn-outline-ink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  background-color: transparent;
-  color: #4B3021;
-  border: 1px solid rgba(75, 48, 33, 0.45);
-  font-family: var(--font-archive);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-  cursor: pointer;
-}
-
-.btn-outline-ink:hover {
-  background-color: rgba(75, 48, 33, 0.07);
-  border-color: #762F32;
+.vintage-tab[aria-selected="true"] {
   color: #762F32;
+  font-weight: 600;
+  border-color: rgba(118, 47, 50, 0.48);
+  background-color: rgba(246, 236, 216, 0.84);
+  box-shadow:
+    inset 0 0 0 2px rgba(246, 236, 216, 0.9),
+    inset 0 0 0 2.75px rgba(118, 47, 50, 0.2),
+    0 1px 4px rgba(54, 32, 21, 0.08);
+}
+
+/* Vintage correspondence stationery inputs */
+.stationery-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-editorial);
+  font-size: 0.9rem;
+  background-color: rgba(250, 243, 228, 0.8);
+  border: 1px solid rgba(75, 48, 33, 0.32);
+  border-radius: 8px;
+  color: #362015;
+  box-shadow: inset 0 1px 3px rgba(54, 32, 21, 0.07);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.stationery-input::placeholder {
+  color: #886B51;
+  font-style: italic;
+}
+
+.stationery-input:focus {
+  outline: none;
+  border-color: #762F32;
+  background-color: rgba(252, 247, 236, 0.95);
+  box-shadow: 0 0 0 3px rgba(118, 47, 50, 0.12);
 }
 
 /* Visible accessible focus states */
@@ -298,6 +564,7 @@ textarea:focus-visible {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(75, 48, 33, 0.35);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

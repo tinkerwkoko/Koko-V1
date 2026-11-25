@@ -22,6 +22,7 @@ import {
   acadHubBetaQuestions
 } from '../data/acadhub';
 import acadhubBooksImg from '../assets/images/archive_acadhub_books_1795602823174.jpg';
+import { OrnamentalDivider, BotanicalSprig } from '../components/VintageOrnaments';
 
 const sectionJumpLinks = [
   { id: 'overview', label: 'Overview' },
@@ -45,11 +46,11 @@ export const AcadHubCaseStudyPage: React.FC = () => {
     <article className="py-10 sm:py-14 text-[#4B3021]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
         {/* 1. PROJECT HERO — ACADEMIC LIBRARY MONOGRAPH */}
-        <section className="space-y-7 pb-8 border-b border-[#4B3021]/28">
+        <section className="space-y-7">
           <div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 font-archive text-xs tracking-[0.08em] uppercase text-[#6E5037] hover:text-[#762F32] transition-colors"
+              className="btn-outline-ink text-xs py-1.5 px-4"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Archive Index</span>
@@ -61,11 +62,12 @@ export const AcadHubCaseStudyPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="archive-stamp text-[10.5px]">
+                    <span className="archive-stamp text-[10px]">
                       {acadHubIdentity.status}
                     </span>
-                    <span className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#76573C]">
-                      Library Catalogue · {acadHubIdentity.projectType}
+                    <span className="inline-flex items-center gap-1.5 font-archive text-[11px] uppercase tracking-[0.1em] text-[#6C4D35]">
+                      <BotanicalSprig className="w-4 h-4" />
+                      <span>Library Catalogue · {acadHubIdentity.projectType}</span>
                     </span>
                   </div>
 
@@ -92,33 +94,33 @@ export const AcadHubCaseStudyPage: React.FC = () => {
               </div>
 
               {/* Catalogue Metadata Strip */}
-              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4 border-y border-[#4B3021]/24 text-sm">
+              <dl className="paper-catalogue p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Role
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5">
                     {acadHubIdentity.role}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Initial Market
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5">
                     {acadHubIdentity.initialMarket}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Timeline &amp; Status
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5 tabular-nums">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5 tabular-nums">
                     {acadHubIdentity.timeline} · {acadHubIdentity.status}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Product Website
                   </dt>
                   <dd className="mt-0.5">
@@ -135,18 +137,20 @@ export const AcadHubCaseStudyPage: React.FC = () => {
                 </div>
               </dl>
 
-              {/* Compact Editorial Jump Index */}
+              {/* Soft Oval Editorial Jump Index */}
               <nav
                 aria-label="Case study sections"
-                className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-archive text-[11px] text-[#6E5037]"
+                className="flex flex-wrap items-center gap-2 text-xs"
               >
-                <span className="uppercase tracking-[0.12em] text-[#3A2316]">Index:</span>
+                <span className="font-archive text-[10.5px] uppercase tracking-[0.1em] text-[#362015] mr-1">
+                  Index:
+                </span>
                 {sectionJumpLinks.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className="hover:text-[#762F32] underline-offset-4 hover:underline transition-colors cursor-pointer whitespace-nowrap"
+                    className="vintage-tab py-1 px-3 text-xs border-[#4B3021]/22 bg-[#F6ECD8]/55"
                   >
                     {item.label}
                   </button>
@@ -156,6 +160,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
           </PullUpSection>
 
           <AcadHubHeroSchematic />
+          <OrnamentalDivider variant="floral" className="pt-2" />
         </section>
 
         {/* 2. OVERVIEW */}
@@ -172,7 +177,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
               </div>
 
               <div className="lg:col-span-8 space-y-4 font-editorial text-base text-[#4B3021] leading-relaxed">
-                <p>
+                <p className="editorial-dropcap">
                   AcadHub is a full-stack academic learning platform designed to help university students organise academic resources, prepare for examinations, access AI-assisted learning tools, and connect with peers through structured study experiences.
                 </p>
                 <p>
@@ -187,7 +192,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 3. PROBLEM IDENTIFICATION */}
-        <section id="problem" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-8">
+        <section id="problem" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-8">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-1.5">
@@ -227,7 +232,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 4. INITIAL MARKET & TARGET USERS */}
-        <section id="market" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="market" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-1.5">
@@ -259,7 +264,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 5. SIX CORE MODULES */}
-        <section id="modules" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="modules" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -316,7 +321,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 6. KEY PRODUCT DECISIONS */}
-        <section id="decisions" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="decisions" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -357,7 +362,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 7. TECHNICAL ARCHITECTURE */}
-        <section id="architecture" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="architecture" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -386,7 +391,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 8. END-TO-END OWNERSHIP */}
-        <section id="ownership" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20">
+        <section id="ownership" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-2">
@@ -422,7 +427,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 9. STATUS & ROADMAP */}
-        <section id="status" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="status" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -492,7 +497,7 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 10. VALIDATION */}
-        <section id="validation" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="validation" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -535,15 +540,16 @@ export const AcadHubCaseStudyPage: React.FC = () => {
         </section>
 
         {/* Bottom Navigation */}
-        <div className="pt-6 border-t border-[#4B3021]/25 flex flex-wrap items-center justify-between gap-4">
+        <OrnamentalDivider variant="fleuron" />
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 font-editorial text-sm font-semibold text-[#3A2316] archive-link"
+            className="btn-outline-ink py-2 px-5 text-sm inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Archive Index</span>
           </Link>
-          <Link to="/projects/threadline" className="inline-flex items-center gap-2 btn-outline-ink">
+          <Link to="/projects/threadline" className="btn-letterpress inline-flex items-center gap-2">
             <span>Open Threadline Dossier</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>

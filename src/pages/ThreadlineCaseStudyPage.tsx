@@ -38,6 +38,7 @@ import {
   threadlineTwelveWeekPlan
 } from '../data/threadline';
 import threadlineLedgerImg from '../assets/images/archive_threadline_ledger_1795602824338.jpg';
+import { OrnamentalDivider, BotanicalSprig } from '../components/VintageOrnaments';
 
 const sectionJumpLinks = [
   { id: 'overview', label: 'Overview' },
@@ -67,11 +68,11 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
     <article className="py-10 sm:py-14 text-[#4B3021]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
         {/* 1. PROJECT HERO — FINANCIAL INVESTIGATION DOSSIER */}
-        <section className="space-y-6 pb-8 border-b border-[#4B3021]/28">
+        <section className="space-y-6">
           <div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 font-archive text-xs tracking-[0.08em] uppercase text-[#6E5037] hover:text-[#762F32] transition-colors"
+              className="btn-outline-ink text-xs py-1.5 px-4"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Archive Index</span>
@@ -83,11 +84,12 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="archive-stamp text-[10.5px]">
+                    <span className="archive-stamp text-[10px]">
                       {threadlineIdentity.status}
                     </span>
-                    <span className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#76573C]">
-                      Dossier Ref. TL-01 · {threadlineIdentity.category}
+                    <span className="inline-flex items-center gap-1.5 font-archive text-[11px] uppercase tracking-[0.1em] text-[#6C4D35]">
+                      <BotanicalSprig className="w-4 h-4" />
+                      <span>Dossier Ref. TL-01 · {threadlineIdentity.category}</span>
                     </span>
                   </div>
 
@@ -114,33 +116,33 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
               </div>
 
               {/* Dossier Metadata Strip */}
-              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4 border-y border-[#4B3021]/24 text-sm">
+              <dl className="paper-dossier p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     My Role
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5">
                     {threadlineIdentity.role}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Team
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5">
                     {threadlineIdentity.team}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Target Market
                   </dt>
-                  <dd className="font-editorial font-semibold text-[#3A2316] mt-0.5">
+                  <dd className="font-editorial font-semibold text-[#362015] mt-0.5">
                     {threadlineIdentity.market}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-archive text-[10px] uppercase tracking-[0.12em] text-[#76573C]">
+                  <dt className="font-archive text-[10px] uppercase tracking-[0.1em] text-[#6C4D35]">
                     Development Stage
                   </dt>
                   <dd className="font-archive text-xs uppercase tracking-[0.06em] text-[#762F32] mt-1">
@@ -149,18 +151,20 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
                 </div>
               </dl>
 
-              {/* Compact Section Index */}
+              {/* Soft Oval Section Index */}
               <nav
                 aria-label="Case study sections"
-                className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-archive text-[11px] text-[#6E5037]"
+                className="flex flex-wrap items-center gap-2 text-xs"
               >
-                <span className="uppercase tracking-[0.12em] text-[#3A2316]">Index:</span>
+                <span className="font-archive text-[10.5px] uppercase tracking-[0.1em] text-[#362015] mr-1">
+                  Index:
+                </span>
                 {sectionJumpLinks.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className="hover:text-[#762F32] underline-offset-4 hover:underline transition-colors cursor-pointer whitespace-nowrap"
+                    className="vintage-tab py-1 px-3 text-xs border-[#4B3021]/22 bg-[#F6ECD8]/55"
                   >
                     {item.label}
                   </button>
@@ -168,6 +172,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
               </nav>
             </header>
           </PullUpSection>
+          <OrnamentalDivider variant="floral" className="pt-2" />
         </section>
 
         {/* 2. PRODUCT OVERVIEW */}
@@ -185,7 +190,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
 
               <div className="lg:col-span-8 space-y-5">
                 <div className="space-y-3.5 font-editorial text-base text-[#4B3021] leading-relaxed">
-                  <p>
+                  <p className="editorial-dropcap">
                     Threadline is a B2B financial-crime investigation platform in active development for Nigerian commercial banks. It helps fraud investigators examine suspicious transactions in context, trace how funds move across connected accounts, uncover relationships between accounts, and compile reviewable evidence.
                   </p>
                   <p>
@@ -215,7 +220,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 3. THE PROBLEM */}
-        <section id="problem" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-8">
+        <section id="problem" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-8">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-1.5">
@@ -293,7 +298,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 4. THE TRANSACTION EXAMPLE */}
-        <section id="example" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="example" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -312,7 +317,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 5. PRODUCT VISION AND STRATEGY */}
-        <section id="vision" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20">
+        <section id="vision" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-1.5">
@@ -354,7 +359,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 6. PRODUCT CAPABILITIES AND WORKFLOWS */}
-        <section id="capabilities" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-8">
+        <section id="capabilities" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-8">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -397,7 +402,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 7. DISCOVERY AND VALIDATION */}
-        <section id="validation" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20">
+        <section id="validation" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-1.5">
@@ -429,7 +434,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 8. SYNTHETIC DATA AND EVALUATION */}
-        <section id="synthetic-data" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20">
+        <section id="synthetic-data" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-2">
@@ -501,7 +506,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 9. TECHNICAL AND ENTERPRISE CONSIDERATIONS */}
-        <section id="technical" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="technical" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -541,7 +546,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 10. PRODUCT DECISIONS AND TRADE-OFFS */}
-        <section id="decisions" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="decisions" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -582,7 +587,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 11. GO-TO-MARKET AND BUSINESS MODEL */}
-        <section id="gtm" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="gtm" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -656,7 +661,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
                   <li>• <strong className="text-[#3A2316]">Optional Exclusivity:</strong> Separately priced &amp; contractually bounded while retaining core IP.</li>
                 </ul>
               </div>
-              <p className="font-archive text-[10.5px] text-[#76573C] pt-3 border-t border-[#4B3021]/20">
+              <p className="font-archive text-[10.5px] text-[#76573C] pt-3 border-t border-dotted border-[#4B3021]/30">
                 Proposed commercial framework — subject to pilot validation.
               </p>
             </div>
@@ -664,7 +669,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 12. SUCCESS METRICS, VALUE SCENARIOS & 12-WEEK BUDGET */}
-        <section id="metrics" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-8">
+        <section id="metrics" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-8">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -786,7 +791,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="font-editorial text-xs text-[#5A3D2B] leading-relaxed pt-3 border-t border-[#4B3021]/20">
+              <p className="font-editorial text-xs text-[#5A3D2B] leading-relaxed pt-3 border-t border-dotted border-[#4B3021]/30">
                 <strong className="text-[#3A2316]">Intended outcome:</strong> Pilot-ready product, security review addressed, and bank pilot plan prepared. Proposed development budget—not funds already raised or spent.
               </p>
             </div>
@@ -794,7 +799,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 13. RISKS AND GOVERNANCE */}
-        <section id="risks" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="risks" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -821,7 +826,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 14. MY ROLE AND CONTRIBUTION */}
-        <section id="role" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20">
+        <section id="role" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30">
           <PullUpSection duration={650} distance={20}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-4 space-y-2.5">
@@ -851,7 +856,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 15. CURRENT DEVELOPMENT STATUS AND MILESTONES */}
-        <section id="status" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-7">
+        <section id="status" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-7">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -933,7 +938,7 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* 16. PITCH DECK */}
-        <section id="pitch-deck" className="scroll-mt-24 pt-10 border-t border-[#4B3021]/20 space-y-6">
+        <section id="pitch-deck" className="scroll-mt-24 pt-10 border-t border-dotted border-[#4B3021]/30 space-y-6">
           <PullUpSection duration={650} distance={20}>
             <div className="max-w-3xl space-y-1.5">
               <div className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#762F32]">
@@ -952,17 +957,18 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
         </section>
 
         {/* Bottom Navigation */}
-        <div className="pt-6 border-t border-[#4B3021]/25 flex flex-wrap items-center justify-between gap-4">
+        <OrnamentalDivider variant="fleuron" />
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 font-editorial text-sm font-semibold text-[#3A2316] archive-link"
+            className="btn-outline-ink py-2 px-5 text-sm inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Archive Index</span>
           </Link>
           <Link
             to="/projects/acadhub"
-            className="inline-flex items-center gap-2 btn-outline-ink"
+            className="btn-letterpress inline-flex items-center gap-2"
           >
             <span>Examine AcadHub Catalogue</span>
             <ArrowRight className="w-3.5 h-3.5" />

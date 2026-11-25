@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, ChevronDown } from 'lucide-react';
 import { skillsCategories, toolsCategories } from '../data/skillsTools';
 import { PullUpSection } from '../components/PullUpSection';
+import { OrnamentalDivider, BotanicalSprig } from '../components/VintageOrnaments';
 
 type ViewMode = 'all' | 'skills' | 'tools';
 
@@ -59,8 +60,9 @@ export const SkillsToolsPage: React.FC = () => {
         {/* Page Header */}
         <PullUpSection duration={650} distance={24}>
           <div className="max-w-3xl space-y-2.5">
-            <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#762F32]">
-              Comprehensive Inventory · Reference Catalogue
+            <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
+              <BotanicalSprig className="w-4 h-4" />
+              <span>Comprehensive Inventory · Reference Catalogue</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
               Skills &amp; Tools
@@ -73,13 +75,15 @@ export const SkillsToolsPage: React.FC = () => {
           </div>
         </PullUpSection>
 
-        {/* Hairline View Tabs & Search Input */}
+        <OrnamentalDivider variant="floral" />
+
+        {/* Soft Oval Stationery Tabs & Search Input */}
         <PullUpSection delay={80} duration={600} distance={18}>
-          <div className="pb-4 border-b border-[rgba(75,48,33,0.25)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div
               role="tablist"
               aria-label="View toggle between skills and tools"
-              className="flex items-center gap-6 overflow-x-auto"
+              className="flex items-center gap-2.5 overflow-x-auto py-1"
             >
               {(
                 [
@@ -96,19 +100,14 @@ export const SkillsToolsPage: React.FC = () => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setViewMode(tab.id)}
-                    className={`relative pb-2 font-archive text-xs tracking-[0.06em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'text-[#762F32]'
-                        : 'text-[#6E5037] hover:text-[#362015]'
-                    }`}
+                    className="vintage-tab"
                   >
-                    <span>{tab.label}</span>
                     {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#762F32]"
-                      />
+                      <span aria-hidden="true" className="text-[10px] text-[#762F32]">
+                        ✦
+                      </span>
                     )}
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
@@ -116,21 +115,21 @@ export const SkillsToolsPage: React.FC = () => {
 
             {/* Archival Filter Input */}
             <div className="relative w-full md:w-72">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6E5037]" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C4D35]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search skills or instruments..."
                 aria-label="Filter skills or tools"
-                className="w-full pl-9 pr-3 py-2 font-archive text-xs bg-[#F6ECD8] border border-[rgba(75,48,33,0.32)] text-[#362015] placeholder-[#7C6047] focus:outline-none focus:border-[#762F32] transition-colors"
+                className="stationery-input pl-9 pr-3.5 py-2 text-xs rounded-full"
               />
             </div>
           </div>
         </PullUpSection>
 
         {noMatches && (
-          <div className="paper-inset p-6 text-center font-editorial italic text-sm text-[#6E5037]">
+          <div className="paper-inset p-6 text-center font-editorial italic text-sm text-[#6C4D35]">
             No entries matched “{searchQuery}”. Clear the filter to inspect the complete catalogue.
           </div>
         )}
@@ -143,13 +142,13 @@ export const SkillsToolsPage: React.FC = () => {
                 <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
                   I. Skills — What I can do
                 </h2>
-                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6E5037]">
+                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6C4D35]">
                   {filteredSkillsCategories.length} Divisions
                 </span>
               </div>
             </PullUpSection>
 
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {filteredSkillsCategories.map((category) => {
                 const expanded = isExpanded(category.id);
                 return (
@@ -169,16 +168,16 @@ export const SkillsToolsPage: React.FC = () => {
                         <h3 className="font-display text-base sm:text-lg text-[#362015]">
                           {category.name}
                         </h3>
-                        <p className="font-editorial text-xs sm:text-sm text-[#6E5037]">
+                        <p className="font-editorial text-xs sm:text-sm text-[#6C4D35]">
                           {category.description}
                         </p>
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="font-archive text-[10px] text-[#7C6047] tabular-nums hidden sm:inline">
+                        <span className="font-archive text-[10px] text-[#7C5E44] tabular-nums hidden sm:inline">
                           {category.skills.length} items
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#6E5037] transition-transform duration-300 ${
+                          className={`w-4 h-4 text-[#6C4D35] transition-transform duration-300 ${
                             expanded ? 'rotate-180 text-[#762F32]' : 'rotate-0'
                           }`}
                         />
@@ -191,18 +190,18 @@ export const SkillsToolsPage: React.FC = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-5 pt-3 border-t border-[rgba(75,48,33,0.18)] bg-[rgba(217,197,164,0.2)]">
+                        <div className="px-5 pb-5 pt-3 border-t border-dotted border-[rgba(75,48,33,0.24)] bg-[rgba(217,197,164,0.2)]">
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4">
                             {category.skills.map((skill, idx) => (
                               <div
                                 key={idx}
-                                className="pt-2 border-t border-[rgba(75,48,33,0.16)] space-y-1"
+                                className="pt-2 border-t border-dotted border-[rgba(75,48,33,0.22)] space-y-1"
                               >
                                 <div className="font-display text-sm text-[#362015]">
                                   {skill.name}
                                 </div>
                                 {skill.context && (
-                                  <div className="font-editorial text-xs text-[#6E5037] leading-relaxed">
+                                  <div className="font-editorial text-xs text-[#6C4D35] leading-relaxed">
                                     {skill.context}
                                   </div>
                                 )}
@@ -219,21 +218,25 @@ export const SkillsToolsPage: React.FC = () => {
           </section>
         )}
 
+        {viewMode === 'all' &&
+          filteredSkillsCategories.length > 0 &&
+          filteredToolsCategories.length > 0 && <OrnamentalDivider variant="fleuron" />}
+
         {/* SECTION 2: TOOLS & TECHNOLOGIES */}
         {(viewMode === 'all' || viewMode === 'tools') && filteredToolsCategories.length > 0 && (
-          <section className="space-y-4 pt-4">
+          <section className="space-y-4">
             <PullUpSection duration={600} distance={18}>
               <div className="flex items-baseline justify-between pb-1">
                 <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
                   II. Tools &amp; Technologies — What I use
                 </h2>
-                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6E5037]">
+                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6C4D35]">
                   {filteredToolsCategories.length} Apparatus Groups
                 </span>
               </div>
             </PullUpSection>
 
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {filteredToolsCategories.map((category) => {
                 const expanded = isExpanded(category.id);
                 return (
@@ -253,16 +256,16 @@ export const SkillsToolsPage: React.FC = () => {
                         <h3 className="font-display text-base sm:text-lg text-[#362015]">
                           {category.name}
                         </h3>
-                        <p className="font-editorial text-xs sm:text-sm text-[#6E5037]">
+                        <p className="font-editorial text-xs sm:text-sm text-[#6C4D35]">
                           {category.description}
                         </p>
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="font-archive text-[10px] text-[#7C6047] tabular-nums hidden sm:inline">
+                        <span className="font-archive text-[10px] text-[#7C5E44] tabular-nums hidden sm:inline">
                           {category.tools.length} tools
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#6E5037] transition-transform duration-300 ${
+                          className={`w-4 h-4 text-[#6C4D35] transition-transform duration-300 ${
                             expanded ? 'rotate-180 text-[#762F32]' : 'rotate-0'
                           }`}
                         />
@@ -275,18 +278,18 @@ export const SkillsToolsPage: React.FC = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-5 pt-3 border-t border-[rgba(75,48,33,0.18)] bg-[rgba(217,197,164,0.2)]">
+                        <div className="px-5 pb-5 pt-3 border-t border-dotted border-[rgba(75,48,33,0.24)] bg-[rgba(217,197,164,0.2)]">
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4">
                             {category.tools.map((tool, idx) => (
                               <div
                                 key={idx}
-                                className="pt-2 border-t border-[rgba(75,48,33,0.16)] space-y-1"
+                                className="pt-2 border-t border-dotted border-[rgba(75,48,33,0.22)] space-y-1"
                               >
                                 <div className="font-display text-sm text-[#362015]">
                                   {tool.name}
                                 </div>
                                 {tool.purpose && (
-                                  <div className="font-editorial text-xs text-[#6E5037] leading-relaxed">
+                                  <div className="font-editorial text-xs text-[#6C4D35] leading-relaxed">
                                     {tool.purpose}
                                   </div>
                                 )}
