@@ -2,7 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { scrollToTop } from './SmoothScroll';
-import { ThemeToggle } from './ThemeToggle';
+
+const primaryNavLinks = [
+  { label: 'Home', path: '/' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'Experience', path: '/experience' },
+  { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' }
+];
+
+const mobileExtraLinks = [
+  { label: 'Skills & Tools', path: '/skills-tools' },
+  { label: 'Education & Recognition', path: '/education-recognition' }
+];
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -10,35 +22,20 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Navigation links
-  const navLinks = [
-    { label: 'About', path: '/#about' },
-    { label: 'Experience', path: '/experience' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'Skills & Tools', path: '/skills-tools' },
-    { label: 'Education & Recognition', path: '/education-recognition' },
-    { label: 'Contact', path: '/contact' }
-  ];
-
   const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
     if (path === '/projects') {
       return location.pathname === '/projects' || location.pathname.startsWith('/projects/');
-    }
-    if (path === '/#about') {
-      return location.pathname === '/' && location.hash === '#about';
     }
     return location.pathname === path;
   };
@@ -50,120 +47,101 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const handleNavClick = (path: string, e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (path === '/#about') {
-      if (location.pathname === '/') {
-        e.preventDefault();
-        const el = document.getElementById('about');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
-  };
-
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled || mobileMenuOpen
-          ? 'bg-[#FAF9F6]/95 dark:bg-[#0C0C0C]/95 backdrop-blur-md border-b border-neutral-200/60 dark:border-neutral-800/60 shadow-xs'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-[#EFE2C8]/96 backdrop-blur-xs shadow-[0_1px_0_rgba(75,48,33,0.22)]'
+          : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Brand / Name Logo */}
-        <Link
-          to="/"
-          onClick={handleLogoClick}
-          aria-label={
-            location.pathname === '/'
-              ? 'Scroll to top of homepage'
-              : 'Return to homepage'
-          }
-          className="group flex items-center gap-1.5 font-heading dark:font-sans text-base sm:text-lg font-semibold tracking-tight text-[#4A3540] dark:text-white hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white rounded-lg px-1.5 py-1 -ml-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <span>Kosi Amamchukwu</span>
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-[#D9BFCC] dark:bg-neutral-500 transition-transform group-hover:scale-125"
-          />
-        </Link>
-
-        {/* Desktop Primary Nav Links */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-heading dark:font-sans"
-        >
-          {navLinks.map((link) => {
-            const active = isActive(link.path);
-            return (
-              <Link
-                key={link.path}
-                to={link.path}
-                onClick={(e) => handleNavClick(link.path, e)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white rounded-md px-1.5 ${
-                  active
-                    ? 'text-[#4A3540] dark:text-white font-semibold'
-                    : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
-                }`}
-              >
-                {link.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-1 left-1.5 right-1.5 h-[2.5px] bg-[#D9BFCC] dark:bg-white rounded-full transition-all"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right side: Theme Toggle and Mobile Menu Button */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Animated Theme Toggle */}
-          <ThemeToggle />
-
-          {/* Mobile Menu Toggle - Touch friendly */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center p-2 text-[#6B5261] dark:text-neutral-300 hover:text-[#4A3540] dark:hover:text-white bg-[#F1E7E6] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#242424] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9BFCC] dark:focus-visible:ring-white cursor-pointer"
-            aria-expanded={mobileMenuOpen}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown Menu */}
-      {mobileMenuOpen && (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className="md:hidden border-b border-[#E4D0D9] dark:border-[#222222] bg-[#FFFCFA] dark:bg-[#121212] px-4 pt-3 pb-6 animate-in slide-in-from-top-1 duration-150 shadow-lg shadow-[#4A3540]/5"
-          role="dialog"
-          aria-label="Mobile Navigation"
+          className={`h-16 flex items-center justify-between gap-6 transition-colors ${
+            scrolled ? '' : 'border-b border-[#4B3021]/22'
+          }`}
         >
-          <nav className="flex flex-col space-y-1 font-heading dark:font-sans">
-            {navLinks.map((link) => {
+          {/* Zone 1: Wordmark */}
+          <Link
+            to="/"
+            onClick={handleLogoClick}
+            className="font-display text-lg sm:text-xl text-[#3A2316] hover:text-[#762F32] transition-colors whitespace-nowrap shrink-0"
+          >
+            Kosiso’s Archive
+          </Link>
+
+          {/* Zone 2: Clean Editorial Nav Links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-7 lg:gap-9 text-[15px] font-editorial"
+          >
+            {primaryNavLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  onClick={(e) => {
-                    handleNavClick(link.path, e);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`px-4 py-3 text-sm sm:text-base min-h-[44px] rounded-md transition-colors flex items-center justify-between ${
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-white font-semibold border border-[#E4D0D9] dark:border-transparent'
-                      : 'text-[#85697A] dark:text-neutral-400 hover:bg-[#F8F2EF] dark:hover:bg-[#1C1C1C] hover:text-[#4A3540] dark:hover:text-white'
+                      ? 'text-[#762F32] font-semibold'
+                      : 'text-[#5A3D2B] hover:text-[#3A2316]'
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#762F32]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Archive Volume Reference + Mobile Toggle */}
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline-block font-archive text-[11px] tracking-[0.14em] uppercase text-[#76573C] select-none whitespace-nowrap">
+              Vol. 01
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center border border-[#4B3021]/30 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] transition-colors cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="md:hidden bg-[#EFE2C8] border-b border-[#4B3021]/30 px-4 pt-3 pb-6 shadow-md"
+          role="dialog"
+          aria-label="Mobile Navigation"
+        >
+          <nav className="flex flex-col divide-y divide-[#4B3021]/14">
+            {[...primaryNavLinks, ...mobileExtraLinks].map((link) => {
+              const active = isActive(link.path);
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-3 min-h-[44px] flex items-center justify-between font-editorial text-base transition-colors ${
+                    active ? 'text-[#762F32] font-semibold' : 'text-[#4B3021] hover:text-[#762F32]'
                   }`}
                 >
                   <span>{link.label}</span>
                   {active && (
-                    <span className="w-2 h-2 rounded-full bg-[#D9BFCC] dark:bg-white" />
+                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#762F32]">
+                      Viewing
+                    </span>
                   )}
                 </Link>
               );

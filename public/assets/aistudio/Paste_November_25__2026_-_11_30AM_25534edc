@@ -1,0 +1,881 @@
+# COMPLETE PORTFOLIO REDESIGN — KOSISO'S ARCHIVE
+
+I want you to completely redesign the visual experience of my existing portfolio website:
+
+https://kosiso.site
+
+This is a visual and structural redesign of the existing portfolio, not a request to create a new generic portfolio template.
+
+The new identity should be a distinctive, tactile, vintage editorial archive. Think of old botanical publications, Victorian printed books, archival documents, antique library catalogues, letterpress printing, old financial records and beautifully preserved stationery.
+
+I want the website to feel like something printed and collected, rather than a modern website with a beige background.
+
+The visual identity must extend throughout the entire website: typography, background texture, navigation, project containers, buttons, section headings, illustrations, image treatments, metadata, individual case studies and footer.
+
+I want personality, visual richness and authenticity, but I also want a considerably lighter and less bulky layout than my current portfolio.
+
+**Do not start coding immediately. First inspect the existing website, understand its architecture and content, and then implement the redesign within the existing project.**
+
+---
+
+# 1. THE CREATIVE DIRECTION
+
+## Overall concept: Kosiso's Archive
+
+The portfolio should feel like a personal collection of work, ideas, experiments and products.
+
+Visual references:
+
+- Nineteenth-century botanical books.
+- Victorian and Edwardian editorial publications.
+- Antique library catalogues.
+- Old printed financial records and investigation files.
+- Letterpress stationery.
+- Engraved botanical illustrations.
+- Aged book covers and archival paper.
+- Old newspaper and magazine layouts.
+- Vintage photographic plates.
+
+The result should feel literary, thoughtful, slightly nostalgic and distinctive.
+
+It must not look like:
+- A generic minimalist portfolio.
+- A contemporary luxury brand website.
+- A wedding invitation.
+- A vintage stationery shop.
+- A scrapbook filled with random decorative elements.
+- An AI-generated antique website with excessive fake stains and ornaments.
+
+The goal is authenticity, restraint and character.
+
+Use the visual references I have supplied, if available in your working environment, as art direction. Do not reproduce a mockup pixel for pixel. Develop a complete, coherent design system from it.
+
+# 2. THE PAPER TEXTURE IS ESSENTIAL
+
+The website must have a tactile paper-like appearance.
+
+I do not want a flat beige background with a simple CSS colour.
+
+Create a convincing paper surface using layered visual treatments:
+
+- Fine irregular paper grain.
+- Subtle natural paper fibres.
+- Very gentle colour variation.
+- Slight imperfections and natural tonal differences.
+- Delicate ageing.
+- Fine printed texture.
+- Occasional subtle creases or worn details where appropriate.
+
+The main page should resemble warm, aged ivory paper.
+
+Use secondary paper tones to distinguish selected content surfaces without making every section look like a separate card.
+
+The paper texture must remain visible across the website, including large empty areas, but must not interfere with text legibility.
+
+### Technical implementation
+
+Use lightweight, repeatable textures or carefully layered CSS/SVG noise where appropriate.
+
+You may use properly sourced or generated high-quality paper texture assets.
+
+Do not use:
+- Huge background photographs as the primary texture.
+- Strong repeating patterns that are visibly tiled.
+- Heavy filters that make text difficult to read.
+- Excessive coffee stains.
+- Random dirt marks.
+- Overly distressed effects that make the website look damaged.
+
+The final result should resemble high-quality aged paper, not dirty paper.
+
+# 3. COLOUR SYSTEM
+
+Use one permanent colour palette throughout the website.
+
+There must be no light/dark theme toggle and no alternate black-and-white theme.
+
+Suggested palette:
+
+- Main background: warm aged ivory, approximately #F0E4CB.
+- Secondary paper: muted parchment, approximately #D9C5A4.
+- Primary ink: deep walnut brown, approximately #4B3021.
+- Secondary ink: antique brown, approximately #76573C.
+- Accent: deep oxblood or burgundy, approximately #762F32.
+- Supporting accent: muted olive, approximately #626044.
+- Light text on dark surfaces: warm ivory.
+
+These are starting points. Adjust them to achieve a convincing printed-paper palette.
+
+Use the burgundy sparingly for emphasis, selected links, stamps and important status labels.
+
+Avoid pure black and stark white as dominant colours.
+
+# 4. TYPOGRAPHY — A MAJOR PART OF THE IDENTITY
+
+Typography is one of the most important aspects of this redesign.
+
+I do not want the generic modern serif typography used in the earlier visualizations.
+
+The typography should feel as though it belongs to an old printed publication, with distinctive letterforms, expressive italics, traditional serif details and the character of mechanically printed text.
+
+I have explored the following fonts:
+
+- Special Elite — Google Fonts.
+- Young Serif — Google Fonts.
+- New Spirit — Adobe Fonts.
+- Naatak Latin — Adobe Fonts.
+- Sacramento Pro — Adobe Fonts.
+- Westbury Press — found on another website.
+  
+I want you to explore these choices and use them purposefully.
+
+## Recommended typography system
+
+### Young Serif — display typography
+
+Use Young Serif for:
+- Major hero headlines.
+- Project titles.
+- Large section headings.
+- Important editorial statements.
+
+It should give the website a distinctive, weighty, old-publication character.
+
+### Special Elite — archival and printed details
+
+This is particularly important to me. I like the character of Special Elite.
+
+Use it for:
+- Project classifications.
+- Dates.
+- Document references.
+- Small metadata.
+- Archive numbers.
+- Status labels.
+- Section annotations.
+- Selected technical information.
+- Small printed captions.
+
+Its typewriter-like appearance should create the feeling of archival records and mechanically printed documents.
+
+Do not use it for every paragraph or large blocks of text. Preserve readability.
+
+### New Spirit — literary editorial typography
+
+Explore New Spirit as the main reading and supporting editorial typeface.
+
+Use it for:
+- Body copy.
+- Longer project descriptions.
+- Editorial introductions.
+- Explanatory text.
+- Italic emphasis.
+- Pull quotes.
+
+Test its different weights and italic styles.
+
+### Sacramento Pro — handwritten accent
+
+Use this sparingly.
+
+It may appear as:
+- A handwritten note.
+- A personal signature.
+- A short editorial annotation.
+- An occasional handwritten accent.
+
+Do not use it for navigation, headings or body copy.
+
+### Naatak Latin — optional decorative type
+
+Explore this as an optional decorative face for selected graphic treatments, labels or special project artwork.
+
+Do not introduce it everywhere. Its role should be limited and deliberate.
+
+### Westbury Press
+
+I would also like Westbury Press evaluated as a possible display or decorative font.
+
+Inspect its actual font specimen, availability and licensing requirements before using it. Do not assume it is freely available or load it from an unauthorised source.
+
+## Typography hierarchy
+
+Establish a consistent hierarchy across the entire website:
+
+1. Large expressive serif display headings.
+2. Distinctive serif project titles.
+3. Readable editorial body typography.
+4. Typewriter-style archival metadata.
+5. Occasional handwritten accents.
+
+Use different font sizes, weights, italics and letter spacing to create personality.
+
+Do not make every heading oversized.
+
+Do not use Special Elite as the default body font.
+
+Do not introduce generic geometric sans-serif typography unless absolutely necessary for a specific technical or accessibility purpose.
+
+### Font loading
+
+Use legitimate font sources.
+
+For Google Fonts, load the appropriate font files through the official Google Fonts service or a properly configured local setup.
+
+For Adobe Fonts, use a valid Adobe Fonts Web Project and the required activation/configuration.
+
+If a font is unavailable, use an appropriate fallback. Do not silently replace the selected typography with a generic modern serif.
+
+# 5. THE WEBSITE SHOULD BE LESS BULKY
+
+This is a central requirement.
+
+My current portfolio feels bulky. I want the redesign to be more compact, editorial and deliberate.
+
+Avoid:
+- Oversized stacked sections.
+- Large rounded cards.
+- Excessively tall content blocks.
+- Repeated decorative panels.
+- Thick borders around everything.
+- Large empty spaces that serve no purpose.
+- Unnecessary background sections.
+- Repeated calls to action.
+- Excessive ornamental decoration.
+
+Use:
+- Fine printed divider lines.
+- More compact content groupings.
+- Editorial layouts.
+- Asymmetrical compositions where appropriate.
+- Carefully controlled whitespace.
+- Small metadata.
+- Compact project entries.
+- Clear typographic hierarchy.
+
+The website should still breathe. Compact does not mean cramped.
+
+Let typography, texture, composition and carefully selected imagery provide the visual interest.
+
+# 6. NAVIGATION AND HEADER
+
+Create a restrained vintage editorial header.
+
+It should include:
+
+- A distinctive wordmark: Kosiso's Archive.
+- Home.
+- Projects.
+- About.
+- Experience or Journal, if appropriate to the existing site.
+- Contact.
+
+Use fine horizontal rules and subtle printed details.
+
+The navigation should be simple, legible and unobtrusive.
+
+Avoid large pill-shaped navigation buttons.
+
+The header may include a small volume or archive reference as a decorative detail, but do not overdo it.
+
+Ensure the mobile navigation remains functional and visually consistent.
+
+# 7. HOMEPAGE
+
+The homepage should be relatively lightweight.
+
+It should introduce me, communicate what I do and lead visitors into my work.
+
+Do not attempt to put my entire professional history and every project detail on the homepage.
+
+## Hero section
+
+Use an editorial split composition.
+
+One side should contain:
+
+- My name or portfolio identity.
+- A strong introductory headline.
+- A concise description of my work.
+- A clear link to selected projects.
+- A secondary contact link where appropriate.
+
+The other side should feature a beautiful botanical engraving or archival photographic illustration.
+
+Possible headline direction:
+
+"Building useful things for the web."
+
+This is an example, not mandatory final copy. Review the existing portfolio content and retain accurate personal information.
+
+The hero should be visually distinctive without taking up an excessive amount of vertical space.
+
+Use expressive typography, a carefully positioned botanical illustration and a fine ornamental divider.
+
+## Selected projects
+
+This should be one of the main homepage sections.
+
+I do not want three enormous cards occupying the entire page.
+
+Instead, create a compact collection of archival project containers or document-like project entries.
+
+Each project container should have:
+
+- Project number.
+- Project name.
+- Short description.
+- Project category.
+- My role.
+- Current status.
+- A relevant visual or illustration.
+- A clear link to the complete case study.
+
+The project containers should look like old printed documents, catalogue entries, folders, cards or dossiers.
+
+Do not use generic white cards with rounded corners.
+
+Keep them compact, but make them visually interesting.
+
+## About preview
+
+Include a concise introduction about my work and professional interests.
+
+Use the existing portfolio content as the source of truth.
+
+Do not invent qualifications, employment history or personal achievements.
+
+Link to a more detailed About page or section.
+
+## Experience preview
+
+Include a compact professional timeline or archival employment record.
+
+Use the existing verified experience and role descriptions.
+
+Do not repeat the full CV on the homepage.
+
+## Footer
+
+The footer must have a distinctive full-width vintage floral image. See the dedicated footer requirements below.
+
+---
+
+# 8. PROJECT CONTAINERS — EACH PROJECT NEEDS ITS OWN IDENTITY
+
+This is one of the most important parts of the redesign.
+
+I want the project cards to look like old-style physical project containers, archival records, documents or printed folders.
+
+However, each project should have a visual treatment that reflects what the project actually is.
+
+They should not all be identical cards with different colours.
+
+They should share the same overall portfolio design language while having their own visual identities.
+
+## AcadHub — Academic catalogue
+
+AcadHub is an academic learning platform.
+
+Its project container should draw inspiration from:
+
+- Old university library catalogues.
+- Academic journals.
+- Course index cards.
+- Library book labels.
+- Old academic publications.
+- Bookplate illustrations.
+- Printed study materials.
+
+Possible visual elements:
+
+- Course catalogue numbering.
+- Small library-style classification labels.
+- Book or academic illustrations.
+- Fine index lines.
+- Printed catalogue metadata.
+- Subtle library stamp details.
+
+The visual treatment should communicate learning, academic resources, student collaboration and structured knowledge.
+
+Do not make it look like a generic school website.
+
+## Threadline — Financial investigation dossier
+
+Threadline is an actively developing B2B financial crime investigation and intelligence platform for Nigerian commercial banks.
+
+My role is Product Manager & Business Analyst.
+
+It is being developed by Team Dark Matrix, comprising six developers and one Product Manager.
+
+Its container should resemble:
+
+- An old financial investigation dossier.
+- A confidential case file.
+- An archival financial record.
+- A document folder containing transaction evidence.
+
+Possible visual elements:
+
+- Case reference numbers.
+- Dossier-style labels.
+- Account relationship diagrams.
+- Fine transaction-flow illustrations.
+- Investigation annotations.
+- Evidence index markings.
+- Restrained oxblood stamps.
+- Small technical metadata.
+
+Use the financial investigation theme without making Threadline look like a police procedural or crime-fiction project.
+
+Its product positioning remains a B2B investigation platform that complements existing bank systems.
+
+Display an unmistakable "IN DEVELOPMENT" status.
+
+The project page must distinguish current development from proposed and future capabilities.
+
+## SkillSift — Talent directory / career publication
+
+Use the actual project context and content already available in the portfolio.
+
+Its visual container should draw inspiration from:
+
+- Old talent directories.
+- Printed professional registries.
+- Editorial recruitment publications.
+- Classified directories.
+- Professional index cards.
+
+Possible elements:
+
+- Numbered talent profiles.
+- Editorial profile layouts.
+- Skill classification labels.
+- Printed directory-style metadata.
+- Small book or document illustrations.
+
+The design should communicate talent discovery and matching without looking like an old newspaper advertisement.
+
+## Other projects
+
+Inspect the existing portfolio and retain all relevant existing projects.
+
+Do not remove projects simply because they are not named in this prompt.
+
+For every additional project, create a visual treatment based on the actual subject matter.
+
+Examples:
+- An e-commerce product could use an old merchant catalogue treatment.
+- A data product could use a scientific research record.
+- A software tool could use a technical manual or engineering notebook.
+
+Do not force a project into an irrelevant vintage metaphor.
+
+Every project should have:
+- Its own identity.
+- A shared visual system.
+- Accurate project information.
+- A clear link to its detailed case study.
+
+---
+
+# 9. INDIVIDUAL PROJECT CASE STUDY PAGES
+
+The homepage should remain relatively compact.
+
+The individual project pages can be more detailed and visually expressive.
+
+Use a consistent editorial case-study structure, but adapt the visual treatment to each project's subject.
+
+Each page should include:
+
+- Project title and short description.
+- Project category.
+- My role.
+- Team context where applicable.
+- Project status.
+- Problem and opportunity.
+- Product or project overview.
+- My contribution.
+- Product decisions and trade-offs.
+- Research and validation.
+- Technical considerations where relevant.
+- Outcomes and evidence.
+- Supporting images, diagrams and project artifacts.
+- Links to relevant external work, where available.
+
+Use clear section hierarchy and readable long-form typography.
+
+Use fine divider lines, numbered sections, small archival labels and occasional decorative illustrations.
+
+Avoid turning every section into a separate bordered card.
+
+### AcadHub
+
+Present AcadHub as a product I independently conceived, defined and am building end-to-end.
+
+My role is Founder, Product Manager & Full-Stack Developer.
+
+Use the actual AcadHub product decisions and technical context already established in the existing project materials.
+
+Clearly distinguish planned functionality from implemented and tested functionality.
+
+### Threadline
+
+Threadline is actively being developed.
+
+My role is Product Manager & Business Analyst.
+
+The product is being built with six developers and one Product Manager.
+
+Its case study should communicate the product strategy, problem discovery, investigation workflows, requirements, synthetic data approach, enterprise considerations, commercial thinking and ongoing development.
+
+Integrate the existing Threadline pitch deck as a supporting artifact if the actual PDF is available.
+
+Do not imply that Zenith Bank is a signed customer or confirmed pilot partner.
+
+Do not present proposed capabilities as completed.
+
+Do not claim that Threadline autonomously blocks transactions or freezes accounts.
+
+### SkillSift
+
+Use the existing verified project content, role, product scope and achievements.
+
+Do not invent metrics or features.
+
+---
+
+# 10. BOTANICAL ILLUSTRATIONS AND VISUAL ASSETS
+
+Botanical imagery is an important part of the visual identity.
+
+I particularly like vintage floral illustrations and engravings.
+
+Use authentic-looking visual references inspired by:
+
+- Nineteenth-century botanical engravings.
+- Antique botanical encyclopaedias.
+- Historical floral plates.
+- Victorian natural-history publications.
+- Old photographic botanical studies.
+
+The illustrations should look like traditional etched, engraved or printed artwork.
+
+Use:
+- Fine cross-hatching.
+- Natural botanical detail.
+- Irregular ink density.
+- Aged print tones.
+- Restrained sepia and brown ink.
+
+Avoid:
+- Glossy 3D flowers.
+- Fantasy flowers.
+- Unrealistic botanical arrangements.
+- Overly perfect AI-looking illustrations.
+- Bright modern gradients.
+- Random floral clip art.
+
+Use illustrations strategically, especially in the hero, selected project treatments and section transitions.
+
+Do not put decorative flowers beside every heading.
+
+The imagery should feel like part of an old publication.
+
+---
+
+# 11. FOOTER — FULL-WIDTH VINTAGE FLORAL IMAGE
+
+The footer should be one of the most memorable parts of the website.
+
+I want a full-width vintage floral image, preferably a realistic archival botanical photograph or a historically styled floral print.
+
+The image should span the full width of the footer.
+
+Visual direction:
+- Dark sepia.
+- Deep walnut brown.
+- Muted olive.
+- Aged botanical photography or archival floral artwork.
+- Natural film grain.
+- Slightly faded printed quality.
+- Realistic shadows and tonal variation.
+- A beautifully composed floral arrangement.
+
+I want it to feel like a photograph or preserved botanical print from an old archive, not a newly generated fantasy flower image.
+
+The floral imagery should be rich enough to create a strong visual finish.
+
+Place the contact information over the image using warm ivory or muted parchment text.
+
+Include:
+- Email.
+- LinkedIn.
+- GitHub.
+- Other existing verified professional links.
+
+Add a subtle printed divider and an appropriate copyright or archive detail.
+
+The footer should feel like the final page of a beautifully printed book.
+
+Do not use an ordinary flat brown footer with a tiny flower icon.
+
+The full-width image is important.
+
+Ensure the text remains readable over the photograph with careful contrast and restrained overlays.
+
+---
+
+# 12. BUTTONS, LINKS AND INTERACTIVE ELEMENTS
+
+All interactive elements should fit the vintage editorial language.
+
+Buttons should feel like printed labels, framed links or understated document controls.
+
+Use:
+- Underlined text links.
+- Fine border outlines.
+- Small arrows.
+- Subtle hover states.
+- Restrained ink-colour changes.
+- Small ornamental details where appropriate.
+
+Avoid:
+- Large modern pill buttons.
+- Glassmorphism.
+- Neon effects.
+- Excessive animation.
+- Large gradient buttons.
+
+Interactions should feel deliberate.
+
+For hover states, use subtle effects such as:
+- Slight ink darkening.
+- A fine underline appearing.
+- A small shift in an arrow.
+- A restrained paper-layer effect.
+
+Respect reduced-motion preferences.
+
+All links and buttons must work.
+
+---
+
+# 13. TEXTURE, LAYERS AND PRINTED DETAILS
+
+Add depth through carefully layered visual treatments.
+
+Possible details include:
+
+- Fine ink rules.
+- Small registration marks.
+- Slightly imperfect printed borders.
+- Paper edges.
+- Archival stamps.
+- Numbered references.
+- Small ornamental dividers.
+- Engraved illustrations.
+- Vintage image frames.
+- Typewriter annotations.
+- Subtle handwritten notes.
+
+Use these elements selectively.
+
+The design must not become crowded.
+
+Do not place decorative borders around every element.
+
+Do not make every content section look like a physical piece of paper.
+
+The overall page should feel like one continuous printed publication, with selected content treated as separate archival documents.
+
+---
+
+# 14. LAYOUT AND RESPONSIVE BEHAVIOUR
+
+The desktop experience should feel like an editorial publication.
+
+Use:
+- Controlled content widths.
+- Asymmetrical layouts where appropriate.
+- Editorial split compositions.
+- Fine horizontal rules.
+- Compact project entries.
+- Generous but purposeful whitespace.
+
+The mobile experience should preserve the same identity.
+
+On mobile:
+- Keep the paper texture.
+- Preserve the typography hierarchy.
+- Stack project containers elegantly.
+- Keep navigation functional.
+- Avoid horizontal overflow.
+- Make body text comfortably readable.
+- Keep decorative imagery from overwhelming content.
+- Ensure the footer image still looks intentional.
+
+Do not simply shrink the desktop layout.
+
+Redesign the composition for smaller screens.
+
+---
+
+# 15. ACCESSIBILITY AND PERFORMANCE
+
+The visual identity must not compromise usability.
+
+Ensure:
+- Readable body text.
+- Appropriate contrast.
+- Semantic HTML.
+- Accessible navigation.
+- Keyboard accessibility.
+- Visible focus states.
+- Descriptive image alt text.
+- Responsive typography.
+- Reduced-motion support.
+
+Optimise all images and textures.
+
+Use responsive image formats and appropriate image sizes.
+
+Avoid unnecessary large assets and excessive animation.
+
+The site should load quickly despite the textured visual design.
+
+---
+
+# 16. CONTENT AND ACCURACY
+
+The existing website is the source of truth for current portfolio content.
+
+Inspect its pages, project details, links, role descriptions and existing assets before making changes.
+
+Preserve accurate information.
+
+Do not:
+- Invent project achievements.
+- Invent customer relationships.
+- Fabricate performance numbers.
+- Change my role titles.
+- Remove important projects.
+- Replace meaningful project descriptions with generic marketing copy.
+- Invent professional experience.
+- Invent external links.
+- Present planned features as completed.
+
+Improve layout and presentation without distorting the underlying content.
+
+The writing should feel natural, confident and specific.
+
+Avoid generic AI-style phrases, exaggerated marketing language and unnecessary filler.
+
+---
+
+# 17. DESIGN CONSISTENCY
+
+Create a reusable design system for the entire website.
+
+Define:
+- Colour tokens.
+- Typography tokens.
+- Spacing scale.
+- Border styles.
+- Paper texture treatments.
+- Image frame styles.
+- Archival label styles.
+- Button styles.
+- Project container variants.
+- Section divider styles.
+- Responsive rules.
+
+Use reusable components where appropriate.
+
+The project containers can have different visual treatments, but they must clearly belong to the same portfolio.
+
+The individual case studies should share a common structure without looking identical.
+
+No theme toggle.
+
+No black-and-white alternative.
+
+No unrelated visual style appearing on different pages.
+
+---
+
+# 18. IMPLEMENTATION REQUIREMENTS
+
+Before editing:
+
+1. Inspect the existing codebase.
+2. Identify the current framework and component structure.
+3. Inspect the existing homepage and project pages.
+4. Identify the current typography and styling setup.
+5. Locate existing images, project assets and content.
+6. Identify existing routing and navigation.
+7. Identify components that can be reused or adapted.
+
+Then implement the redesign directly in the existing project.
+
+Do not rebuild the website from scratch unless there is a genuine technical reason.
+
+Do not remove working functionality to achieve the new visual style.
+
+Do not replace the existing portfolio with a static image or mockup.
+
+The result must be a real, responsive and functional website.
+
+If a particular font or image asset is unavailable, explain exactly what is needed rather than silently substituting a different visual style.
+
+---
+
+# 19. FINAL QUALITY CHECK
+
+After implementation, review the complete website.
+
+Check:
+
+- Does the website genuinely look and feel like aged printed paper?
+- Is the texture visible without being distracting?
+- Does the typography have character?
+- Does Special Elite contribute to the archival identity?
+- Are the headings distinctive rather than generic modern serif?
+- Does the homepage feel less bulky?
+- Are project containers visually tailored to each project?
+- Does AcadHub feel academic?
+- Does Threadline feel like a financial investigation dossier?
+- Does SkillSift feel like a talent directory?
+- Does the footer contain the full-width vintage floral image?
+- Does the floral imagery look realistic and historically inspired?
+- Are the individual project pages coherent?
+- Does the mobile layout work?
+- Are all existing projects and links preserved?
+- Are all factual claims accurate?
+- Does the site load efficiently?
+
+Fix any problems you discover.
+
+At the end, provide a concise implementation summary covering:
+1. Pages redesigned.
+2. Components created or modified.
+3. Fonts used and how they were loaded.
+4. Texture and image assets added.
+5. Project-specific container treatments.
+6. Any assets or font activation still required.
+7. Any existing functionality that could not be preserved.
+
+## THE FINAL CREATIVE STANDARD
+
+The finished website should feel like a beautifully designed personal archive from another era, brought into the modern web.
+
+I want someone to remember the visual identity after visiting.
+
+The paper should feel tactile. The typography should have personality. The illustrations should feel historically printed. The projects should look like carefully preserved records of real work.
+
+But the website should remain light, readable, easy to navigate and technically modern.
+
+**Vintage in material, typography and visual language. Modern in usability, performance and implementation.**
+
+Do not settle for a generic beige portfolio with serif fonts. Build a complete, distinctive visual identity.

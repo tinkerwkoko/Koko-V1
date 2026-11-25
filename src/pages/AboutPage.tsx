@@ -1,161 +1,166 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Compass,
-  FileCheck2,
-  Terminal,
-  Briefcase,
-  Building2,
-  ChevronRight,
-  ExternalLink,
-  FileText,
-  ArrowUpRight
-} from 'lucide-react';
+import { ExternalLink, FileText, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { trajectoryMilestones } from '../data/trajectory';
 import { experienceData } from '../data/experience';
 import { PullUpSection } from '../components/PullUpSection';
 import { RESUME_URL } from '../data/links';
 
+const disciplinaryPillars = [
+  {
+    code: 'I.',
+    title: 'Technical Product Management',
+    body: 'I define MVP scope, author comprehensive PRD/FRD/TRD documentation, break requirements into screen-specific tickets with Gherkin acceptance criteria, and coordinate cross-functional squads through design reviews, staging QA, and releases.'
+  },
+  {
+    code: 'II.',
+    title: 'Business Analysis & Operations',
+    body: 'I examine how operational systems run, uncover root causes of data inaccuracy, map As-Is/To-Be BPMN workflows, author audit-ready BRDs and SOPs, establish RACI governance, and design inventory and reconciliation controls.'
+  },
+  {
+    code: 'III.',
+    title: 'Software Engineering & Systems',
+    body: 'I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes. I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications. I work with AI tools, structured JSON prompt architectures, and autonomous coding agents to support technical and data-related workflows.'
+  },
+  {
+    code: 'IV.',
+    title: 'AI & Data Workflows',
+    body: 'My data work includes extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets, alongside data analysis, exploratory analysis, and investigating patterns in datasets.'
+  }
+];
+
 export const AboutPage: React.FC = () => {
   return (
-    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
-      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+    <div className="py-10 md:py-16 text-[#4B3021]">
+      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* SECTION A: INTRODUCTION */}
-        <PullUpSection duration={750} distance={36}>
-          <section className="space-y-6 border-b border-[#E4D0D9] dark:border-[#1C1C1C] pb-12">
-            <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-              PHILOSOPHY & PERSPECTIVE
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
-              How I think about problems.
-            </h1>
-            <div className="space-y-4 text-base sm:text-lg font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed max-w-4xl">
-              <p>
-                I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
-              </p>
-              <p>
-                My work often sits directly between business needs, product design, and engineering implementation. I am comfortable working through how a product should behave, documenting its requirements, defining system and workflow constraints, breaking work into engineering tasks, reviewing implementations against specifications, and coordinating the resolution of gaps.
-              </p>
-              <p>
-                With a Computer Science academic background and hands-on experience building software tools, I draw upon Python, SQL, and engineering principles to understand technical constraints without claiming to personally implement systems that were built by engineering teams. I move between these perspectives: understanding the business need, defining what must change, and translating the solution into clear, executable engineering direction.
-              </p>
+        <PullUpSection duration={650} distance={24}>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-[rgba(75,48,33,0.22)]">
+            <div className="lg:col-span-8 space-y-5">
+              <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#762F32]">
+                Philosophy &amp; Perspective · Archival Note
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
+                How I think about problems.
+              </h1>
+              <div className="space-y-4 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
+                <p>
+                  I am a Technical Product Manager and Business Analyst with hands-on experience in product definition, technical specifications, workflow design, engineering coordination, and quality assurance.
+                </p>
+                <p>
+                  My work often sits directly between business needs, product design, and engineering implementation. I am comfortable working through how a product should behave, documenting its requirements, defining system and workflow constraints, breaking work into engineering tasks, reviewing implementations against specifications, and coordinating the resolution of gaps.
+                </p>
+                <p>
+                  With a Computer Science academic background and hands-on experience building software tools, I draw upon Python, SQL, and engineering principles to understand technical constraints without claiming to personally implement systems that were built by engineering teams. I move between these perspectives: understanding the business need, defining what must change, and translating the solution into clear, executable engineering direction.
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-letterpress"
+                  title="View / Download official CV on Google Drive"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>View Full CV / Resume</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <Link
+                  to="/experience"
+                  className="btn-outline-ink"
+                >
+                  <span>Explore Track Record</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white bg-white dark:bg-[#141416] border border-[#E5E0DB] dark:border-[#262628] hover:bg-neutral-50 dark:hover:bg-[#1E1E22] rounded-lg transition-all shadow-xs cursor-pointer group"
-                title="View / Download official CV on Google Drive"
-              >
-                <FileText className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
-                <span>View Full CV / Resume (Drive)</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
-              </a>
-
-              <Link
-                to="/experience"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-neutral-700 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white transition-colors"
-              >
-                <span>Explore Track Record</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
+            {/* Archival Portrait Plate */}
+            <aside className="lg:col-span-4">
+              <div className="paper-catalogue p-3 max-w-[280px] lg:max-w-none mx-auto">
+                <div className="aspect-[4/5] overflow-hidden border border-[rgba(75,48,33,0.22)] bg-[#E3D2B2]">
+                  <img
+                    src="/kosi-portrait.png"
+                    alt="Kosisochukwu Amamchukwu"
+                    className="w-full h-full object-cover object-top vintage-plate"
+                  />
+                </div>
+                <div className="pt-2.5 px-1 flex items-center justify-between font-archive text-[10px] tracking-[0.08em] uppercase text-[#6E5037]">
+                  <span>K. Amamchukwu</span>
+                  <span>Lagos · LASU CS</span>
+                </div>
+              </div>
+            </aside>
           </section>
         </PullUpSection>
 
-        {/* SECTION B: WHAT I BRING */}
-        <section className="space-y-8">
-          <PullUpSection duration={700} distance={28}>
-            <div>
-              <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-                DISCIPLINARY PILLARS
+        {/* SECTION B: WHAT I BRING — Light 2x2 Ruled Ledger */}
+        <section className="space-y-6">
+          <PullUpSection duration={600} distance={20}>
+            <div className="space-y-1">
+              <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#6E5037]">
+                Disciplinary Pillars
               </div>
-              <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
                 What I bring
               </h2>
             </div>
           </PullUpSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <PullUpSection delay={0} duration={750} distance={40} className="h-full">
-              <div className="h-full p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-3 hover:border-[#D9BFCC] dark:hover:border-[#2C2C2C] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 rounded-xl dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center bg-[#EADCE4] text-[#4A3540] dark:text-white mb-2">
-                  <Compass className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 pt-2 border-t border-[rgba(75,48,33,0.22)]">
+            {disciplinaryPillars.map((pillar, idx) => (
+              <PullUpSection key={pillar.code} delay={idx * 60} duration={650} distance={20}>
+                <div className="pt-4 space-y-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-archive text-xs text-[#762F32] tracking-wider">
+                      {pillar.code}
+                    </span>
+                    <h3 className="font-display text-lg text-[#362015]">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed pl-6 border-l border-[rgba(75,48,33,0.2)]">
+                    {pillar.body}
+                  </p>
                 </div>
-                <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                  Technical Product Management
-                </h3>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-                  I define MVP scope, author comprehensive PRD/FRD/TRD documentation, break requirements into screen-specific tickets with Gherkin acceptance criteria, and coordinate cross-functional squads through design reviews, staging QA, and releases.
-                </p>
-              </div>
-            </PullUpSection>
-
-            <PullUpSection delay={80} duration={750} distance={40} className="h-full">
-              <div className="h-full p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-3 hover:border-[#D9BFCC] dark:hover:border-[#2C2C2C] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 rounded-xl dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center bg-[#F6DDD3] text-[#5A3528] dark:text-white mb-2">
-                  <FileCheck2 className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                  Business Analysis & Operations
-                </h3>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-                  I examine how operational systems run, uncover root causes of data inaccuracy, map As-Is/To-Be BPMN workflows, author audit-ready BRDs and SOPs, establish RACI governance, and design inventory and reconciliation controls.
-                </p>
-              </div>
-            </PullUpSection>
-
-            <PullUpSection delay={160} duration={750} distance={40} className="h-full">
-              <div className="h-full p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-3 hover:border-[#D9BFCC] dark:hover:border-[#2C2C2C] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 rounded-xl dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center bg-[#DFEAF7] text-[#264364] dark:text-white mb-2">
-                  <Terminal className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                  Software Engineering & Systems
-                </h3>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-                  I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes. I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications. I work with AI tools, structured JSON prompt architectures, and autonomous coding agents to support technical and data-related workflows.
-                </p>
-              </div>
-            </PullUpSection>
-
-            <PullUpSection delay={240} duration={750} distance={40} className="h-full">
-              <div className="h-full p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-3 hover:border-[#D9BFCC] dark:hover:border-[#2C2C2C] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 rounded-xl dark:rounded-none dark:w-auto dark:h-auto dark:bg-transparent dark:border-0 dark:mb-2 flex items-center justify-center bg-[#D7EBE3] text-[#204B3B] dark:text-white mb-2">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
-                  AI & Data Workflows
-                </h3>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-                  My data work includes extracting, cleaning, reconciling, and structuring inconsistent records using Python, SQL, and spreadsheets, alongside data analysis, exploratory analysis, and investigating patterns in datasets.
-                </p>
-              </div>
-            </PullUpSection>
+              </PullUpSection>
+            ))}
           </div>
         </section>
 
-        {/* SECTION C: EXPERIENCE */}
-        <section className="space-y-8">
-          <PullUpSection duration={700} distance={28}>
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
-                Experience
-              </h2>
+        {/* SECTION C: EXPERIENCE REGISTER */}
+        <section className="space-y-6 pt-2">
+          <PullUpSection duration={600} distance={20}>
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[rgba(75,48,33,0.22)] pb-3">
+              <div>
+                <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#6E5037]">
+                  Record of Practice
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+                  Experience
+                </h2>
+              </div>
+              <Link
+                to="/experience"
+                className="font-archive text-xs text-[#4B3021] archive-link inline-flex items-center gap-1"
+              >
+                <span>Open interactive ledger</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </PullUpSection>
 
-          <div className="space-y-6">
+          <div className="divide-y divide-[rgba(75,48,33,0.2)]">
             {experienceData.map((exp, idx) => (
-              <PullUpSection key={exp.company} delay={idx * 80} duration={750} distance={32}>
-                <article className="p-6 sm:p-7 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-4 hover:border-[#D9BFCC] dark:hover:border-[#2C2C2C] shadow-[0_8px_30px_rgba(74,53,64,0.05)] hover:shadow-[0_14px_34px_rgba(74,53,64,0.09)] dark:shadow-none transition-all">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[#EBDCE3] dark:border-[#1C1C1C] pb-4">
+              <PullUpSection key={exp.company} delay={idx * 50} duration={650} distance={22}>
+                <article className="py-7 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <Building2 className="w-4 h-4 text-[#85697A] dark:text-neutral-400" />
-                        <h3 className="text-lg sm:text-xl font-heading dark:font-sans font-bold text-[#4A3540] dark:text-white tracking-tight">
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
+                        <h3 className="font-display text-xl text-[#362015]">
                           {exp.company}
                         </h3>
                         {exp.website && (
@@ -163,36 +168,36 @@ export const AboutPage: React.FC = () => {
                             href={exp.website}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-mono text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white transition-colors ml-1"
+                            className="inline-flex items-center gap-1 font-archive text-[11px] text-[#6E5037] hover:text-[#762F32] transition-colors"
                           >
                             <span>{exp.website.replace('https://', '')}</span>
-                            <ExternalLink className="w-3 h-3 text-[#85697A] dark:text-neutral-500" />
+                            <ExternalLink className="w-3 h-3" />
                           </a>
                         )}
                       </div>
-                      <div className="text-sm font-heading dark:font-sans font-medium text-[#6B5261] dark:text-neutral-300 mt-0.5">
+                      <div className="font-editorial italic text-sm sm:text-[15px] text-[#6E5037] mt-0.5">
                         {exp.role}
                       </div>
                     </div>
-                    <div className="text-xs font-mono text-[#85697A] dark:text-neutral-400 sm:text-right mt-1 sm:mt-0">
-                      <div className="text-[#4A3540] dark:text-white font-medium">{exp.period}</div>
-                      <div className="text-[#85697A] dark:text-neutral-500">
+                    <div className="font-archive text-[11px] text-[#6E5037] sm:text-right shrink-0">
+                      <div className="text-[#362015]">{exp.period}</div>
+                      <div>
                         {exp.arrangement}
                         {exp.location ? ` · ${exp.location}` : ''}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
+                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed max-w-4xl">
                     {exp.summary}
                   </p>
 
                   {/* Core Responsibilities */}
-                  <div className="space-y-2 pt-2">
-                    <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
-                      Core Responsibilities & Delivery
+                  <div className="space-y-1.5">
+                    <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#762F32] block">
+                      Core Responsibilities &amp; Delivery
                     </span>
-                    <ul className="space-y-1.5 text-xs sm:text-[13px] font-body dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-4 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                    <ul className="space-y-1 font-editorial text-sm text-[#4B3021] pl-4 list-disc marker:text-[#762F32]">
                       {exp.responsibilities.map((resp, rIdx) => (
                         <li key={rIdx} className="leading-relaxed">
                           {resp}
@@ -201,31 +206,31 @@ export const AboutPage: React.FC = () => {
                     </ul>
                   </div>
 
-                  {/* Nested Workstreams if any (Emerj, Ahonsi, Davetech) */}
+                  {/* Nested Workstreams */}
                   {exp.workstreams && exp.workstreams.length > 0 && (
-                    <div className="pt-3 border-t border-[#EBDCE3] dark:border-[#1C1C1C] space-y-3">
-                      <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
-                        Workstreams & Assigned Products
+                    <div className="pt-2 space-y-2.5">
+                      <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6E5037] block">
+                        Workstreams &amp; Assigned Products
                       </span>
-                      <div className="space-y-3">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {exp.workstreams.map((ws, wIdx) => (
                           <div
                             key={wIdx}
-                            className="p-3.5 bg-[#F8F2EF] dark:bg-[#121212] border border-[#E4D0D9] dark:border-[#1F1F1F] rounded-xl dark:rounded space-y-1.5"
+                            className="paper-inset p-3.5 space-y-1.5"
                           >
-                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                              <h4 className="text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <h4 className="font-display text-sm text-[#362015]">
                                 {ws.title}
                               </h4>
-                              <span className="text-[10px] font-heading dark:font-mono text-[#85697A] dark:text-neutral-400">
+                              <span className="font-archive text-[10px] uppercase tracking-wider text-[#6E5037] shrink-0">
                                 {ws.type}
                               </span>
                             </div>
-                            <p className="text-xs font-body dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                            <p className="font-editorial text-xs text-[#4B3021] leading-relaxed">
                               {ws.summary}
                             </p>
                             {ws.contributions && (
-                              <ul className="mt-1.5 space-y-1 text-xs font-body dark:font-sans text-[#5C4652] dark:text-neutral-300 pl-3 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
+                              <ul className="mt-1 space-y-0.5 font-editorial text-xs text-[#4B3021] pl-3.5 list-disc marker:text-[#6E5037]">
                                 {ws.contributions.map((c, cIdx) => (
                                   <li key={cIdx} className="leading-relaxed">
                                     {c}
@@ -239,13 +244,13 @@ export const AboutPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Outcomes if any */}
+                  {/* Outcomes */}
                   {exp.outcomes && exp.outcomes.length > 0 && (
-                    <div className="pt-3 border-t border-[#EBDCE3] dark:border-[#1C1C1C] space-y-1.5">
-                      <span className="text-[11px] font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-500 block">
+                    <div className="pt-2 space-y-1">
+                      <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#626044] block">
                         Recorded Outcomes
                       </span>
-                      <ul className="space-y-1 text-xs sm:text-[13px] font-body dark:font-sans text-[#4A3540] dark:text-neutral-300 pl-4 list-disc marker:text-[#6B4B5C] dark:marker:text-white">
+                      <ul className="space-y-1 font-editorial text-sm text-[#362015] pl-4 list-disc marker:text-[#626044]">
                         {exp.outcomes.map((out, oIdx) => (
                           <li key={oIdx} className="leading-relaxed">
                             {out}
@@ -255,18 +260,11 @@ export const AboutPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Tools with soft pill tags */}
-                  {exp.tools && (
-                    <div className="pt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-heading dark:font-mono text-[#85697A] dark:text-neutral-400">
-                      <span className="text-[#85697A] dark:text-neutral-500">Tools:</span>
-                      {exp.tools.map((t, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-0.5 bg-[#F1E7E6] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-full dark:rounded text-[#6B5261] dark:text-neutral-300 font-medium"
-                        >
-                          {t}
-                        </span>
-                      ))}
+                  {/* Tools as clean unboxed typographic line */}
+                  {exp.tools && exp.tools.length > 0 && (
+                    <div className="pt-1 font-archive text-[11px] text-[#6E5037]">
+                      <span className="uppercase tracking-wider text-[#762F32] mr-2">Tools:</span>
+                      <span>{exp.tools.join(' · ')}</span>
                     </div>
                   )}
                 </article>
@@ -276,60 +274,57 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* SECTION D: PROFESSIONAL TRAJECTORY */}
-        <section className="space-y-8">
-          <PullUpSection duration={700} distance={28}>
-            <div>
-              <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-                DEVELOPMENT OVER TIME
+        <section className="space-y-6 pt-4">
+          <PullUpSection duration={600} distance={20}>
+            <div className="space-y-1 border-b border-[rgba(75,48,33,0.22)] pb-3">
+              <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#6E5037]">
+                Development Over Time
               </div>
-              <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
                 The path here.
               </h2>
-              <p className="text-sm sm:text-base font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 mt-1">
+              <p className="font-editorial text-sm text-[#6E5037] max-w-2xl">
                 How my work across business analysis, technical product management, systems thinking, and software engineering has developed over time.
               </p>
             </div>
           </PullUpSection>
 
-          <div className="relative border-l-2 border-[#E4D0D9] dark:border-[#222222] ml-2 sm:ml-4 pl-5 sm:pl-8 space-y-8 sm:space-y-10">
+          <div className="relative border-l border-[rgba(75,48,33,0.3)] ml-2 sm:ml-3 pl-6 sm:pl-8 space-y-8">
             {trajectoryMilestones.map((milestone, idx) => (
-              <PullUpSection key={idx} delay={idx * 80} duration={700} distance={30}>
-                <div className="relative group">
-                  {/* Node indicator centered directly on border with cute halo */}
-                  <div
-                    className="absolute -left-[26px] sm:-left-[38px] top-1.5 w-3 h-3 rounded-full bg-[#D9BFCC] dark:bg-[#333333] border-2 border-[#F8F2EF] dark:border-black group-hover:bg-[#4A3540] dark:group-hover:bg-white transition-colors"
+              <PullUpSection key={idx} delay={idx * 50} duration={650} distance={20}>
+                <div className="relative space-y-1.5">
+                  <span
+                    className="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 border border-[#4B3021] bg-[#F0E4CB]"
                     aria-hidden="true"
                   />
 
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#85697A] dark:text-neutral-400">
-                      <span className="tabular-nums text-[#4A3540] dark:text-white font-medium">{milestone.period}</span>
-                      {milestone.organization && (
-                        <>
-                          <span aria-hidden="true" className="text-[#D9BFCC] dark:text-neutral-600">·</span>
-                          <span className="text-[#6B5261] dark:text-neutral-300 font-heading dark:font-mono">{milestone.organization}</span>
-                        </>
-                      )}
-                    </div>
-
-                    <h3 className="text-lg font-heading dark:font-sans font-bold text-[#4A3540] dark:text-white">
-                      {milestone.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm font-body dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-                      {milestone.summary}
-                    </p>
-
-                    {milestone.learnings && milestone.learnings.length > 0 && (
-                      <ul className="mt-2 space-y-1 text-xs font-body dark:font-sans text-[#85697A] dark:text-neutral-400 pl-4 list-disc marker:text-[#D9BFCC] dark:marker:text-neutral-600">
-                        {milestone.learnings.map((learning, lIdx) => (
-                          <li key={lIdx} className="leading-relaxed">
-                            {learning}
-                          </li>
-                        ))}
-                      </ul>
+                  <div className="flex flex-wrap items-center gap-2 font-archive text-[11px] text-[#6E5037]">
+                    <span className="tabular-nums text-[#762F32]">{milestone.period}</span>
+                    {milestone.organization && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#4B3021]">{milestone.organization}</span>
+                      </>
                     )}
                   </div>
+
+                  <h3 className="font-display text-lg text-[#362015]">
+                    {milestone.title}
+                  </h3>
+
+                  <p className="font-editorial text-sm text-[#4B3021] leading-relaxed max-w-3xl">
+                    {milestone.summary}
+                  </p>
+
+                  {milestone.learnings && milestone.learnings.length > 0 && (
+                    <ul className="mt-1.5 space-y-1 font-editorial text-xs text-[#6E5037] pl-4 list-disc marker:text-[rgba(75,48,33,0.4)]">
+                      {milestone.learnings.map((learning, lIdx) => (
+                        <li key={lIdx} className="leading-relaxed">
+                          {learning}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </PullUpSection>
             ))}
@@ -337,44 +332,44 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* SECTION E: CURRENT FOCUS */}
-        <PullUpSection duration={750} distance={36}>
-          <section className="space-y-6 pt-10">
-            <div>
-              <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-                ACTIVE PURSUITS
+        <PullUpSection duration={650} distance={24}>
+          <section className="space-y-6 pt-4">
+            <div className="border-b border-[rgba(75,48,33,0.22)] pb-3">
+              <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#6E5037]">
+                Active Pursuits
               </div>
-              <h2 className="text-2xl sm:text-3xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
                 Current focus
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-2.5 shadow-[0_8px_30px_rgba(74,53,64,0.05)] dark:shadow-none hover:-translate-y-1 transition-all">
-                <span className="inline-block px-3 py-0.5 rounded-full dark:rounded bg-[#EADCE4] dark:bg-[#1C1C1C] text-xs font-heading dark:font-mono font-semibold text-[#4A3540] dark:text-white tracking-wider uppercase">
-                  Building
-                </span>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#4A3540] dark:text-neutral-300 leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="paper-catalogue p-5 space-y-2.5">
+                <div className="font-archive text-[10px] tracking-[0.14em] uppercase text-[#762F32] border-b border-[rgba(75,48,33,0.18)] pb-2">
+                  01 · Building
+                </div>
+                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   Working on product ideas, software builds, data intensive products and practical implementation.
                 </p>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#85697A] dark:text-neutral-400 leading-relaxed">
-                  Finalising launch preparation for SkillSift and exploring merchant interaction models through working prototypes like PriceX.
+                <p className="font-editorial text-xs text-[#6E5037] leading-relaxed">
+                  Developing AcadHub and Threadline, preparing SkillSift for launch, and exploring merchant interaction models through working prototypes like PriceX.
                 </p>
               </div>
 
-              <div className="p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-2.5 shadow-[0_8px_30px_rgba(74,53,64,0.05)] dark:shadow-none hover:-translate-y-1 transition-all">
-                <span className="inline-block px-3 py-0.5 rounded-full dark:rounded bg-[#DFEAF7] dark:bg-[#1C1C1C] text-xs font-heading dark:font-mono font-semibold text-[#264364] dark:text-white tracking-wider uppercase">
-                  Learning
-                </span>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#4A3540] dark:text-neutral-300 leading-relaxed">
+              <div className="paper-catalogue p-5 space-y-2.5">
+                <div className="font-archive text-[10px] tracking-[0.14em] uppercase text-[#762F32] border-b border-[rgba(75,48,33,0.18)] pb-2">
+                  02 · Learning
+                </div>
+                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   Deepening technical skills in Python, SQL, database systems, and data engineering fundamentals alongside Computer Science degree studies at LASU.
                 </p>
               </div>
 
-              <div className="p-5 sm:p-6 bg-[#FFFCFA] dark:bg-[#0A0A0A] border border-[#E4D0D9] dark:border-[#1C1C1C] rounded-2xl sm:rounded-3xl dark:rounded space-y-2.5 shadow-[0_8px_30px_rgba(74,53,64,0.05)] dark:shadow-none hover:-translate-y-1 transition-all">
-                <span className="inline-block px-3 py-0.5 rounded-full dark:rounded bg-[#F6DDD3] dark:bg-[#1C1C1C] text-xs font-heading dark:font-mono font-semibold text-[#5A3528] dark:text-white tracking-wider uppercase">
-                  Exploring
-                </span>
-                <p className="text-xs sm:text-sm font-body dark:font-sans text-[#4A3540] dark:text-neutral-300 leading-relaxed">
+              <div className="paper-catalogue p-5 space-y-2.5">
+                <div className="font-archive text-[10px] tracking-[0.14em] uppercase text-[#762F32] border-b border-[rgba(75,48,33,0.18)] pb-2">
+                  03 · Exploring
+                </div>
+                <p className="font-editorial text-sm text-[#362015] leading-relaxed">
                   The intersection of systems thinking, software engineering, AI workflows, and empirical data validation in complex multi-stakeholder operations.
                 </p>
               </div>
@@ -382,17 +377,25 @@ export const AboutPage: React.FC = () => {
           </section>
         </PullUpSection>
 
-        {/* Contact CTA */}
-        <PullUpSection duration={650} distance={20}>
-          <div className="pt-8 flex items-center justify-between flex-wrap gap-4">
-            <span className="text-xs sm:text-sm font-body dark:font-sans text-[#85697A] dark:text-neutral-400">
-              Ready to collaborate or discuss an opportunity?
-            </span>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-heading dark:font-sans font-semibold text-[#4A3540] hover:text-[#6B4B5C] dark:text-white dark:hover:text-neutral-300 underline underline-offset-4 transition-colors"
-            >
-              <span>Let's talk →</span>
+        {/* Closing Correspondence Note */}
+        <PullUpSection duration={600} distance={18}>
+          <div className="pt-8 border-t border-[rgba(75,48,33,0.22)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="font-editorial italic text-sm sm:text-base text-[#4B3021]">
+                Ready to collaborate or discuss an opportunity?
+              </p>
+              <div className="flex flex-wrap gap-4 font-archive text-[11px] text-[#6E5037]">
+                <Link to="/skills-tools" className="archive-link">
+                  Skills &amp; Tools Index
+                </Link>
+                <Link to="/education-recognition" className="archive-link">
+                  Education &amp; Credentials
+                </Link>
+              </div>
+            </div>
+            <Link to="/contact" className="btn-letterpress self-start sm:self-auto">
+              <span>Correspondence &amp; Inquiries</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </PullUpSection>

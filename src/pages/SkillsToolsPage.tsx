@@ -1,32 +1,27 @@
 import React, { useState } from 'react';
-import {
-  Search,
-  Layers,
-  Wrench,
-  ChevronDown
-} from 'lucide-react';
+import { Search, ChevronDown } from 'lucide-react';
 import { skillsCategories, toolsCategories } from '../data/skillsTools';
 import { PullUpSection } from '../components/PullUpSection';
+
 type ViewMode = 'all' | 'skills' | 'tools';
 
 export const SkillsToolsPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  
-  // Manual click-to-toggle state
-  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>({});
+  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>({
+    [skillsCategories[0]?.id ?? '']: true,
+    [toolsCategories[0]?.id ?? '']: true
+  });
 
   const toggleCategory = (id: string) => {
     setOpenCategories((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const isExpanded = (id: string) => {
-    // If user is actively searching, expand matching categories
     if (searchQuery.trim().length > 0) return true;
     return !!openCategories[id];
   };
 
-  // Filter skills
   const filteredSkillsCategories = skillsCategories
     .map((category) => {
       const filteredSkills = category.skills.filter(
@@ -39,7 +34,6 @@ export const SkillsToolsPage: React.FC = () => {
     })
     .filter((cat) => cat.skills.length > 0);
 
-  // Filter tools
   const filteredToolsCategories = toolsCategories
     .map((category) => {
       const filteredTools = category.tools.filter(
@@ -52,117 +46,106 @@ export const SkillsToolsPage: React.FC = () => {
     })
     .filter((cat) => cat.tools.length > 0);
 
+  const noMatches =
+    (viewMode === 'skills' && filteredSkillsCategories.length === 0) ||
+    (viewMode === 'tools' && filteredToolsCategories.length === 0) ||
+    (viewMode === 'all' &&
+      filteredSkillsCategories.length === 0 &&
+      filteredToolsCategories.length === 0);
+
   return (
-    <div className="py-12 md:py-20 bg-[#F8F2EF] dark:bg-[#0C0C0C] text-[#4A3540] dark:text-neutral-100 min-h-screen transition-colors duration-200">
-      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-        
+    <div className="py-10 md:py-16 text-[#4B3021]">
+      <div className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Page Header */}
-        <PullUpSection duration={750} distance={32}>
-          <div className="max-w-3xl space-y-2">
-            <div className="text-xs font-heading dark:font-mono uppercase tracking-wider text-[#85697A] dark:text-neutral-400">
-              COMPREHENSIVE INVENTORY
+        <PullUpSection duration={650} distance={24}>
+          <div className="max-w-3xl space-y-2.5">
+            <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#762F32]">
+              Comprehensive Inventory · Reference Catalogue
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
-              Skills & Tools
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
+              Skills &amp; Tools
             </h1>
-            <p className="text-base sm:text-lg font-heading dark:font-sans text-[#6B5261] dark:text-neutral-300 leading-relaxed">
-              A structured inventory distinguishing <strong className="text-[#4A3540] dark:text-white font-semibold">Skills</strong> (what I can do) from <strong className="text-[#4A3540] dark:text-white font-semibold">Tools & Technologies</strong> (what I use). Grounded in verified project evidence and technical specifications.
+            <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
+              A structured inventory distinguishing{' '}
+              <strong className="font-semibold text-[#362015]">Skills</strong> (what I can do) from{' '}
+              <strong className="font-semibold text-[#362015]">Tools &amp; Technologies</strong> (what I use). Grounded in verified project evidence and technical specifications.
             </p>
           </div>
         </PullUpSection>
 
-        {/* View Controls & Search Bar */}
-        <PullUpSection delay={100} duration={700} distance={24}>
-          <div className="pb-4 border-b border-[#E4D0D9] dark:border-[#222222] flex flex-col md:flex-row md:items-center justify-between gap-4">
-            {/* Text-based Segmented View Filter */}
+        {/* Hairline View Tabs & Search Input */}
+        <PullUpSection delay={80} duration={600} distance={18}>
+          <div className="pb-4 border-b border-[rgba(75,48,33,0.25)] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div
               role="tablist"
               aria-label="View toggle between skills and tools"
-              className="flex items-center gap-6 overflow-x-auto no-scrollbar"
+              className="flex items-center gap-6 overflow-x-auto"
             >
-              <button
-                role="tab"
-                aria-selected={viewMode === 'all'}
-                onClick={() => setViewMode('all')}
-                className={`relative pb-2 text-xs sm:text-sm font-heading dark:font-mono whitespace-nowrap transition-colors cursor-pointer ${
-                  viewMode === 'all'
-                    ? 'text-[#4A3540] dark:text-white font-bold'
-                    : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
-                }`}
-              >
-                <span>All Categories</span>
-                {viewMode === 'all' && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D9BFCC] dark:bg-white"
-                  />
-                )}
-              </button>
-
-              <button
-                role="tab"
-                aria-selected={viewMode === 'skills'}
-                onClick={() => setViewMode('skills')}
-                className={`relative pb-2 text-xs sm:text-sm font-heading dark:font-mono whitespace-nowrap transition-colors cursor-pointer ${
-                  viewMode === 'skills'
-                    ? 'text-[#4A3540] dark:text-white font-bold'
-                    : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
-                }`}
-              >
-                <span>Skills</span>
-                {viewMode === 'skills' && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D9BFCC] dark:bg-white"
-                  />
-                )}
-              </button>
-
-              <button
-                role="tab"
-                aria-selected={viewMode === 'tools'}
-                onClick={() => setViewMode('tools')}
-                className={`relative pb-2 text-xs sm:text-sm font-heading dark:font-mono whitespace-nowrap transition-colors cursor-pointer ${
-                  viewMode === 'tools'
-                    ? 'text-[#4A3540] dark:text-white font-bold'
-                    : 'text-[#85697A] hover:text-[#4A3540] dark:text-neutral-400 dark:hover:text-white font-medium'
-                }`}
-              >
-                <span>Tools & Technologies</span>
-                {viewMode === 'tools' && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D9BFCC] dark:bg-white"
-                  />
-                )}
-              </button>
+              {(
+                [
+                  { id: 'all', label: 'All Categories' },
+                  { id: 'skills', label: 'Skills' },
+                  { id: 'tools', label: 'Tools & Technologies' }
+                ] as { id: ViewMode; label: string }[]
+              ).map((tab) => {
+                const active = viewMode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setViewMode(tab.id)}
+                    className={`relative pb-2 font-archive text-xs tracking-[0.06em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'text-[#762F32]'
+                        : 'text-[#6E5037] hover:text-[#362015]'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#762F32]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Keyword Search */}
-            <div className="relative w-full md:w-64">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#85697A] dark:text-neutral-500" />
+            {/* Archival Filter Input */}
+            <div className="relative w-full md:w-72">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6E5037]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter skills or tools..."
-                className="w-full pl-9 pr-3.5 py-1.5 text-xs font-heading dark:font-mono bg-[#FFFCFA] dark:bg-[#141414] border border-[#E4D0D9] dark:border-[#222222] rounded-md text-[#4A3540] dark:text-white placeholder-[#85697A] dark:placeholder-neutral-500 focus:outline-none focus:border-[#D9BFCC] dark:focus:border-neutral-400 shadow-xs transition-colors"
+                placeholder="Search skills or instruments..."
+                aria-label="Filter skills or tools"
+                className="w-full pl-9 pr-3 py-2 font-archive text-xs bg-[#F6ECD8] border border-[rgba(75,48,33,0.32)] text-[#362015] placeholder-[#7C6047] focus:outline-none focus:border-[#762F32] transition-colors"
               />
             </div>
           </div>
         </PullUpSection>
 
+        {noMatches && (
+          <div className="paper-inset p-6 text-center font-editorial italic text-sm text-[#6E5037]">
+            No entries matched “{searchQuery}”. Clear the filter to inspect the complete catalogue.
+          </div>
+        )}
+
         {/* SECTION 1: SKILLS */}
-        {(viewMode === 'all' || viewMode === 'skills') && (
+        {(viewMode === 'all' || viewMode === 'skills') && filteredSkillsCategories.length > 0 && (
           <section className="space-y-4">
-            <PullUpSection duration={700} distance={28}>
-              <div className="flex items-center gap-2.5 pb-2">
-                <div className="w-7 h-7 rounded-md flex items-center justify-center bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-neutral-200">
-                  <Layers className="w-3.5 h-3.5" />
-                </div>
-                <h2 className="text-lg sm:text-xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
-                  Skills — What I can do
+            <PullUpSection duration={600} distance={18}>
+              <div className="flex items-baseline justify-between pb-1">
+                <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
+                  I. Skills — What I can do
                 </h2>
+                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6E5037]">
+                  {filteredSkillsCategories.length} Divisions
+                </span>
               </div>
             </PullUpSection>
 
@@ -172,49 +155,54 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onClick={() => toggleCategory(category.id)}
-                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-colors duration-150 cursor-pointer select-none ${
-                      expanded
-                        ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
-                        : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
+                    className={`paper-catalogue overflow-hidden transition-colors ${
+                      expanded ? 'ring-1 ring-[rgba(75,48,33,0.3)]' : ''
                     }`}
                   >
-                    {/* Header */}
-                    <div className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left">
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.id)}
+                      aria-expanded={expanded}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
                       <div className="space-y-0.5">
-                        <h3 className="text-sm sm:text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                        <h3 className="font-display text-base sm:text-lg text-[#362015]">
                           {category.name}
                         </h3>
-                        <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400">
+                        <p className="font-editorial text-xs sm:text-sm text-[#6E5037]">
                           {category.description}
                         </p>
                       </div>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0 transition-transform duration-300 ${
-                          expanded ? 'rotate-180' : 'rotate-0'
-                        }`}
-                      />
-                    </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-archive text-[10px] text-[#7C6047] tabular-nums hidden sm:inline">
+                          {category.skills.length} items
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#6E5037] transition-transform duration-300 ${
+                            expanded ? 'rotate-180 text-[#762F32]' : 'rotate-0'
+                          }`}
+                        />
+                      </div>
+                    </button>
 
-                    {/* Smooth CSS Grid Expansion */}
                     <div
                       className={`hover-expand-grid ${
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111]">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+                        <div className="px-5 pb-5 pt-3 border-t border-[rgba(75,48,33,0.18)] bg-[rgba(217,197,164,0.2)]">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4">
                             {category.skills.map((skill, idx) => (
                               <div
                                 key={idx}
-                                className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
+                                className="pt-2 border-t border-[rgba(75,48,33,0.16)] space-y-1"
                               >
-                                <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                <div className="font-display text-sm text-[#362015]">
                                   {skill.name}
                                 </div>
                                 {skill.context && (
-                                  <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                                  <div className="font-editorial text-xs text-[#6E5037] leading-relaxed">
                                     {skill.context}
                                   </div>
                                 )}
@@ -232,16 +220,16 @@ export const SkillsToolsPage: React.FC = () => {
         )}
 
         {/* SECTION 2: TOOLS & TECHNOLOGIES */}
-        {(viewMode === 'all' || viewMode === 'tools') && (
+        {(viewMode === 'all' || viewMode === 'tools') && filteredToolsCategories.length > 0 && (
           <section className="space-y-4 pt-4">
-            <PullUpSection duration={700} distance={28}>
-              <div className="flex items-center gap-2.5 pb-2 pt-6">
-                <div className="w-7 h-7 rounded-md flex items-center justify-center bg-[#F1E7E6] dark:bg-[#1C1C1C] text-[#4A3540] dark:text-neutral-200">
-                  <Wrench className="w-3.5 h-3.5" />
-                </div>
-                <h2 className="text-lg sm:text-xl font-heading dark:font-sans font-bold tracking-tight text-[#4A3540] dark:text-white">
-                  Tools & Technologies — What I use
+            <PullUpSection duration={600} distance={18}>
+              <div className="flex items-baseline justify-between pb-1">
+                <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
+                  II. Tools &amp; Technologies — What I use
                 </h2>
+                <span className="font-archive text-[10px] uppercase tracking-widest text-[#6E5037]">
+                  {filteredToolsCategories.length} Apparatus Groups
+                </span>
               </div>
             </PullUpSection>
 
@@ -251,49 +239,54 @@ export const SkillsToolsPage: React.FC = () => {
                 return (
                   <div
                     key={category.id}
-                    onClick={() => toggleCategory(category.id)}
-                    className={`bg-[#FFFCFA] dark:bg-[#141414] border rounded-lg dark:rounded overflow-hidden transition-colors duration-150 cursor-pointer select-none ${
-                      expanded
-                        ? 'border-[#D9BFCC] dark:border-[#383838] shadow-xs'
-                        : 'border-[#E4D0D9] dark:border-[#222222] hover:border-[#D9BFCC] dark:hover:border-[#2E2E2E]'
+                    className={`paper-directory overflow-hidden transition-colors ${
+                      expanded ? 'ring-1 ring-[rgba(75,48,33,0.3)]' : ''
                     }`}
                   >
-                    {/* Header */}
-                    <div className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left">
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.id)}
+                      aria-expanded={expanded}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
                       <div className="space-y-0.5">
-                        <h3 className="text-sm sm:text-base font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                        <h3 className="font-display text-base sm:text-lg text-[#362015]">
                           {category.name}
                         </h3>
-                        <p className="text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400">
+                        <p className="font-editorial text-xs sm:text-sm text-[#6E5037]">
                           {category.description}
                         </p>
                       </div>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#85697A] dark:text-neutral-400 shrink-0 transition-transform duration-300 ${
-                          expanded ? 'rotate-180' : 'rotate-0'
-                        }`}
-                      />
-                    </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-archive text-[10px] text-[#7C6047] tabular-nums hidden sm:inline">
+                          {category.tools.length} tools
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#6E5037] transition-transform duration-300 ${
+                            expanded ? 'rotate-180 text-[#762F32]' : 'rotate-0'
+                          }`}
+                        />
+                      </div>
+                    </button>
 
-                    {/* Smooth CSS Grid Expansion */}
                     <div
                       className={`hover-expand-grid ${
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-4 pt-2 border-t border-[#EBDCE3] dark:border-[#222222] bg-[#F8F2EF]/50 dark:bg-[#111111]">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+                        <div className="px-5 pb-5 pt-3 border-t border-[rgba(75,48,33,0.18)] bg-[rgba(217,197,164,0.2)]">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4">
                             {category.tools.map((tool, idx) => (
                               <div
                                 key={idx}
-                                className="p-3 bg-[#FFFCFA] dark:bg-[#161616] border border-[#E4D0D9] dark:border-[#262626] rounded-md space-y-1 shadow-xs"
+                                className="pt-2 border-t border-[rgba(75,48,33,0.16)] space-y-1"
                               >
-                                <div className="text-xs font-heading dark:font-sans font-semibold text-[#4A3540] dark:text-white">
+                                <div className="font-display text-sm text-[#362015]">
                                   {tool.name}
                                 </div>
                                 {tool.purpose && (
-                                  <div className="text-[11px] sm:text-xs font-heading dark:font-sans text-[#6B5261] dark:text-neutral-400 leading-relaxed">
+                                  <div className="font-editorial text-xs text-[#6E5037] leading-relaxed">
                                     {tool.purpose}
                                   </div>
                                 )}

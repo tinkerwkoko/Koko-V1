@@ -6,91 +6,91 @@ import { PullUpSection } from '../components/PullUpSection';
 
 type FilterOption = 'All' | ProjectCategory;
 
-const filterOptions: FilterOption[] = [
-  'All',
-  'PM',
-  'BA',
-  'Software Dev',
-  'AI & Data'
-];
+const filterOptions: FilterOption[] = ['All', 'PM', 'BA', 'Software Dev', 'AI & Data'];
 
 export const ProjectsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
 
-  const filteredProjects = projectsData.filter((project) => {
-    return (
+  const filteredProjects = projectsData.filter(
+    (project) =>
       activeFilter === 'All' || project.categories.includes(activeFilter as ProjectCategory)
-    );
-  });
+  );
 
   return (
-    <div className="py-12 md:py-20 bg-[#FAF9F6] dark:bg-[#0C0C0C] text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-200">
-      <div className="max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <PullUpSection duration={750} distance={32}>
-          <div className="max-w-2xl space-y-2.5">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Selected projects
+    <div className="py-10 sm:py-14 text-[#4B3021]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Editorial Catalogue Header */}
+        <PullUpSection duration={650} distance={20}>
+          <header className="max-w-3xl space-y-3 pb-7 border-b border-[#4B3021]/25">
+            <div className="font-archive text-[11px] tracking-[0.14em] uppercase text-[#76573C]">
+              Complete Index · {projectsData.length} Archived Works
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3A2316] leading-tight">
+              Projects &amp; Case Studies
             </h1>
-            <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-medium">
-              Work explored in detail
+            <p className="font-editorial text-base sm:text-[17px] text-[#5B3E2B] leading-relaxed">
+              Products, operational investigations, technical specifications, and software builds—documented from the original problem through decisions, architecture, and evidence.
             </p>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed pt-1">
-              Products, processes and technical builds, documented from the original problem through decisions, execution and evidence.
-            </p>
-          </div>
+          </header>
         </PullUpSection>
 
-        {/* Filter Navigation Bar - Clean Unboxed Text Tabs (No buttons / No pills) */}
-        <PullUpSection delay={100} duration={700} distance={24}>
-          <div className="mt-8 sm:mt-10 pb-3 border-b border-[#E5E0DB] dark:border-[#222224] flex items-center gap-6 overflow-x-auto no-scrollbar">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 shrink-0 font-semibold">
-              Discipline:
-            </span>
-            <div
-              role="tablist"
-              aria-label="Filter projects by discipline"
-              className="flex items-center gap-5 sm:gap-7"
-            >
-              {filterOptions.map((filter) => {
-                const isActive = activeFilter === filter;
-                return (
-                  <button
-                    key={filter}
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(filter)}
-                    className={`relative pb-1.5 text-xs sm:text-sm font-mono transition-colors cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'text-neutral-900 dark:text-white font-bold'
-                        : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white font-medium'
-                    }`}
-                  >
-                    <span>{filter}</span>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-neutral-900 dark:bg-white"
-                      />
-                    )}
-                  </button>
-                );
-              })}
+        {/* Clean Hairline Discipline Filter Bar */}
+        <PullUpSection delay={60} duration={600} distance={16}>
+          <div className="mt-6 pb-3 border-b border-[#4B3021]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-5 overflow-x-auto no-scrollbar">
+              <span className="font-archive text-[11px] uppercase tracking-[0.12em] text-[#76573C] shrink-0">
+                Classification:
+              </span>
+              <div
+                role="tablist"
+                aria-label="Filter projects by discipline"
+                className="flex items-center gap-5"
+              >
+                {filterOptions.map((filter) => {
+                  const isActive = activeFilter === filter;
+                  return (
+                    <button
+                      key={filter}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveFilter(filter)}
+                      className={`relative pb-1 font-archive text-xs tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'text-[#762F32] font-semibold'
+                          : 'text-[#6E5037] hover:text-[#3A2316]'
+                      }`}
+                    >
+                      <span>{filter}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#762F32]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="font-archive text-[11px] text-[#76573C] tabular-nums shrink-0">
+              Showing {filteredProjects.length} of {projectsData.length}
             </div>
           </div>
         </PullUpSection>
 
-        {/* Projects Grid */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {/* Archival Documents Grid */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredProjects.map((project, idx) => (
             <PullUpSection
               key={project.slug}
-              delay={idx * 100}
-              duration={750}
-              distance={40}
+              delay={Math.min(idx * 45, 250)}
+              duration={650}
+              distance={22}
               className="h-full"
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} index={idx} />
             </PullUpSection>
           ))}
         </div>

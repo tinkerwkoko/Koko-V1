@@ -2,6 +2,94 @@ import { Project } from '../types';
 
 export const projectsData: Project[] = [
   {
+    slug: 'threadline',
+    title: 'Threadline',
+    category: 'B2B Fraud Investigation & Intelligence Platform',
+    categories: ['PM', 'BA', 'AI & Data'],
+    status: 'In development',
+    showStatusBadge: true,
+    showRoleOnCard: true,
+    summary:
+      'See beyond the transaction. A B2B financial-crime investigation platform in active development for Nigerian commercial banks to trace multi-account fund flows, connect related activity, and organise reviewable evidence.',
+    role: 'Product Manager & Business Analyst',
+    timeframe: 'Active Development',
+    featured: true,
+    accentVisual: 'diagram',
+    problem:
+      'Stolen funds move rapidly across multiple accounts in Nigerian banking fraud schemes, making isolated single-transaction alerts hard to interpret while forcing investigators to reconstruct fund trails manually across fragmented systems.',
+    approach: [
+      'Collaborating within Team Dark Matrix (six developers and one Product Manager) to define, specify, validate, and actively build Threadline as a complementary post-alert investigation layer.',
+      'Authored the Product Requirements Document (PRD v2.2), scope boundaries, non-goals, and human-in-the-loop governance rules ensuring analysts retain full control over decisions and enforcement.',
+      'Conducted discovery synthesis across interviews with a risk analyst, a fraud analyst, and a cybersecurity specialist, alongside early validation engagement with Zenith Bank as a prospect.',
+      'Defined synthetic evaluation conditions (5.0m artificial transactions, 200,000 accounts, 60 days, <1% planted fraud, and hard-negative lookalike stress tests) and enterprise architecture boundaries.'
+    ],
+    decisions: [
+      'Complement existing bank fraud-monitoring and AML platforms rather than replacing them.',
+      'Prioritise explainable rule-based scoring with human-readable reasons over opaque black-box verdicts for MVP.',
+      'Keep human analysts firmly in control—Threadline never freezes accounts, blocks transfers, determines guilt, or auto-submits STRs.',
+      'Design early for dedicated bank-controlled deployment, bank data ownership, RBAC/MFA, encryption, and tamper-evident audit trails.'
+    ],
+    solution:
+      'A Spot → Connect → Explain investigation workspace combining bounded multi-hop fund-flow reconstruction, account-relationship views, explainable alert prioritisation, and structured evidence packaging.',
+    evidence: [
+      {
+        label: 'Pitch Deck & Specs',
+        description: '11-slide pitch deck, PRD v2.2, Market Research, GTM Strategy, Backend Tech Spec, DB Schema & API Contracts'
+      }
+    ],
+    outcomes: [
+      'Completed problem definition, specialist discovery synthesis, PRD v2.2, GTM framing, and core architectural specifications.',
+      'Actively developing the synthetic 5m-transaction generator, ingestion pipeline, bounded fund-flow analysis, explainable scoring engine, and investigation workspace.'
+    ],
+    reflections:
+      'In regulated commercial banking, credibility comes from precision and restraint: modelling external counterparty limits honestly, proving explainable rules on hard-negative lookalikes, and keeping human governance non-negotiable.',
+    caseStudyUrl: '/projects/threadline'
+  },
+  {
+    slug: 'acadhub',
+    title: 'AcadHub',
+    category: 'Independent Product · End-to-End Ownership',
+    categories: ['PM', 'Software Dev', 'AI & Data'],
+    status: 'In progress',
+    showStatusBadge: true,
+    showRoleOnCard: true,
+    summary:
+      'A full-stack academic learning platform designed around university course structures.',
+    role: 'Founder, Product Manager & Full-Stack Developer',
+    timeframe: '2026 – Present',
+    featured: true,
+    accentVisual: 'architecture',
+    problem:
+      'University students rely on fragmented WhatsApp groups, personal folders, and informal sharing networks to locate past questions and study resources, losing preparation time to searching rather than structured course-aligned revision.',
+    approach: [
+      'Conceived and defined AcadHub end to end around actual university academic structures, targeting Lagos State University (LASU) Computer Science across 100L–500L full-time and part-time programmes.',
+      'Architected a six-module platform spanning Course Library, AI-Assisted Learning, Examination Preparation, Study Tools, Opt-In Study Matching, and Academic Administration & Analytics.',
+      'Defined eight explicit product trade-offs including single-department launch focus, separate full-time/part-time structures with course equivalence links, centrally curated launch content, and private-first AI verification.',
+      'Designed the full-stack technical architecture combining a React/TypeScript/Vite PWA frontend, Supabase/PostgreSQL backend with RBAC and Edge Functions, provider-abstracted Gemini AI integration, and phased Paystack billing.'
+    ],
+    decisions: [
+      'Launch exclusively with LASU Computer Science to validate depth before scaling across departments.',
+      'Separate full-time and part-time academic structures with explicit course-equivalence linking.',
+      'Centrally curate initial resources without launch-day student uploads to preserve content quality.',
+      'Keep AI-generated notes and quizzes private by default until validated.'
+    ],
+    solution:
+      'A modular, course-centred full-stack academic platform bringing structured course libraries, AI-assisted study workflows, exam preparation, study tools, and opt-in peer matching into one environment.',
+    evidence: [
+      {
+        label: 'Scope & Blueprint',
+        description: 'End-to-end product strategy, 6-module architecture, 8 core product decisions, and full-stack system design (LASU CS)'
+      }
+    ],
+    outcomes: [
+      'Completed problem definition, initial market selection, 6-module product architecture, and major product decisions.',
+      'Currently refining product requirements, technical architecture, and implementation plan ahead of full-stack development and controlled LASU CS beta.'
+    ],
+    reflections:
+      'Owning both product strategy and full-stack system design enforces honesty between product ambition and engineering reality—every academic structure decision directly shapes the database schema, onboarding flow, and offline strategy.',
+    caseStudyUrl: '/projects/acadhub'
+  },
+  {
     slug: 'skillsift',
     title: 'SkillSift',
     category: 'Product Management · Verified Talent Pipeline',
@@ -838,6 +926,8 @@ export const projectsData: Project[] = [
 ];
 
 export const featuredProjectSlugs = [
+  'threadline',
+  'acadhub',
   'skillsift',
   'pricex',
   'storytime-for-kids',

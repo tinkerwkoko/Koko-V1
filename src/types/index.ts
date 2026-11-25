@@ -4,6 +4,7 @@ export type ProjectStatus =
   | 'Live product'
   | 'Live demo'
   | 'In development'
+  | 'In progress'
   | 'Case study'
   | 'Product assessment'
   | 'Research'
@@ -41,7 +42,9 @@ export interface Project {
   presentationUrl?: string;
   slides?: ProjectSlide[];
   featured?: boolean;
-  accentVisual?: 'diagram' | 'workflow' | 'interface' | 'research' | 'code';
+  showStatusBadge?: boolean;
+  showRoleOnCard?: boolean;
+  accentVisual?: 'diagram' | 'workflow' | 'interface' | 'research' | 'code' | 'architecture';
 }
 
 export interface SkillCategory {
