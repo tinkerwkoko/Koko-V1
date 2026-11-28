@@ -491,9 +491,46 @@ export const HomePage: React.FC = () => {
                 </li>
               ))}
             </ol>
+          </div>
+        </PullUpSection>
+      </section>
+
+      {/* Ornamental Divider */}
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-2">
+        <OrnamentalDivider variant="floral" />
+      </div>
+
+      {/* 6. CLOSING CORRESPONDENCE INVITATION — FINAL PAGE OF AN EDITORIAL VOLUME */}
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 lg:py-24">
+        <PullUpSection duration={650} distance={20}>
+          <div className="max-w-2xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center justify-center gap-2 font-archive text-[11px] tracking-[0.16em] uppercase text-[#762F32]">
+              <BotanicalSprig className="w-4 h-4" />
+              <span>Folio V · Correspondence</span>
+              <BotanicalSprig className="w-4 h-4 -scale-x-100" />
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] text-[#362015] leading-[1.12] text-balance">
+              Have something worth building?
+            </h2>
+
+            <p className="font-editorial text-[15px] sm:text-[16px] text-[#4B3021] leading-[1.82] text-balance">
+              Whether you&apos;re starting a product, looking to strengthen an existing team or searching for someone to lead product and technical delivery, I&apos;d be happy to hear from you.
+            </p>
+
+            <div className="pt-2 flex justify-center">
+              <ScallopedLabelButton to="/contact">
+                <span>Get in Touch</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </ScallopedLabelButton>
+            </div>
+
+            <p className="font-editorial italic text-[13.5px] sm:text-sm text-[#6C4D35] pt-1">
+              Available for product, project and business analysis opportunities.
+            </p>
 
             {/* Quiet Printed Page Colophon Marker */}
-            <div className="flex items-center justify-center pt-2 font-archive text-[10.5px] tracking-[0.14em] text-[#76573C] select-none">
+            <div className="pt-8 flex items-center justify-center font-archive text-[10.5px] tracking-[0.14em] text-[#76573C] select-none">
               — p. 01 · Kosiso’s Archive —
             </div>
           </div>

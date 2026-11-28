@@ -5,10 +5,112 @@ import { PullUpSection } from '../components/PullUpSection';
 import {
   OrnamentalDivider,
   BotanicalSprig,
+  BotanicalVineTopRight,
+  BotanicalVineBottomLeft,
+  BotanicalVineMarginLeft,
+  BotanicalVineMarginRight,
   CornerFlourishes,
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
-import { trajectoryMilestones } from '../data/trajectory';
+
+const pathHereMilestones = [
+  {
+    period: 'July 2021 – August 2022',
+    title: 'Operations & Business Analysis',
+    organization: 'Bess Gas (Anambra, Nigeria)',
+    summary:
+      'Led operational analysis, inventory reconciliation, internal controls, purchasing records, and standard operating procedures (SOPs and BRDs) for an LPG equipment distributor handling 200–500 units on high-volume operational days.',
+    learnings: [
+      'Reconciled inventory between warehouse dispatch and physical counts received',
+      'Mapped workflows and standard operating procedures to eliminate waybill discrepancies and repetitive handoffs',
+      'Applied business systems (QuickBooks, SAP, Odoo, Excel) to operational record governance'
+    ]
+  },
+  {
+    period: 'September 2022 – November 2024',
+    title: 'Multi-Product Management & MVP Delivery',
+    organization: 'Davetech Solutions',
+    summary:
+      'Owned product definition under senior management oversight across five client engagements through MVP stage: e-commerce, talent marketplace, fitness trainer booking, website auditing, and regulatory monitoring.',
+    learnings: [
+      'Gathered and clarified client requirements into PRDs, FRDs, user journeys, and wireframes',
+      'Wrote user stories, acceptance criteria, and technical engineering tickets',
+      'Conducted design-to-build reviews against Figma, staging QA, defect triage, and MVP releases'
+    ]
+  },
+  {
+    period: '2024 – 2025',
+    title: 'Formal Frontend Engineering Foundations',
+    organization: 'AltSchool Africa, School of Engineering',
+    summary:
+      'Completed structured engineering training covering modern JavaScript (ES6+), React application architecture, browser DOM APIs, state management, and Git version control.',
+    learnings: [
+      'Built component-driven interfaces, modular layouts, and state management patterns',
+      'Applied web accessibility standards (WCAG AA), responsive design systems, and network optimization'
+    ]
+  },
+  {
+    period: 'June 2024 – June 2025',
+    title: 'Business Analysis & Process Redesign',
+    organization: 'Ahonsi & Co. (UK Consulting Engagements)',
+    summary:
+      'Delivered business process consulting across UK social housing, property management, legal services, HR, and utilities, uncovering operational inefficiencies and designing audit-ready governance frameworks.',
+    learnings: [
+      'Investigated 1,900 municipal garage assets, uncovering a 37% misclassification rate and restoring 4–5 years of missing visibility',
+      'Deconstructed statutory leasehold enfranchisement across 12 deadlines, 4 dispute pathways, and 7+ stakeholder groups',
+      'Used SQL and Python alongside advanced Excel for record extraction, data cleaning, and reconciliation'
+    ]
+  },
+  {
+    period: 'December 2024 – May 2025',
+    title: 'Product & Project Management Execution',
+    organization: 'Table4Thirteen (Nigeria & UK)',
+    summary:
+      'Owned product and project execution from ideation through launch for an invitation-only dining and founder networking club built around a signature 13-seat format.',
+    learnings: [
+      'Translated high-touch luxury membership experiences into repeatable operating workflows and website specifications',
+      'Coordinated developers, creatives, and international vendors across Nigeria, London, and Manchester',
+      'Coordinated 12 events, generated 180+ leads, achieved a 28% booking rate, and supported a £5,000 seed raise'
+    ]
+  },
+  {
+    period: 'October 2025 – October 2026',
+    title: 'Technical Product Management',
+    organization: 'Emerj LLC (StoryTime, Legal WatchDog, EnergyIQ, Synaptra)',
+    summary:
+      'Led cross-functional product delivery following the HNG programme, managing 60+ contributor squads and owning PRDs/FRDs/TRDs, engineering ticket decomposition, API contracts, cross-platform QA, and store releases.',
+    learnings: [
+      'Coordinated 60+ contributor multi-disciplinary squads across mobile, web, QA, DevOps, and operations for StoryTime for Kids',
+      'Conducted field user research on solar installations (EnergyIQ) and de-risked feasibility by pivoting to a hybrid hardware/software approach',
+      'Authored grounded architectural specifications for regulatory tech (Legal WatchDog) and VR cognitive health concepts (Synaptra)'
+    ]
+  },
+  {
+    period: 'June 2026 – September 2026',
+    title: 'Technical Product Management & Prototyping',
+    organization: 'PriceX (Independent Product Engagement)',
+    summary:
+      'Led end-to-end product discovery, requirements specification, and hands-on interactive prototyping for an e-commerce platform designed around offline Nigerian merchants transitioning to digital commerce.',
+    learnings: [
+      'Personally developed a functional end-to-end application prototype using AI-assisted tools (Stitch and Google AI Studio) to demonstrate the proposed product experience',
+      'Authored full PRD, FRD, TRD, screen-by-screen specifications, design system, and REST API payload contracts',
+      'Designed workflows adapted to offline operating conditions and seller-data protection considerations under Nigerian regulations',
+      'Demonstrated the working prototype directly to the client and developers to clarify requirements and align on engineering execution'
+    ]
+  },
+  {
+    period: 'March 2026 – November 2026',
+    title: 'Technical Product Management & Assessment Systems',
+    organization: 'SkillSift',
+    summary:
+      'Authored comprehensive PRDs, FRDs, and TRDs for an AI-powered talent verification pipeline, maintained relational database schemas, specified Argon2 authentication and 3-stage proctoring rules, managed 114+ developer tickets, and resolved assessment scoring engine miscalibrations in staging.',
+    learnings: [
+      'Maintained entity-relationship schemas and 114+ engineering tickets across 7 frontend developers without specification drift',
+      'Designed three-stage candidate assessment flows with proctoring violation gates and automated submission thresholds',
+      'Diagnosed and resolved staging assessment scoring rubrics and employability tier calibrations ahead of launch'
+    ]
+  }
+];
 
 const fourDimensions = [
   {
@@ -250,10 +352,13 @@ export const AboutPage: React.FC = () => {
 
         <OrnamentalDivider variant="floral" />
 
-        {/* 5. THE PATH HERE — CHRONOLOGICAL PROGRESSION */}
-        <section className="space-y-7">
+        {/* 5. THE PATH HERE — CHRONOLOGICAL PROGRESSION WITH BOTANICAL ENGRAVINGS */}
+        <section className="relative space-y-8">
+          {/* Delicate botanical stem extending gently into upper-right whitespace */}
+          <BotanicalVineTopRight className="hidden sm:block absolute -top-2 right-0 lg:right-4 w-36 lg:w-48 h-auto opacity-80" />
+
           <PullUpSection duration={600} distance={20}>
-            <div className="max-w-3xl space-y-2">
+            <div className="max-w-3xl space-y-2 relative z-10">
               <div className="inline-flex items-center gap-2 font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32]">
                 <BotanicalSprig className="w-4 h-4" />
                 <span>Chronology · Folio IV</span>
@@ -264,45 +369,58 @@ export const AboutPage: React.FC = () => {
             </div>
           </PullUpSection>
 
-          <div className="relative border-l border-dashed border-[rgba(75,48,33,0.36)] ml-2 sm:ml-3 pl-6 sm:pl-9 space-y-8">
-            {trajectoryMilestones.map((milestone, idx) => (
-              <PullUpSection key={`${milestone.period}-${milestone.title}`} delay={idx * 35} duration={600} distance={18}>
-                <article className="relative space-y-2">
-                  <span
-                    className="absolute -left-[29px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rotate-45 border border-[#762F32] bg-[#EFE1C6]"
-                    aria-hidden="true"
-                  />
+          <div className="relative">
+            {/* Climbing botanical vine curling softly along the outer left edge of the timeline */}
+            <BotanicalVineMarginLeft className="hidden xl:block absolute top-6 -left-12 w-14 h-[46%] opacity-80" />
+            <BotanicalVineMarginLeft className="hidden xl:block absolute bottom-10 -left-12 w-14 h-[42%] -scale-y-100 opacity-75" />
 
-                  <div className="flex flex-wrap items-center gap-2 font-archive text-[11px] text-[#6C4D35]">
-                    <span className="tabular-nums text-[#762F32]">{milestone.period}</span>
-                    {milestone.organization && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#4B3021]">{milestone.organization}</span>
-                      </>
+            {/* Complementary botanical vine growing gently into the right-hand whitespace */}
+            <BotanicalVineMarginRight className="hidden lg:block absolute top-16 right-0 xl:right-6 w-16 xl:w-20 h-[44%] opacity-80" />
+            <BotanicalVineMarginRight className="hidden lg:block absolute bottom-12 right-2 xl:right-10 w-14 xl:w-16 h-[38%] -scale-y-100 opacity-75" />
+
+            {/* Resting botanical leaf cluster tucked cleanly beneath the final milestone */}
+            <BotanicalVineBottomLeft className="absolute -bottom-8 left-0 sm:left-2 w-32 sm:w-44 h-auto opacity-75" />
+
+            <div className="relative z-10 border-l border-dashed border-[rgba(75,48,33,0.36)] ml-2 sm:ml-3 pl-6 sm:pl-9 pb-6 space-y-8">
+              {pathHereMilestones.map((milestone, idx) => (
+                <PullUpSection key={`${milestone.period}-${milestone.organization}`} delay={idx * 35} duration={600} distance={18}>
+                  <article className="relative space-y-2">
+                    <span
+                      className="absolute -left-[29px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rotate-45 border border-[#762F32] bg-[#EFE1C6]"
+                      aria-hidden="true"
+                    />
+
+                    <div className="flex flex-wrap items-center gap-2 font-archive text-[11px] text-[#6C4D35]">
+                      <span className="tabular-nums text-[#762F32]">{milestone.period}</span>
+                      {milestone.organization && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#4B3021]">{milestone.organization}</span>
+                        </>
+                      )}
+                    </div>
+
+                    <h3 className="font-display text-lg sm:text-xl text-[#362015] leading-snug">
+                      {milestone.title}
+                    </h3>
+
+                    <p className="font-editorial text-sm sm:text-[14.5px] text-[#4B3021] leading-relaxed max-w-4xl">
+                      {milestone.summary}
+                    </p>
+
+                    {milestone.learnings && milestone.learnings.length > 0 && (
+                      <ul className="pt-1 space-y-1 font-editorial text-[13px] sm:text-[13.5px] text-[#5B3D2C] pl-4 list-disc marker:text-[#762F32]/75 max-w-4xl">
+                        {milestone.learnings.map((item, lIdx) => (
+                          <li key={lIdx} className="leading-relaxed">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     )}
-                  </div>
-
-                  <h3 className="font-display text-lg sm:text-xl text-[#362015] leading-snug">
-                    {milestone.title}
-                  </h3>
-
-                  <p className="font-editorial text-sm sm:text-[14.5px] text-[#4B3021] leading-relaxed max-w-4xl">
-                    {milestone.summary}
-                  </p>
-
-                  {milestone.learnings && milestone.learnings.length > 0 && (
-                    <ul className="pt-1 space-y-1 font-editorial text-[13px] sm:text-[13.5px] text-[#5B3D2C] pl-4 list-disc marker:text-[#762F32]/75 max-w-4xl">
-                      {milestone.learnings.map((item, lIdx) => (
-                        <li key={lIdx} className="leading-relaxed">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </article>
-              </PullUpSection>
-            ))}
+                  </article>
+                </PullUpSection>
+              ))}
+            </div>
           </div>
         </section>
 
