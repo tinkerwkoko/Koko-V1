@@ -3,20 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   ExternalLink,
   ChevronDown,
-  FileText,
-  ArrowUpRight,
   ArrowRight
 } from 'lucide-react';
 import { experienceData } from '../data/experience';
-import { trajectoryMilestones } from '../data/trajectory';
 import { PullUpSection } from '../components/PullUpSection';
 import {
   OrnamentalDivider,
   BotanicalSprig,
-  CornerFlourishes,
-  ScallopedLabelButton
+  CornerFlourishes
 } from '../components/VintageOrnaments';
-import { RESUME_URL } from '../data/links';
 
 interface Pillar {
   id: string;
@@ -50,19 +45,8 @@ const pillars: Pillar[] = [
     ]
   },
   {
-    id: 'swe',
-    numeral: 'III',
-    title: 'Software Engineering & Systems',
-    teaser: 'Full-stack prototypes, schema design, REST API contracts, auth flows & modern frontend/backend integration.',
-    fullText: [
-      'I build interactive frontend products and use AI models and AI-assisted coding tools to develop full-stack prototypes.',
-      'I work with entity-relationship schemas, REST API contracts, authentication flows, state management, and frontend/backend integration to translate product requirements into functional applications.',
-      'Work with structured JSON architectures and coding agents to support technical and data-related workflows.'
-    ]
-  },
-  {
     id: 'data',
-    numeral: 'IV',
+    numeral: 'III',
     title: 'AI & Data Workflows',
     teaser: 'Extracting, cleaning, reconciling inconsistent records via Python, SQL, and data analysis.',
     fullText: [
@@ -92,31 +76,24 @@ export const ExperiencePage: React.FC = () => {
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12 sm:space-y-14">
         {/* Header */}
         <PullUpSection duration={650} distance={24}>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
-                <BotanicalSprig className="w-4 h-4" />
-                <span>Chronicle of Service · Professional Ledger</span>
-              </div>
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
-                Chronicle &amp; Capabilities
-              </h1>
-              <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-                Recorded appointments and delivery history across technical product/project management, business analysis, software development, and systems engineering.
-              </p>
+          <div className="max-w-4xl space-y-3.5">
+            <div className="inline-flex items-center gap-2 font-archive text-[11px] tracking-[0.12em] uppercase text-[#762F32]">
+              <BotanicalSprig className="w-4 h-4" />
+              <span>Folio III · Professional Record</span>
             </div>
-
-            <div className="shrink-0">
-              <ScallopedLabelButton
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                title="Peruse or download official Curriculum Vitae (PDF)"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Curriculum Vitae (PDF)</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </ScallopedLabelButton>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
+              Experience &amp; Impact
+            </h1>
+            <div className="space-y-3 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
+              <p>
+                My experience spans technical product management, product development, business analysis and project delivery across SaaS, e-commerce, consumer technology, talent technology, energy and business operations.
+              </p>
+              <p>
+                I have owned product areas, led multidisciplinary teams, managed junior product managers and worked with founders, executives and cross-functional teams to move products and business initiatives from definition to delivery. My work has involved both the commercial questions behind a product and the technical and operational decisions required to make it work.
+              </p>
+              <p>
+                This is a record of the products, teams and business problems I have worked on, and the outcomes of that work.
+              </p>
             </div>
           </div>
         </PullUpSection>
@@ -141,16 +118,26 @@ export const ExperiencePage: React.FC = () => {
             </div>
           </PullUpSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {pillars.map((pillar) => {
               const expanded = !!openPillars[pillar.id];
               return (
-                <button
-                  type="button"
+                <div
+                  role="button"
+                  tabIndex={0}
                   key={pillar.id}
-                  onClick={() => togglePillar(pillar.id)}
+                  onClick={() => {
+                    if (window.getSelection()?.toString()) return;
+                    togglePillar(pillar.id);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      togglePillar(pillar.id);
+                    }
+                  }}
                   aria-expanded={expanded}
-                  className={`relative paper-catalogue paper-layered text-left p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer ${
+                  className={`relative paper-catalogue paper-layered text-left p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer select-text ${
                     expanded
                       ? 'ring-1 ring-[#762F32]/50'
                       : 'hover:-translate-y-0.5'
@@ -192,7 +179,7 @@ export const ExperiencePage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -234,14 +221,17 @@ export const ExperiencePage: React.FC = () => {
                     role="button"
                     tabIndex={0}
                     aria-expanded={expanded}
-                    onClick={() => toggleExp(exp.company)}
+                    onClick={() => {
+                      if (window.getSelection()?.toString()) return;
+                      toggleExp(exp.company);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         toggleExp(exp.company);
                       }
                     }}
-                    className="p-5 sm:p-6 cursor-pointer select-none"
+                    className="p-5 sm:p-6 cursor-pointer select-text"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-dotted border-[rgba(75,48,33,0.26)] pb-3.5">
                       <div>
@@ -273,10 +263,13 @@ export const ExperiencePage: React.FC = () => {
                       <div className="flex items-center gap-3">
                         <div className="font-archive text-[11px] text-[#6C4D35] sm:text-right">
                           <div className="text-[#362015] tabular-nums">{exp.period}</div>
-                          <div>
-                            {exp.arrangement}
-                            {exp.location ? ` · ${exp.location}` : ''}
-                          </div>
+                          {(exp.arrangement || exp.location) && (
+                            <div>
+                              {exp.arrangement}
+                              {exp.arrangement && exp.location ? ' · ' : ''}
+                              {exp.location ?? ''}
+                            </div>
+                          )}
                         </div>
                         <ChevronDown
                           className={`w-4 h-4 text-[#6C4D35] shrink-0 transition-transform duration-300 ${
@@ -299,42 +292,45 @@ export const ExperiencePage: React.FC = () => {
                   >
                     <div className="overflow-hidden">
                       <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[rgba(75,48,33,0.18)] space-y-5 bg-[rgba(217,197,164,0.2)] rounded-b-[14px]">
-                        <div className="space-y-2">
-                          <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#762F32] block">
-                            Core Responsibilities &amp; Delivery
-                          </span>
-                          <ul className="space-y-1.5 font-editorial text-sm text-[#4B3021] pl-4 list-disc marker:text-[#762F32]">
-                            {exp.responsibilities.map((resp, rIdx) => (
-                              <li key={rIdx} className="leading-relaxed">
-                                {resp}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        {exp.responsibilities.length > 0 && (
+                          <div className="space-y-2">
+                            <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#762F32] block">
+                              Core Responsibilities &amp; Delivery
+                            </span>
+                            <ul className="space-y-1.5 font-editorial text-sm text-[#4B3021] pl-4 list-disc marker:text-[#762F32]">
+                              {exp.responsibilities.map((resp, rIdx) => (
+                                <li key={rIdx} className="leading-relaxed">
+                                  {resp}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
 
                         {exp.workstreams && exp.workstreams.length > 0 && (
-                          <div className="space-y-2.5 pt-1">
-                            <span className="font-archive text-[10px] tracking-[0.11em] uppercase text-[#6C4D35] block">
-                              Assigned Workstreams
-                            </span>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <div className="space-y-3 pt-1">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                               {exp.workstreams.map((ws, wIdx) => (
-                                <div key={wIdx} className="paper-catalogue p-3.5 space-y-1.5">
-                                  <div className="flex items-baseline justify-between gap-2">
-                                    <h4 className="font-display text-sm text-[#362015]">
-                                      {ws.title}
+                                <div key={wIdx} className="paper-catalogue p-4 sm:p-5 space-y-2.5">
+                                  <div className="flex items-baseline justify-between gap-2 border-b border-dotted border-[rgba(75,48,33,0.24)] pb-2">
+                                    <h4 className="font-display text-base text-[#362015]">
+                                      {ws.title}{' '}
+                                      <span className="font-editorial font-normal text-sm text-[#6C4D35]">
+                                        | {ws.type}
+                                      </span>
                                     </h4>
-                                    <span className="font-archive text-[10px] uppercase tracking-wider text-[#6C4D35] shrink-0">
-                                      {ws.type}
-                                    </span>
                                   </div>
-                                  <p className="font-editorial text-xs text-[#4B3021] leading-relaxed">
-                                    {ws.summary}
-                                  </p>
-                                  {ws.contributions && (
-                                    <ul className="mt-1 space-y-0.5 font-editorial text-xs text-[#4B3021] pl-3.5 list-disc marker:text-[#6C4D35]">
+                                  {ws.summary && (
+                                    <p className="font-editorial text-sm text-[#362015] leading-relaxed">
+                                      {ws.summary}
+                                    </p>
+                                  )}
+                                  {ws.contributions && ws.contributions.length > 0 && (
+                                    <ul className="space-y-1.5 font-editorial text-sm text-[#4B3021] pl-4 list-disc marker:text-[#762F32]">
                                       {ws.contributions.map((c, cIdx) => (
-                                        <li key={cIdx}>{c}</li>
+                                        <li key={cIdx} className="leading-relaxed">
+                                          {c}
+                                        </li>
                                       ))}
                                     </ul>
                                   )}
@@ -374,64 +370,27 @@ export const ExperiencePage: React.FC = () => {
           </div>
         </section>
 
-        <OrnamentalDivider variant="double" />
-
-        {/* SECTION 3: DEVELOPMENT TRAJECTORY */}
-        <section className="space-y-6">
-          <PullUpSection duration={600} distance={20}>
-            <div>
-              <span className="font-archive text-[10px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                Chronology
-              </span>
-              <h2 className="font-display text-2xl text-[#362015] mt-0.5">
-                Progression Over Time
-              </h2>
-            </div>
-          </PullUpSection>
-
-          <div className="relative border-l border-dashed border-[rgba(75,48,33,0.36)] ml-2 sm:ml-3 pl-6 sm:pl-8 space-y-6">
-            {trajectoryMilestones.map((milestone, idx) => (
-              <div key={idx} className="relative space-y-1">
-                <span
-                  className="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rotate-45 border border-[#762F32] bg-[#EFE1C6]"
-                  aria-hidden="true"
-                />
-                <div className="flex flex-wrap items-center gap-2 font-archive text-[11px] text-[#6C4D35]">
-                  <span className="tabular-nums text-[#762F32]">{milestone.period}</span>
-                  {milestone.organization && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="text-[#4B3021]">{milestone.organization}</span>
-                    </>
-                  )}
-                </div>
-                <h3 className="font-display text-base sm:text-lg text-[#362015]">
-                  {milestone.title}
-                </h3>
-                <p className="font-editorial text-sm text-[#4B3021] leading-relaxed max-w-3xl">
-                  {milestone.summary}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <OrnamentalDivider variant="fleuron" />
 
-        {/* Footer Archive Cross-links */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
-            <Link to="/skills-tools" className="archive-link text-[#4B3021]">
-              Compendium of Skills &amp; Instruments →
-            </Link>
-            <Link to="/education-recognition" className="archive-link text-[#4B3021]">
-              Scholastic Record &amp; Distinctions →
+        {/* Closing Note & Archive Cross-links */}
+        <div className="space-y-5">
+          <p className="font-editorial italic text-sm text-[#6C4D35]">
+            Education and professional development are documented separately.
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
+              <Link to="/skills-tools" className="archive-link text-[#4B3021]">
+                Compendium of Skills &amp; Instruments →
+              </Link>
+              <Link to="/education-recognition" className="archive-link text-[#4B3021]">
+                Scholastic Record &amp; Distinctions →
+              </Link>
+            </div>
+            <Link to="/projects" className="btn-outline-ink">
+              <span>Examine Selected Work</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <Link to="/projects" className="btn-outline-ink">
-            <span>Examine Selected Work</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
       </div>
     </div>

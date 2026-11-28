@@ -211,7 +211,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           )}
 
           {/* Concise Editorial Summary */}
-          <p className="font-editorial text-[14px] sm:text-[14.5px] text-[#4B3021] leading-relaxed line-clamp-3">
+          <p className="font-editorial text-[14px] sm:text-[14.5px] text-[#4B3021] leading-relaxed">
             {project.summary}
           </p>
         </div>
@@ -254,7 +254,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           to={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 font-editorial text-[13.5px] font-semibold text-[#362015] group-hover:text-[#762F32] archive-link"
         >
-          <span>{variant === 'dossier' ? 'Open dossier' : 'Examine case study'}</span>
+          <span>{variant === 'dossier' ? 'Open Dossier' : 'Examine Case Study'}</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
 

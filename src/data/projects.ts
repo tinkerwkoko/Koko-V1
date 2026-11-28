@@ -10,7 +10,7 @@ export const projectsData: Project[] = [
     showStatusBadge: true,
     showRoleOnCard: true,
     summary:
-      'See beyond the transaction. A B2B financial-crime investigation platform in active development for Nigerian commercial banks to trace multi-account fund flows, connect related activity, and organise reviewable evidence.',
+      'A financial investigation platform in active development for Nigerian commercial banks. Designed to help investigation teams trace multi-account fund flows, identify connected activity and organise evidence for human review.',
     role: 'Product Manager & Business Analyst',
     timeframe: 'Active Development',
     featured: true,
@@ -54,7 +54,7 @@ export const projectsData: Project[] = [
     showStatusBadge: true,
     showRoleOnCard: true,
     summary:
-      'A full-stack academic learning platform designed around university course structures.',
+      'A full-stack academic learning platform structured around university course delivery, course materials and student learning workflows.',
     role: 'Founder, Product Manager & Full-Stack Developer',
     timeframe: '2026 – Present',
     featured: true,
@@ -92,12 +92,12 @@ export const projectsData: Project[] = [
   {
     slug: 'skillsift',
     title: 'SkillSift',
-    category: 'Product Management · Verified Talent Pipeline',
+    category: 'Talent Technology · Assessment & Discovery',
     categories: ['PM'],
-    status: 'In development',
+    status: 'Case study',
     summary:
-      'A verified talent pipeline for early-career African professionals, featuring 3-stage AI evaluations, composite scoring, entity-relationship schemas, and role-specific onboarding.',
-    role: 'Technical Product Manager',
+      'A talent platform for early-career African professionals, bringing together candidate and employer onboarding, structured assessments, AI-assisted scoring and talent discovery.',
+    role: 'Product Lead / Technical Product Manager',
     timeframe: 'March 2026 – Present',
     featured: true,
     coverImage: '/assets/aistudio/image_2c8745a6.png',
@@ -140,12 +140,12 @@ export const projectsData: Project[] = [
   {
     slug: 'storytime-for-kids',
     title: 'StoryTime for Kids',
-    category: 'Product Management · Mobile Product',
+    category: 'Consumer Technology · Subscription Product',
     categories: ['PM', 'Software Dev'],
     status: 'Live product',
     summary:
-      "A children's reading mobile application taken from product definition through cross-platform iOS and Android store delivery across a 60+ contributor organisation.",
-    role: 'Lead Product Manager',
+      "A children's reading application taken from product definition through iOS and Android launch in six months. The product combines a free reading experience with a recurring subscription library.",
+    role: 'Technical Product Manager',
     timeframe: '2024 – Present',
     featured: true,
     coverImage: '/assets/aistudio/Frame_30417_02b4b174.png',
@@ -187,11 +187,11 @@ export const projectsData: Project[] = [
   {
     slug: 'ealing-council',
     title: 'UK Council Garage Asset Reconciliation',
-    category: 'Business Process Analysis · Asset Audit & Reconciliation',
+    category: 'Business Intelligence · Data Quality & Migration',
     categories: ['BA'],
     status: 'Case study',
     summary:
-      'A consulting engagement at Ahonsi & Co. investigating a municipal portfolio of 1,900 garage assets, uncovering a 37% misclassification rate and restoring 4–5 years of missing visibility.',
+      'A consulting engagement at Ahonsi & Co involving the analysis and reconciliation of 1,900 municipal garage asset records. The work uncovered a 37% misclassification rate and exposed gaps in historical asset visibility.',
     role: 'Business Analyst / Business Process Analyst',
     timeframe: '2024 – 2025',
     featured: true,
@@ -273,12 +273,12 @@ export const projectsData: Project[] = [
   {
     slug: 'pricex',
     title: 'PriceX',
-    category: 'Technical Product Management · Offline-First Commerce',
+    category: 'Product Consulting · Business Analysis · Merchant Commerce',
     categories: ['PM'],
     status: 'Case study',
     summary:
-      'An e-commerce product designed around the practical realities of offline Nigerian merchants, with end-to-end PRD/FRD/TRD specs and an interactive working application prototype.',
-    role: 'Technical Product Manager',
+      'A consulting engagement focused on shaping an e-commerce solution around the realities of Nigerian merchants. The work involved examining merchant operations, identifying needs around intermittent connectivity and multi-location inventory, and translating business findings into product workflows, technical specifications and an interactive prototype.',
+    role: 'Product & Business Consultant / Technical Product Manager',
     timeframe: 'June – September 2026',
     featured: true,
     accentVisual: 'workflow',

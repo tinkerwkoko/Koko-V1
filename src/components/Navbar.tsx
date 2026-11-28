@@ -3,17 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { scrollToTop } from './SmoothScroll';
 
-const primaryNavLinks = [
+const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Projects', path: '/projects' },
   { label: 'Experience', path: '/experience' },
-  { label: 'Correspondence', path: '/contact' }
-];
-
-const mobileExtraLinks = [
   { label: 'Skills & Instruments', path: '/skills-tools' },
-  { label: 'Scholastic Record', path: '/education-recognition' }
+  { label: 'Scholastic Record', path: '/education-recognition' },
+  { label: 'Correspondence', path: '/contact' }
 ];
 
 export const Navbar: React.FC = () => {
@@ -77,12 +74,12 @@ export const Navbar: React.FC = () => {
             <span>Kosiso’s Archive</span>
           </Link>
 
-          {/* Zone 2: Editorial Navigation (About before Projects) */}
+          {/* Zone 2: Complete Editorial Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 lg:gap-9 text-[15px] font-editorial"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] xl:text-[14.5px] font-editorial"
           >
-            {primaryNavLinks.map((link) => {
+            {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
@@ -120,7 +117,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden min-w-[42px] min-h-[42px] rounded-full flex items-center justify-center bg-[#F6ECD8]/75 border border-[#4B3021]/35 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] shadow-xs transition-colors cursor-pointer"
+              className="lg:hidden min-w-[42px] min-h-[42px] rounded-full flex items-center justify-center bg-[#F6ECD8]/75 border border-[#4B3021]/35 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] shadow-xs transition-colors cursor-pointer"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -143,12 +140,12 @@ export const Navbar: React.FC = () => {
       {/* Mobile Stationery Drawer */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden paper-catalogue rounded-none border-x-0 border-t-0 px-5 pt-3 pb-6 shadow-md"
+          className="lg:hidden paper-catalogue rounded-none border-x-0 border-t-0 px-5 pt-3 pb-6 shadow-md"
           role="dialog"
           aria-label="Mobile Navigation"
         >
           <nav className="flex flex-col divide-y divide-[#4B3021]/15">
-            {[...primaryNavLinks, ...mobileExtraLinks].map((link) => {
+            {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link

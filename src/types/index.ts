@@ -126,7 +126,7 @@ export interface TrajectoryMilestone {
 export interface ExperienceSubItem {
   title: string;
   type: string;
-  summary: string;
+  summary?: string;
   contributions: string[];
   tools?: string[];
 }
@@ -135,7 +135,7 @@ export interface ExperienceEntry {
   company: string;
   role: string;
   period: string;
-  arrangement: string;
+  arrangement?: string;
   location?: string;
   website?: string;
   summary: string;

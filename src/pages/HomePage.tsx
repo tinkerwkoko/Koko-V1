@@ -22,33 +22,33 @@ const selectedExperienceHighlights = [
     code: '01',
     period: 'March 2026 – November 2026',
     company: 'SkillSift',
-    role: 'Technical Product Manager',
+    role: 'Product Lead / Technical Product Manager',
     summary:
-      'Worked on a talent platform connecting early-career African professionals with employers. Led product definition and technical delivery across authentication, talent onboarding, employer onboarding and the talent dashboard.'
+      'Owned core product areas across a talent technology platform, leading product definition and delivery across candidate and employer experiences, assessments and talent discovery.'
   },
   {
     code: '02',
-    period: 'June 2026 – September 2026',
-    company: 'PriceX',
-    role: 'Technical Product Manager',
-    summary:
-      'Led product development for an e-commerce platform serving Nigerian merchants. Conducted merchant research, defined technical specifications and built an AI-assisted prototype to demonstrate the proposed solution.'
-  },
-  {
-    code: '03',
     period: 'October 2025 – October 2026',
     company: 'Emerj LLC',
     role: 'Technical Product Manager',
     summary:
-      "Worked across client and incubator products, including StoryTime, a children's reading app taken from concept to App Store and Google Play launch in six months."
+      'Led product work across consumer technology and energy solutions, including the development and launch of StoryTime. Combined cross-functional delivery leadership with product analytics, user research and technical product decisions.'
+  },
+  {
+    code: '03',
+    period: 'June 2026 – September 2026',
+    company: 'PriceX',
+    role: 'Technical Product Manager',
+    summary:
+      'Led product discovery and definition for a merchant-focused e-commerce platform. Worked through business and operational needs, translated research into product workflows and technical specifications, and developed an AI-assisted prototype.'
   },
   {
     code: '04',
-    period: 'November 2025 – May 2026',
+    period: 'December 2024 – May 2025',
     company: 'Table4Thirteen',
-    role: 'Product Manager & Project Manager',
+    role: 'Product & Operations Lead',
     summary:
-      "Managed product and operational delivery for an invitation-only members' community. Coordinated 12 events across Nigeria and the UK, working with 15+ vendors and generating 180+ leads."
+      'Led product and operational execution for an invite-only dining and membership concept. Delivered seven events across Nigeria and the UK, built a network of 15+ vendors and contributed to generating more than 180 leads.'
   }
 ];
 
@@ -220,17 +220,21 @@ export const HomePage: React.FC = () => {
                   Technical Product Manager | AI Product Manager | Project Manager | Business Analyst
                 </p>
 
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-[42px] xl:text-[46px] text-[#362015] leading-[1.13] text-balance">
-                  Building a product takes more than a good idea. It takes the right decisions at every stage.
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-[40px] xl:text-[44px] text-[#362015] leading-[1.13] text-balance">
+                  I lead product development, turning business priorities into products teams can build and take to market.
                 </h1>
 
-                <div className="space-y-3.5 max-w-[76ch] font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-[1.78]">
+                <div className="space-y-3.5 max-w-[78ch] font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-[1.78]">
                   <p>
-                    I help businesses build better products, improve existing systems and get complex work moving. My experience spans SaaS, e-commerce, consumer technology, talent technology and energy, across product strategy, business analysis, technical delivery and AI product development.
+                    I work with founders and product teams to set direction, make product and technical decisions, and lead delivery across engineering, design, data and business functions. My experience spans SaaS, e-commerce, talent technology, consumer applications and operational systems.
                   </p>
 
                   <p>
-                    I build with AI, too, using it to prototype ideas, test concepts and develop solutions. Whether you&apos;re a founder shaping a new product, an established team that needs stronger product leadership or a company looking for someone to take ownership and move delivery forward, I can help.
+                    Having worked with clients and teams across Africa, Europe, the UK and North America, I bring an adaptable approach to different markets, business environments and working cultures. I adjust how I work to the organisation, its people and the problem at hand, while keeping decisions and delivery focused on business outcomes.
+                  </p>
+
+                  <p>
+                    Alongside product delivery, I provide product and business consulting, helping organisations examine business challenges, assess opportunities, understand operational needs and translate findings into practical product or process solutions. I also work hands-on with AI-enabled products, using rapid prototyping and evaluation to test concepts and assess how AI capabilities translate into useful product experiences.
                   </p>
                 </div>
 
@@ -287,27 +291,21 @@ export const HomePage: React.FC = () => {
                 <span>FOLIO I · PREFATORY NOTE</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] text-[#362015] leading-[1.18] text-balance">
-                I work where business problems meet technical solutions.
+                Good product decisions require an understanding of the whole business.
               </h2>
             </div>
 
-            {/* Right Editorial Prose — Matching Full About Page Introduction */}
+            {/* Right Editorial Prose */}
             <div className="lg:col-span-7 space-y-4">
               <div className="space-y-4 font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-[1.8]">
                 <p className="editorial-dropcap">
-                  I&apos;m a Technical Product Manager, Project Manager and Business Analyst working across business analysis, product development and technical delivery.
+                  I am comfortable moving between a commercial conversation, a data question and a technical discussion. That range shapes how I evaluate opportunities, weigh trade-offs and help teams make decisions that hold up beyond the initial idea.
                 </p>
                 <p>
-                  My work sits between the people who understand a business problem, the people who need a solution and the teams responsible for building it. I help bring those perspectives together: understanding the problem, examining how existing processes and systems operate, defining what needs to change, and translating those decisions into requirements that can be implemented.
+                  Working across three continents has exposed me to different business contexts, stakeholder expectations and approaches to solving problems. It has broadened my perspective on how organisations operate and what successful product decisions need to account for.
                 </p>
                 <p>
-                  I have worked across SaaS, e-commerce, consumer applications, talent platforms and operational systems. This has involved product discovery, requirements definition, workflow design, technical documentation, stakeholder coordination, prototyping, testing and product improvement.
-                </p>
-                <p>
-                  My approach is grounded in understanding the context before proposing a solution. I want to know how a process currently works, where it breaks down, what users and stakeholders need, what the system must do, and what constraints the team has to work within.
-                </p>
-                <p>
-                  With a B.Sc. Computer Science background at Lagos State University, I bring technical fluency to this work. I use that foundation to engage with data models, business logic, APIs, system behaviour and implementation constraints. I also have hands-on experience with Python, SQL, JavaScript, TypeScript and software prototyping. This allows me to contribute to technical discussions and validate ideas without confusing product ownership with the engineering work of the wider team.
+                  My Computer Science background, combined with experience in product leadership and business analysis, gives me a practical understanding of the relationship between business objectives, user needs, data and technical implementation.
                 </p>
               </div>
 
@@ -330,19 +328,22 @@ export const HomePage: React.FC = () => {
       {/* 3. SELECTED WORK — ARCHIVAL PAPER OBJECTS */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12">
         <PullUpSection duration={650} distance={20}>
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
-            <div>
-              <span className="font-archive text-[10.5px] tracking-[0.12em] uppercase text-[#6C4D35] block">
-                Curated Dossiers
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+            <div className="max-w-2xl space-y-2">
+              <span className="font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32] block">
+                Folio II · Curated Dossiers
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl text-[#362015] mt-0.5">
+              <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
                 Selected Work
               </h2>
+              <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
+                A selection of products, technical solutions and analytical engagements I have helped shape, build or bring to delivery.
+              </p>
             </div>
 
             <Link
               to="/projects"
-              className="btn-outline-ink text-xs sm:text-sm"
+              className="btn-outline-ink text-xs sm:text-sm self-start md:self-auto shrink-0"
             >
               <span>Inspect Complete Catalogue ({projectsData.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -383,7 +384,7 @@ export const HomePage: React.FC = () => {
                   Selected Experience
                 </h2>
                 <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
-                  Product, project and business analysis experience across technology, commerce, consumer products and operations.
+                  A career spanning product leadership, technical delivery, business analysis and commercial operations.
                 </p>
               </div>
               <a
@@ -434,21 +435,29 @@ export const HomePage: React.FC = () => {
         <PullUpSection duration={650} distance={20}>
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-              <div className="max-w-2xl space-y-2">
+              <div className="max-w-3xl space-y-2.5">
                 <div className="font-archive text-[10.5px] tracking-[0.14em] uppercase text-[#762F32]">
-                  05 · WORKING METHOD
+                  Folio IV · Working Method
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl text-[#362015] leading-snug">
-                  From problem to implementation.
+                  Clarity in direction. Rigour in execution.
                 </h2>
-                <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
-                  A considered approach to understanding problems, defining solutions and working with teams to deliver them.
-                </p>
+                <div className="space-y-2 font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
+                  <p>
+                    I bring structure to ambiguous work, make important decisions visible and keep delivery connected to the outcomes a business needs.
+                  </p>
+                  <p>
+                    Explore the principles and practices behind how I work, from early product decisions to implementation and evaluation.
+                  </p>
+                  <p className="italic text-[#6C4D35]">
+                    A considered approach to understanding problems, defining solutions and working with teams to deliver them.
+                  </p>
+                </div>
               </div>
 
-              <div className="space-y-1 md:text-right shrink-0">
+              <div className="space-y-1.5 md:text-right shrink-0">
                 <div className="font-archive text-[10.5px] tracking-[0.08em] text-[#6C4D35]">
-                  A closer look at my working method
+                  A closer look at my working method.
                 </div>
                 <Link
                   to="/about#how-i-work"
@@ -511,11 +520,11 @@ export const HomePage: React.FC = () => {
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] text-[#362015] leading-[1.12] text-balance">
-              Have something worth building?
+              Let&apos;s discuss what needs to move forward.
             </h2>
 
             <p className="font-editorial text-[15px] sm:text-[16px] text-[#4B3021] leading-[1.82] text-balance">
-              Whether you&apos;re starting a product, looking to strengthen an existing team or searching for someone to lead product and technical delivery, I&apos;d be happy to hear from you.
+              Whether you are building a new product, strengthening an existing team or looking for experienced leadership across product, business consulting and technical delivery, I welcome a conversation.
             </p>
 
             <div className="pt-2 flex justify-center">
@@ -525,8 +534,8 @@ export const HomePage: React.FC = () => {
               </ScallopedLabelButton>
             </div>
 
-            <p className="font-editorial italic text-[13.5px] sm:text-sm text-[#6C4D35] pt-1">
-              Available for product, project and business analysis opportunities.
+            <p className="font-editorial italic text-[13.5px] sm:text-sm text-[#6C4D35] pt-1 leading-relaxed">
+              Open to full-time, contract and project-based opportunities across technical product management, AI product management, project management, business analysis and product or business consulting.
             </p>
 
             {/* Quiet Printed Page Colophon Marker */}
