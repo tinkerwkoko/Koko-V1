@@ -116,10 +116,6 @@ export const Footer: React.FC = () => {
                 Approach &amp; Skills
               </Link>
               <span aria-hidden="true">·</span>
-              <Link to="/education-recognition" className="hover:text-[#F4EAD6] transition-colors">
-                Scholastic Record
-              </Link>
-              <span aria-hidden="true">·</span>
               <Link to="/contact" className="hover:text-[#F4EAD6] transition-colors">
                 Correspondence
               </Link>

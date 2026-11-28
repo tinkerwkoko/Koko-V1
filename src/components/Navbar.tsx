@@ -9,7 +9,6 @@ const navLinks = [
   { label: 'Projects', path: '/projects' },
   { label: 'Experience', path: '/experience' },
   { label: 'Approach & Skills', path: '/approach-skills' },
-  { label: 'Scholastic Record', path: '/education-recognition' },
   { label: 'Correspondence', path: '/contact' }
 ];
 

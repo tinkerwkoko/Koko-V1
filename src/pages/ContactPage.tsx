@@ -37,6 +37,7 @@ export const ContactPage: React.FC = () => {
     subject: '',
     message: ''
   });
+  const [acknowledgementSent, setAcknowledgementSent] = useState(true);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
 
@@ -130,6 +131,7 @@ export const ContactPage: React.FC = () => {
         subject: cleanSubject,
         message: cleanMessage
       });
+      setAcknowledgementSent(Boolean(result?.acknowledgementSent));
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
       setHoneypot('');
@@ -157,7 +159,7 @@ export const ContactPage: React.FC = () => {
               Send a dispatch.
             </h1>
             <p className="font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-              Should you be shaping a product, untangling a complex operational process, or seeking counsel at the junction of business intent and technical execution, I should be glad to hear from you.
+              Whether you&apos;re shaping a product, working through a complex operational problem, or looking for someone who understands both business requirements and technical execution, I&apos;d be glad to hear from you.
             </p>
           </div>
         </PullUpSection>
@@ -170,11 +172,13 @@ export const ContactPage: React.FC = () => {
             <PullUpSection delay={60} duration={650} distance={22}>
               <div className="relative paper-directory p-6 space-y-5">
                 <CornerFlourishes className="text-[#4B3021]/30" />
-                <div className="flex items-center justify-between border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3">
                   <h2 className="font-archive text-xs tracking-[0.12em] uppercase text-[#362015]">
                     Direct Channels
                   </h2>
-                  <span className="font-archive text-[10px] text-[#762F32]">Lagos · Remote</span>
+                  <span className="font-archive text-[10px] text-[#762F32]">
+                    Lagos, Nigeria · Open to remote work
+                  </span>
                 </div>
 
                 <div className="space-y-4">
@@ -251,7 +255,7 @@ export const ContactPage: React.FC = () => {
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <FileText className="w-3.5 h-3.5 text-[#6C4D35] shrink-0" />
-                        <span>Peruse Curriculum Vitae (PDF)</span>
+                        <span>View my CV (PDF)</span>
                       </span>
                       <ExternalLink className="w-3 h-3 text-[#6C4D35]" />
                     </a>
@@ -266,7 +270,7 @@ export const ContactPage: React.FC = () => {
                   Availability Memorandum
                 </div>
                 <p className="font-editorial text-sm text-[#362015] leading-relaxed">
-                  Open to technical product/project management, business systems analysis, and software development mandates.
+                  Open to opportunities in technical product management, project delivery, business systems analysis and software development.
                 </p>
               </div>
             </PullUpSection>
@@ -278,13 +282,18 @@ export const ContactPage: React.FC = () => {
               <div className="relative paper-catalogue paper-layered p-6 sm:p-8">
                 <CornerFlourishes className="text-[#4B3021]/28" />
 
-                <div className="flex items-baseline justify-between border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3 mb-6">
-                  <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
-                    Compose a Dispatch
-                  </h2>
-                  <span className="font-hand text-2xl sm:text-3xl text-[#762F32]/85 select-none">
-                    Kosiso’s Desk
-                  </span>
+                <div className="border-b border-dotted border-[rgba(75,48,33,0.28)] pb-3.5 mb-6 space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2 className="font-display text-xl sm:text-2xl text-[#362015]">
+                      Compose a Dispatch
+                    </h2>
+                    <span className="font-hand text-2xl sm:text-3xl text-[#762F32]/85 select-none">
+                      Kosiso’s Desk
+                    </span>
+                  </div>
+                  <p className="font-editorial text-sm text-[#6C4D35]">
+                    Have something in mind? Leave me a message below.
+                  </p>
                 </div>
 
                 {submitted ? (
@@ -297,8 +306,15 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <p className="font-editorial text-sm text-[#4B3021] leading-relaxed">
-                      With thanks, <span className="font-semibold text-[#362015]">{submittedPayload.name}</span>. Your note has been delivered directly to Kosiso, and a duplicate copy has been dispatched to{' '}
-                      <span className="font-archive text-xs text-[#362015]">{submittedPayload.email}</span>.
+                      With thanks, <span className="font-semibold text-[#362015]">{submittedPayload.name}</span>. Your note has been delivered directly to Kosiso
+                      {acknowledgementSent ? (
+                        <>
+                          , and a confirmation copy has been sent to{' '}
+                          <span className="font-archive text-xs text-[#362015]">{submittedPayload.email}</span>.
+                        </>
+                      ) : (
+                        '.'
+                      )}
                     </p>
 
                     <div className="pt-2">
@@ -319,7 +335,16 @@ export const ContactPage: React.FC = () => {
                     {error && (
                       <div className="p-3.5 rounded-[8px] border border-[#762F32] bg-[rgba(118,47,50,0.08)] text-xs text-[#762F32] flex items-start gap-2.5">
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed font-editorial">{error}</span>
+                        <div className="space-y-1.5 leading-relaxed font-editorial">
+                          <p>{error}</p>
+                          <a
+                            href={getMailtoUrl()}
+                            className="inline-flex items-center gap-1 underline underline-offset-2 font-semibold text-[#362015] hover:text-[#762F32]"
+                          >
+                            <span>Send via your email client instead</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
                       </div>
                     )}
 
@@ -429,11 +454,13 @@ export const ContactPage: React.FC = () => {
                         )}
                       </ScallopedLabelButton>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-archive text-[11px] text-[#6C4D35] pt-1">
-                        <span>Delivered to kosiamamchukwu@gmail.com</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span className="font-editorial italic text-xs text-[#6C4D35]">
+                          Your message will be delivered to kosiamamchukwu@gmail.com.
+                        </span>
                         <a
                           href={getMailtoUrl()}
-                          className="archive-link inline-flex items-center gap-1 text-[#4B3021]"
+                          className="archive-link inline-flex items-center gap-1 font-archive text-[11px] text-[#4B3021]"
                         >
                           <span>Open in email client</span>
                           <ExternalLink className="w-3 h-3" />

@@ -8,7 +8,6 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { AcadHubCaseStudyPage } from './pages/AcadHubCaseStudyPage';
 import { ThreadlineCaseStudyPage } from './pages/ThreadlineCaseStudyPage';
 import { ApproachSkillsPage } from './pages/ApproachSkillsPage';
-import { EducationRecognitionPage } from './pages/EducationRecognitionPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
 import { SmoothScroll } from './components/SmoothScroll';
@@ -60,11 +59,6 @@ function RouteMetadata() {
         title: "SkillSift — Talent Directory | Kosiso's Archive",
         description:
           "Product specifications, entity-relationship schemas, multi-stage assessment workflows, and QA calibration for SkillSift."
-      },
-      '/education-recognition': {
-        title: "Scholastic Record & Distinctions | Kosiso's Archive",
-        description:
-          "University transcript standing, professional certifications, specialised instruction, honours, and scholarly research."
       },
       '/contact': {
         title: "Correspondence | Kosiso's Archive",
@@ -135,7 +129,6 @@ export default function App() {
               <Route path="/projects/threadline" element={<ThreadlineCaseStudyPage />} />
               <Route path="/projects/acadhub" element={<AcadHubCaseStudyPage />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/education-recognition" element={<EducationRecognitionPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/skills-tools" element={<Navigate to="/approach-skills" replace />} />
               <Route path="/about" element={<LegacyAboutRedirect />} />

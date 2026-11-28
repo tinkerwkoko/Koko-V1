@@ -344,9 +344,6 @@ export const ApproachSkillsPage: React.FC = () => {
             <Link to="/experience" className="archive-link text-[#4B3021]">
               Experience →
             </Link>
-            <Link to="/education-recognition" className="archive-link text-[#4B3021]">
-              Scholastic Record →
-            </Link>
           </div>
           <Link to="/contact" className="btn-outline-ink">
             <span>Correspondence</span>

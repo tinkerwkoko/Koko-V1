@@ -13,8 +13,8 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  // Middleware for parsing JSON request bodies
-  app.use(express.json());
+  // Middleware for parsing JSON request bodies with a safe size cap
+  app.use(express.json({ limit: '64kb' }));
 
   // Health check endpoint
   app.get('/api/health', (_req, res) => {

@@ -361,25 +361,17 @@ export const ExperiencePage: React.FC = () => {
 
         <OrnamentalDivider variant="fleuron" />
 
-        {/* Closing Note & Archive Cross-links */}
-        <div className="space-y-5">
-          <p className="font-editorial italic text-sm text-[#6C4D35]">
-            Education and professional development are documented separately.
-          </p>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
-              <Link to="/approach-skills" className="archive-link text-[#4B3021]">
-                Approach &amp; Skills →
-              </Link>
-              <Link to="/education-recognition" className="archive-link text-[#4B3021]">
-                Scholastic Record →
-              </Link>
-            </div>
-            <Link to="/projects" className="btn-outline-ink">
-              <span>Examine Selected Work</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+        {/* Archive Cross-links */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
+            <Link to="/approach-skills" className="archive-link text-[#4B3021]">
+              Approach &amp; Skills →
             </Link>
           </div>
+          <Link to="/projects" className="btn-outline-ink">
+            <span>Examine Selected Work</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </div>
