@@ -302,28 +302,34 @@ export const ApproachSkillsPage: React.FC = () => {
                     </h3>
                   </div>
 
-                  <ul
+                  <dl
                     className={
                       isWideGroup
-                        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-2.5'
-                        : 'grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5'
+                        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-3'
+                        : 'divide-y divide-dotted divide-[#4B3021]/20'
                     }
                   >
                     {group.instruments.map((instrument) => (
-                      <li
+                      <div
                         key={instrument.name}
-                        className="flex items-baseline gap-2.5 font-editorial text-[14.5px] text-[#362015] leading-snug py-1 border-b border-dotted border-[#4B3021]/18 last:border-b-0"
+                        className={
+                          isWideGroup
+                            ? 'pt-2.5 border-t border-dotted border-[#4B3021]/20 first:border-t-0 md:first:border-t'
+                            : 'py-2.5 first:pt-0 last:pb-0'
+                        }
                       >
-                        <span
-                          aria-hidden="true"
-                          className="text-[#762F32]/75 text-[10px] shrink-0"
-                        >
-                          ✦
-                        </span>
-                        <span>{instrument.name}</span>
-                      </li>
+                        <dt className="inline font-display text-[14px] text-[#362015]">
+                          {instrument.name}
+                          <span aria-hidden="true" className="text-[#762F32]/80 font-editorial">
+                            :
+                          </span>
+                        </dt>{' '}
+                        <dd className="inline font-editorial text-[13.5px] text-[#4B3021] leading-relaxed">
+                          {instrument.description}
+                        </dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 </article>
               );
             })}
