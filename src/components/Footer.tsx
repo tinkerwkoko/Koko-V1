@@ -1,11 +1,28 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { LINKEDIN_URL, GITHUB_URL, EMAIL_ADDRESS } from '../data/links';
+import { scrollToTop, scrollToElement } from './SmoothScroll';
 import footerFloralImg from '../assets/images/footer_vintage_floral_1795602821945.jpg';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleFooterAnchor = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+    if (path === '/' && location.pathname === '/') {
+      e.preventDefault();
+      if (location.hash) navigate('/', { replace: true });
+      scrollToTop(true);
+    } else if (path === '/#about' && location.pathname === '/') {
+      e.preventDefault();
+      if (location.hash !== '#about') navigate('/#about', { replace: true });
+      scrollToElement('about', -84);
+    }
+  };
 
   return (
     <footer className="relative z-10 w-full overflow-hidden bg-[#23150E] text-[#F4EAD6] border-t-2 border-[#4B3021]/60">
@@ -67,8 +84,23 @@ export const Footer: React.FC = () => {
               </a>
             </div>
 
-            <div className="flex flex-wrap md:justify-end items-center gap-x-4 gap-y-1.5 font-archive text-[11px] tracking-[0.07em] text-[#D9C5A4]/90">
-              <Link to="/about" className="hover:text-[#F4EAD6] transition-colors">
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap md:justify-end items-center gap-x-3.5 gap-y-1.5 font-archive text-[11px] tracking-[0.07em] text-[#D9C5A4]/90"
+            >
+              <Link
+                to="/"
+                onClick={(e) => handleFooterAnchor(e, '/')}
+                className="hover:text-[#F4EAD6] transition-colors"
+              >
+                Home
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                to="/#about"
+                onClick={(e) => handleFooterAnchor(e, '/#about')}
+                className="hover:text-[#F4EAD6] transition-colors"
+              >
                 About
               </Link>
               <span aria-hidden="true">·</span>
@@ -80,14 +112,18 @@ export const Footer: React.FC = () => {
                 Experience
               </Link>
               <span aria-hidden="true">·</span>
-              <Link to="/skills-tools" className="hover:text-[#F4EAD6] transition-colors">
-                Skills &amp; Instruments
+              <Link to="/approach-skills" className="hover:text-[#F4EAD6] transition-colors">
+                Approach &amp; Skills
               </Link>
               <span aria-hidden="true">·</span>
               <Link to="/education-recognition" className="hover:text-[#F4EAD6] transition-colors">
                 Scholastic Record
               </Link>
-            </div>
+              <span aria-hidden="true">·</span>
+              <Link to="/contact" className="hover:text-[#F4EAD6] transition-colors">
+                Correspondence
+              </Link>
+            </nav>
           </div>
         </div>
 

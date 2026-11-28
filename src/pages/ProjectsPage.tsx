@@ -30,9 +30,6 @@ export const ProjectsPage: React.FC = () => {
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-tight">
               Projects &amp; Case Studies
             </h1>
-            <p className="font-editorial text-base sm:text-[17px] text-[#4B3021] leading-relaxed">
-              Products, operational investigations, technical specifications, and software builds—chronicled from the original problem through decisions, architecture, and verified evidence.
-            </p>
           </header>
         </PullUpSection>
 

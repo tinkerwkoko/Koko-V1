@@ -281,7 +281,7 @@ export const HomePage: React.FC = () => {
       </div>
 
       {/* 2. ABOUT ME — DIRECTLY ON PAPER BODY ABOVE SELECTED WORK */}
-      <section id="about" className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
+      <section id="about" className="scroll-mt-24 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
         <PullUpSection duration={650} distance={20}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-center">
             {/* Left Editorial Heading Column — Vertically Centered Alongside Intro Prose */}
@@ -310,7 +310,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="pt-3 flex flex-wrap items-center gap-5">
-                <ScallopedLabelButton to="/about">
+                <ScallopedLabelButton to="/approach-skills">
                   <span>Read About My Approach</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </ScallopedLabelButton>
@@ -383,9 +383,6 @@ export const HomePage: React.FC = () => {
                 <h2 className="font-display text-2xl sm:text-3xl text-[#362015]">
                   Selected Experience
                 </h2>
-                <p className="font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
-                  A career spanning product leadership, technical delivery, business analysis and commercial operations.
-                </p>
               </div>
               <a
                 href={EXPERIENCE_URL}
@@ -440,27 +437,13 @@ export const HomePage: React.FC = () => {
                   Folio IV · Working Method
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl text-[#362015] leading-snug">
-                  Clarity in direction. Rigour in execution.
+                  How I approach the work
                 </h2>
-                <div className="space-y-2 font-editorial text-[14.5px] sm:text-[15.5px] text-[#4B3021] leading-relaxed">
-                  <p>
-                    I bring structure to ambiguous work, make important decisions visible and keep delivery connected to the outcomes a business needs.
-                  </p>
-                  <p>
-                    Explore the principles and practices behind how I work, from early product decisions to implementation and evaluation.
-                  </p>
-                  <p className="italic text-[#6C4D35]">
-                    A considered approach to understanding problems, defining solutions and working with teams to deliver them.
-                  </p>
-                </div>
               </div>
 
-              <div className="space-y-1.5 md:text-right shrink-0">
-                <div className="font-archive text-[10.5px] tracking-[0.08em] text-[#6C4D35]">
-                  A closer look at my working method.
-                </div>
+              <div className="shrink-0">
                 <Link
-                  to="/about#how-i-work"
+                  to="/approach-skills#how-i-work"
                   className="btn-outline-ink text-xs sm:text-sm"
                 >
                   <span>Read How I Work</span>

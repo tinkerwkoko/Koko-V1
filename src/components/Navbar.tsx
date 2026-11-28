@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { scrollToTop } from './SmoothScroll';
+import { scrollToTop, scrollToElement } from './SmoothScroll';
 
 const navLinks = [
   { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
+  { label: 'About', path: '/#about' },
   { label: 'Projects', path: '/projects' },
   { label: 'Experience', path: '/experience' },
-  { label: 'Skills & Instruments', path: '/skills-tools' },
+  { label: 'Approach & Skills', path: '/approach-skills' },
   { label: 'Scholastic Record', path: '/education-recognition' },
   { label: 'Correspondence', path: '/contact' }
 ];
@@ -17,6 +17,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -27,19 +28,56 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
+    if (path === '/') {
+      return location.pathname === '/' && location.hash !== '#about';
+    }
+    if (path === '/#about') {
+      return location.pathname === '/' && location.hash === '#about';
+    }
     if (path === '/projects') {
       return location.pathname === '/projects' || location.pathname.startsWith('/projects/');
     }
     return location.pathname === path;
   };
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+
+    if (path === '/') {
+      setMobileMenuOpen(false);
+      if (location.pathname === '/') {
+        e.preventDefault();
+        if (location.hash) {
+          navigate('/', { replace: true });
+        }
+        scrollToTop(true);
+      }
+      return;
+    }
+
+    if (path === '/#about') {
+      setMobileMenuOpen(false);
+      if (location.pathname === '/') {
+        e.preventDefault();
+        if (location.hash !== '#about') {
+          navigate('/#about', { replace: true });
+        }
+        scrollToElement('about', -84);
+      }
+    }
+  };
+
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname === '/') {
       e.preventDefault();
+      if (location.hash) {
+        navigate('/', { replace: true });
+      }
       scrollToTop(true);
     }
   };
@@ -58,7 +96,7 @@ export const Navbar: React.FC = () => {
           <Link
             to="/"
             onClick={handleLogoClick}
-            className="inline-flex items-center gap-2 font-display text-lg sm:text-[21px] text-[#362015] hover:text-[#762F32] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 font-display text-lg sm:text-[21px] text-[#362015] hover:text-[#762F32] transition-colors whitespace-nowrap shrink-0 rounded-xs focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-4"
           >
             <svg
               aria-hidden="true"
@@ -74,7 +112,7 @@ export const Navbar: React.FC = () => {
             <span>Kosiso’s Archive</span>
           </Link>
 
-          {/* Zone 2: Complete Editorial Navigation */}
+          {/* Zone 2: Six-Item Primary Editorial Navigation */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] xl:text-[14.5px] font-editorial"
@@ -85,7 +123,9 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
+                  onClick={(e) => handleNavClick(e, link.path)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors rounded-xs focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-4 ${
                     active
                       ? 'text-[#762F32] font-semibold'
                       : 'text-[#553827] hover:text-[#362015]'
@@ -117,7 +157,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden min-w-[42px] min-h-[42px] rounded-full flex items-center justify-center bg-[#F6ECD8]/75 border border-[#4B3021]/35 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] shadow-xs transition-colors cursor-pointer"
+              className="lg:hidden min-w-[42px] min-h-[42px] rounded-full flex items-center justify-center bg-[#F6ECD8]/75 border border-[#4B3021]/35 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] shadow-xs transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-2"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -151,8 +191,12 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3 min-h-[44px] flex items-center justify-between font-editorial text-base transition-colors ${
+                  onClick={(e) => {
+                    handleNavClick(e, link.path);
+                    setMobileMenuOpen(false);
+                  }}
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-3 min-h-[44px] flex items-center justify-between font-editorial text-base transition-colors rounded-xs focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-2 ${
                     active ? 'text-[#762F32] font-semibold' : 'text-[#4B3021] hover:text-[#762F32]'
                   }`}
                 >

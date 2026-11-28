@@ -84,17 +84,6 @@ export const ExperiencePage: React.FC = () => {
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#362015] leading-[1.08]">
               Experience &amp; Impact
             </h1>
-            <div className="space-y-3 font-editorial text-[15px] sm:text-base text-[#4B3021] leading-relaxed">
-              <p>
-                My experience spans technical product management, product development, business analysis and project delivery across SaaS, e-commerce, consumer technology, talent technology, energy and business operations.
-              </p>
-              <p>
-                I have owned product areas, led multidisciplinary teams, managed junior product managers and worked with founders, executives and cross-functional teams to move products and business initiatives from definition to delivery. My work has involved both the commercial questions behind a product and the technical and operational decisions required to make it work.
-              </p>
-              <p>
-                This is a record of the products, teams and business problems I have worked on, and the outcomes of that work.
-              </p>
-            </div>
           </div>
         </PullUpSection>
 
@@ -379,11 +368,11 @@ export const ExperiencePage: React.FC = () => {
           </p>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-5 font-editorial italic text-sm">
-              <Link to="/skills-tools" className="archive-link text-[#4B3021]">
-                Compendium of Skills &amp; Instruments →
+              <Link to="/approach-skills" className="archive-link text-[#4B3021]">
+                Approach &amp; Skills →
               </Link>
               <Link to="/education-recognition" className="archive-link text-[#4B3021]">
-                Scholastic Record &amp; Distinctions →
+                Scholastic Record →
               </Link>
             </div>
             <Link to="/projects" className="btn-outline-ink">

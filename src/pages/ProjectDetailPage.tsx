@@ -382,10 +382,10 @@ export const ProjectDetailPage: React.FC = () => {
           </Link>
 
           <Link
-            to="/skills-tools"
+            to="/approach-skills"
             className="font-editorial italic text-sm text-[#4B3021] archive-link"
           >
-            Inspect Related Skills &amp; Tools →
+            Explore Approach &amp; Skills →
           </Link>
         </div>
       </div>

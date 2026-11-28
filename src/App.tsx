@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -7,12 +7,19 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { AcadHubCaseStudyPage } from './pages/AcadHubCaseStudyPage';
 import { ThreadlineCaseStudyPage } from './pages/ThreadlineCaseStudyPage';
-import { SkillsToolsPage } from './pages/SkillsToolsPage';
+import { ApproachSkillsPage } from './pages/ApproachSkillsPage';
 import { EducationRecognitionPage } from './pages/EducationRecognitionPage';
-import { AboutPage } from './pages/AboutPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
 import { SmoothScroll } from './components/SmoothScroll';
+
+function LegacyAboutRedirect() {
+  const location = useLocation();
+  if (location.hash === '#how-i-work') {
+    return <Navigate to="/approach-skills#how-i-work" replace />;
+  }
+  return <Navigate to="/#about" replace />;
+}
 
 function RouteMetadata() {
   const location = useLocation();
@@ -24,15 +31,15 @@ function RouteMetadata() {
         description:
           "Kosiso's Archive — Technical Product/Project Manager & Business Analyst turning complex problems into clear specifications, workflows, and working systems."
       },
-      '/about': {
-        title: "Prefatory Discourse & Practice | Kosiso's Archive",
-        description:
-          "Method, perspective, and chronicle of practice across technical product/project management, business analysis, workflow architecture, and software systems."
-      },
       '/experience': {
-        title: "Chronicle of Service & Capabilities | Kosiso's Archive",
+        title: "Experience & Impact | Kosiso's Archive",
         description:
           "Verified professional appointments, cross-functional delivery mandates, and technical capabilities in product/project management and business analysis."
+      },
+      '/approach-skills': {
+        title: "Approach & Skills | Kosiso's Archive",
+        description:
+          "A reference to how I approach complex problems, the disciplines I work across and the tools I use to take ideas from investigation to implementation."
       },
       '/projects': {
         title: "Catalogue of Selected Works | Kosiso's Archive",
@@ -54,20 +61,15 @@ function RouteMetadata() {
         description:
           "Product specifications, entity-relationship schemas, multi-stage assessment workflows, and QA calibration for SkillSift."
       },
-      '/skills-tools': {
-        title: "Compendium of Skills & Instruments | Kosiso's Archive",
-        description:
-          "Structured reference compendium distinguishing technical product/project management disciplines, analytical methods, and engineering instruments."
-      },
       '/education-recognition': {
         title: "Scholastic Record & Distinctions | Kosiso's Archive",
         description:
           "University transcript standing, professional certifications, specialised instruction, honours, and scholarly research."
       },
       '/contact': {
-        title: "Correspondence & Dispatches | Kosiso's Archive",
+        title: "Correspondence | Kosiso's Archive",
         description:
-          "Dispatch a note regarding technical product/project management, business systems analysis, or software engagements."
+          "Dispatch a note regarding technical product/project management, business systems analysis, or product consulting engagements."
       }
     };
 
@@ -128,14 +130,15 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/experience" element={<ExperiencePage />} />
+              <Route path="/approach-skills" element={<ApproachSkillsPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/threadline" element={<ThreadlineCaseStudyPage />} />
               <Route path="/projects/acadhub" element={<AcadHubCaseStudyPage />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/skills-tools" element={<SkillsToolsPage />} />
               <Route path="/education-recognition" element={<EducationRecognitionPage />} />
-              <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/skills-tools" element={<Navigate to="/approach-skills" replace />} />
+              <Route path="/about" element={<LegacyAboutRedirect />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </main>

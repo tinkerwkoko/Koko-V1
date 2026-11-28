@@ -143,14 +143,14 @@ export const SkillsPreview: React.FC = () => {
           ))}
         </div>
 
-        {/* Clear link to full /skills-tools page */}
+        {/* Clear link to full /approach-skills page */}
         <PullUpSection delay={150} duration={700} distance={24}>
           <div className="mt-8 sm:mt-10 flex items-center justify-end pt-2">
             <Link
-              to="/skills-tools"
+              to="/approach-skills"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-900 hover:text-[#8D4164] dark:text-white dark:hover:text-pink-300 transition-colors py-1 underline underline-offset-4"
             >
-              <span>Explore all skills and tools</span>
+              <span>Explore Approach &amp; Skills</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
