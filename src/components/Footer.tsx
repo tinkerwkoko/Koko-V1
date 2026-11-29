@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { LINKEDIN_URL, GITHUB_URL, EMAIL_ADDRESS } from '../data/links';
 import { scrollToTop, scrollToElement } from './SmoothScroll';
 import footerFloralImg from '../assets/images/footer_vintage_floral_1795602821945.jpg';
+import footerFloralWebp from '../assets/images/footer_vintage_floral.webp';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -28,12 +29,19 @@ export const Footer: React.FC = () => {
     <footer className="relative z-10 w-full overflow-hidden bg-[#23150E] text-[#F4EAD6] border-t-2 border-[#4B3021]/60">
       {/* Full-Width Vintage Archival Botanical Photograph */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img
-          src={footerFloralImg}
-          alt=""
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center scale-[1.09] opacity-85 select-none pointer-events-none"
-        />
+        <picture>
+          <source srcSet={footerFloralWebp} type="image/webp" />
+          <img
+            src={footerFloralImg}
+            alt=""
+            width={1376}
+            height={768}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center scale-[1.09] opacity-85 select-none pointer-events-none"
+          />
+        </picture>
         {/* Measured warm espresso scrim for effortless ivory text legibility while preserving floral richness */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#190E09]/92 via-[#23150E]/68 to-[#1E110A]/74" />
       </div>
@@ -71,7 +79,7 @@ export const Footer: React.FC = () => {
                 className="inline-flex items-center gap-1 text-[#F4EAD6] hover:text-white underline underline-offset-4 decoration-[#D9C5A4]/50 hover:decoration-[#F4EAD6] transition-colors"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
               </a>
               <a
                 href={GITHUB_URL}
@@ -80,7 +88,7 @@ export const Footer: React.FC = () => {
                 className="inline-flex items-center gap-1 text-[#F4EAD6] hover:text-white underline underline-offset-4 decoration-[#D9C5A4]/50 hover:decoration-[#F4EAD6] transition-colors"
               >
                 <span>GitHub</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
               </a>
             </div>
 

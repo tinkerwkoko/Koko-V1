@@ -1,4 +1,5 @@
 import { Project } from '../types';
+import toodlesCoverImg from '../assets/images/toodles_productivity_1791896936657.jpg';
 
 export const projectsData: Project[] = [
   {
@@ -146,7 +147,7 @@ export const projectsData: Project[] = [
     summary:
       "A children's reading application taken from product definition through iOS and Android launch in six months. The product combines a free reading experience with a recurring subscription library.",
     role: 'Technical Product Manager',
-    timeframe: '2024 – Present',
+    timeframe: '2024 – October 2026',
     featured: true,
     coverImage: '/assets/aistudio/Frame_30417_02b4b174.png',
     liveUrl: 'https://storytimeforkids.app',
@@ -239,7 +240,7 @@ export const projectsData: Project[] = [
     role: 'Product Designer & Full-Stack Developer',
     timeframe: '2025 – Present',
     featured: true,
-    coverImage: '/src/assets/images/toodles_productivity_1791896936657.jpg',
+    coverImage: toodlesCoverImg,
     accentVisual: 'code',
     problem:
       'Traditional task managers force users into rigid hierarchical lists or over-engineered Kanban boards, creating cognitive friction when transitioning between high-level project goals and daily micro-execution.',

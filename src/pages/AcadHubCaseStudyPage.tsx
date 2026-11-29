@@ -22,6 +22,7 @@ import {
   acadHubBetaQuestions
 } from '../data/acadhub';
 import acadhubBooksImg from '../assets/images/archive_acadhub_books_1795602823174.jpg';
+import acadhubBooksWebp from '../assets/images/archive_acadhub_books.webp';
 import { OrnamentalDivider, BotanicalSprig } from '../components/VintageOrnaments';
 
 const sectionJumpLinks = [
@@ -39,7 +40,11 @@ const sectionJumpLinks = [
 export const AcadHubCaseStudyPage: React.FC = () => {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   return (
@@ -84,12 +89,19 @@ export const AcadHubCaseStudyPage: React.FC = () => {
 
                 {/* Engraved Stacked Volumes Bookplate */}
                 <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                  <img
-                    src={acadhubBooksImg}
-                    alt="Copperplate bookplate illustration of stacked university volumes"
-                    referrerPolicy="no-referrer"
-                    className="w-52 sm:w-60 lg:w-full max-w-[245px] h-auto object-contain engraving-print select-none"
-                  />
+                  <picture>
+                    <source srcSet={acadhubBooksWebp} type="image/webp" />
+                    <img
+                      src={acadhubBooksImg}
+                      alt="Copperplate bookplate illustration of stacked university volumes"
+                      width={600}
+                      height={448}
+                      fetchPriority="high"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-52 sm:w-60 lg:w-full max-w-[245px] h-auto object-contain engraving-print select-none"
+                    />
+                  </picture>
                 </div>
               </div>
 

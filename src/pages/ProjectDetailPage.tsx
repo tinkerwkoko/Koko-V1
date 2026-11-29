@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -17,6 +17,7 @@ import {
   PhotoCornerMounts,
   ScallopedLabelButton
 } from '../components/VintageOrnaments';
+import { NotFoundPage } from './NotFoundPage';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -24,8 +25,19 @@ export const ProjectDetailPage: React.FC = () => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [diagramModalOpen, setDiagramModalOpen] = useState(false);
 
+  useEffect(() => {
+    if (!diagramModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDiagramModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [diagramModalOpen]);
+
   if (!project) {
-    return <Navigate to="/projects" replace />;
+    return <NotFoundPage />;
   }
 
   const slides = project.slides || [];
@@ -136,8 +148,17 @@ export const ProjectDetailPage: React.FC = () => {
             {project.coverImage && (
               <figure className="pt-2 space-y-2.5">
                 <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setDiagramModalOpen(true)}
-                  className="group relative p-3 paper-directory cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setDiagramModalOpen(true);
+                    }
+                  }}
+                  aria-label={`Examine full resolution plate for ${project.title}`}
+                  className="group relative p-3 paper-directory cursor-pointer focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-4"
                   title="Click to examine full plate"
                 >
                   <PhotoCornerMounts />
@@ -145,11 +166,13 @@ export const ProjectDetailPage: React.FC = () => {
                     <img
                       src={project.coverImage}
                       alt={project.title}
+                      fetchPriority="high"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-top vintage-plate"
                     />
                     <div className="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-[#362015]/92 text-[#F6ECD8] border border-[#F6ECD8]/30 font-archive text-[11px] tracking-[0.06em] inline-flex items-center gap-1.5 shadow-md">
-                      <Maximize2 className="w-3.5 h-3.5" />
+                      <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Examine Full Plate</span>
                     </div>
                   </div>
@@ -393,6 +416,9 @@ export const ProjectDetailPage: React.FC = () => {
       {/* Fullscreen Plate Lightbox */}
       {diagramModalOpen && project.coverImage && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="plate-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#23150E]/88 backdrop-blur-xs"
           onClick={() => setDiagramModalOpen(false)}
         >
@@ -401,22 +427,26 @@ export const ProjectDetailPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-3 border-b border-[#4B3021]/25 bg-[#E4D2B0]/90">
-              <div className="font-archive text-xs uppercase tracking-[0.08em] text-[#362015] truncate pr-4">
+              <div
+                id="plate-modal-title"
+                className="font-archive text-xs uppercase tracking-[0.08em] text-[#362015] truncate pr-4"
+              >
                 {project.title} — Full Resolution Plate
               </div>
               <button
                 type="button"
                 onClick={() => setDiagramModalOpen(false)}
-                className="p-1.5 rounded-full border border-[#4B3021]/30 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-full border border-[#4B3021]/30 text-[#4B3021] hover:border-[#762F32] hover:text-[#762F32] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#762F32] focus-visible:outline-offset-2"
                 aria-label="Close plate viewer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
             <div className="flex-1 overflow-auto p-4 sm:p-6 bg-[#FAF4E8] flex items-center justify-center">
               <img
                 src={project.coverImage}
                 alt={project.title}
+                decoding="async"
                 className="max-w-full max-h-[80vh] object-contain"
               />
             </div>

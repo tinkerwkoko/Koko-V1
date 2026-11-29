@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import contactHandler from './api/contact';
@@ -37,11 +38,51 @@ async function startServer() {
   const isProduction = process.env.NODE_ENV === 'production';
 
   if (isProduction) {
-    // Serve static production build
+    // Serve static production build with clean URLs and genuine HTTP 404s
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(distPath, 'index.html'));
+    const notFoundPath = path.resolve(distPath, '404.html');
+
+    // Permanent redirects matching vercel.json
+    app.get('/skills-tools', (_req, res) => res.redirect(301, '/approach-skills'));
+    app.get('/skills-tools/', (_req, res) => res.redirect(301, '/approach-skills'));
+    app.get('/about', (_req, res) => res.redirect(301, '/#about'));
+    app.get('/about/', (_req, res) => res.redirect(301, '/#about'));
+
+    // Enforce consistent non-trailing-slash URLs (except root '/')
+    app.use((req, res, next) => {
+      if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/')) {
+        const cleanPath = req.path.replace(/\/+$/, '');
+        const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+        return res.redirect(301, `${cleanPath}${query}`);
+      }
+      next();
+    });
+
+    app.use(
+      express.static(distPath, {
+        index: 'index.html',
+        redirect: false
+      })
+    );
+
+    app.get('*', (req, res) => {
+      const relativePath = req.path.replace(/^\/+/, '');
+      const candidateHtml = path.resolve(distPath, relativePath, 'index.html');
+
+      // Prevent directory traversal outside dist/
+      if (
+        relativePath &&
+        candidateHtml.startsWith(distPath + path.sep) &&
+        fs.existsSync(candidateHtml)
+      ) {
+        return res.status(200).sendFile(candidateHtml);
+      }
+
+      if (fs.existsSync(notFoundPath)) {
+        return res.status(404).sendFile(notFoundPath);
+      }
+
+      return res.status(404).type('text/plain').send('404 Not Found');
     });
   } else {
     // Mount Vite middleware in development

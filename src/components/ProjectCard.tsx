@@ -4,7 +4,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Project } from '../types';
 import { CornerFlourishes, PhotoCornerMounts } from './VintageOrnaments';
 import acadhubBooksImg from '../assets/images/archive_acadhub_books_1795602823174.jpg';
+import acadhubBooksWebp from '../assets/images/archive_acadhub_books.webp';
 import threadlineLedgerImg from '../assets/images/archive_threadline_ledger_1795602824338.jpg';
+import threadlineLedgerWebp from '../assets/images/archive_threadline_ledger.webp';
 
 interface ProjectCardProps {
   project: Project;
@@ -96,6 +98,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       ? threadlineLedgerImg
       : undefined;
 
+  const engravingWebpSrc =
+    variant === 'catalogue'
+      ? acadhubBooksWebp
+      : variant === 'dossier'
+      ? threadlineLedgerWebp
+      : undefined;
+
   const showBookplateCorners =
     variant === 'directory' || variant === 'publication' || variant === 'monograph';
 
@@ -180,13 +189,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 aria-hidden="true"
                 className="w-20 h-16 sm:w-24 sm:h-20 shrink-0 overflow-hidden flex items-center justify-center"
               >
-                <img
-                  src={engravingSrc}
-                  alt=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain engraving-print transition-transform duration-300 group-hover:scale-105"
-                />
+                <picture className="w-full h-full flex items-center justify-center">
+                  {engravingWebpSrc && <source srcSet={engravingWebpSrc} type="image/webp" />}
+                  <img
+                    src={engravingSrc}
+                    alt=""
+                    width={600}
+                    height={448}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain engraving-print transition-transform duration-300 group-hover:scale-105"
+                  />
+                </picture>
               </Link>
             )}
           </div>
@@ -203,6 +218,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   src={project.coverImage}
                   alt={`${project.title} archival plate`}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top vintage-plate group-hover:scale-[1.03]"
                 />

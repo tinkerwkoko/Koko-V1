@@ -1,0 +1,1034 @@
+# Comprehensive Technical SEO Audit and Implementation — kosiso.site
+
+## Role
+
+Act as a senior technical SEO engineer and React/Vite infrastructure engineer. You are working on my existing portfolio website:
+
+**https://kosiso.site/**
+
+Your task is to conduct a thorough technical SEO audit and implement the necessary technical improvements across the entire website.
+
+This is an existing, functioning portfolio. I do not want a redesign, a rewrite of my project descriptions, or unnecessary changes to the user experience.
+
+The priority is to improve:
+
+- Search engine crawlability and indexability.
+- Correct canonicalisation and redirect behaviour.
+- Initial HTML rendering and page discoverability.
+- Route-specific metadata.
+- Sitemap and robots.txt accuracy.
+- HTTP status codes and error handling.
+- Performance and Core Web Vitals.
+- Accessibility issues that affect usability and content visibility.
+- Technical reliability of the production deployment.
+
+**Important: Technical SEO comes first. Do not rewrite page copy, project descriptions, headings, summaries, or positioning as part of this task.** A separate content SEO exercise will be conducted later.
+
+The only known project-data correction authorised in this task is the StoryTime timeframe: StoryTime for Kids ended in October 2026. Its current timeframe says `2024 – Present`. Change the end date to October 2026 while preserving the existing start date unless the repository provides a verified reason to correct it.
+
+---
+
+# 1. Project context and current architecture
+
+The website uses:
+
+- React 19
+- Vite 8
+- React Router 7
+- TypeScript
+- Tailwind CSS 4
+- Motion
+- Lenis for smooth scrolling
+- Vercel for deployment
+- Node.js 24.x in the Vercel project settings
+
+The current Vercel Build & Development Settings are:
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+- Root directory: `./`
+- Node.js version: `24.x`
+- Install command: automatically detected
+
+The existing `package.json` has these relevant scripts:
+
+```json
+{
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  }
+}
+```
+
+The existing frontend is built as a Vite application.
+
+Do not assume that `server.ts` is the production server used by Vercel. Vercel is currently configured as a standard Vite deployment. Inspect the actual deployment architecture and determine which parts of the application are deployed as static files and which, if any, are deployed as serverless functions.
+
+Preserve the existing contact API functionality.
+
+## Existing server.ts
+
+The project has an Express server that:
+
+- Registers `/api/health`.
+- Registers `/api/contact`.
+- Serves the `dist` directory in production.
+- Returns `dist/index.html` for other production routes.
+- Uses Vite middleware in development.
+
+If this server is not used by the current Vercel deployment, do not unnecessarily restructure it. However, check whether its fallback behaviour conflicts with the intended HTTP status codes and route rendering strategy.
+
+## Existing vite.config.ts
+
+The Vite configuration includes:
+
+- React plugin.
+- Tailwind Vite plugin.
+- A custom development middleware for `/api/contact`.
+- An alias mapping `@` to the project root.
+- Conditional HMR configuration for AI Studio.
+
+Preserve the existing development API middleware, alias and HMR behaviour. In particular, do not remove or break the `DISABLE_HMR` configuration.
+
+## Existing vercel.json
+
+The current configuration is:
+
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+```
+
+This rewrites non-API routes to the root `index.html`.
+
+This is appropriate for a conventional client-side SPA, but may conflict with route-specific prerendered HTML files. Investigate this carefully before changing it.
+
+Do not assume that route-specific HTML files will automatically be served while this rewrite remains in place. Verify Vercel's actual routing and filesystem precedence, then implement the correct configuration for the chosen rendering strategy.
+
+---
+
+# 2. Domain canonicalisation and redirects
+
+## Preferred domain
+
+The preferred canonical domain is:
+
+**https://kosiso.site/**
+
+Use the non-www domain consistently.
+
+The preferred canonical URL is not changing.
+
+## Google Search Console findings
+
+On 28 November 2026:
+
+- The submitted sitemap was `https://www.kosiso.site/sitemap.xml`.
+- Search Console reported the sitemap as successful.
+- The sitemap had been read on 28 November 2026.
+- Search Console reported 10 discovered pages.
+- Inspecting `https://www.kosiso.site/` showed that the page was not indexed because it redirects.
+- The user-declared canonical was `https://kosiso.site/`.
+- Google-selected canonical was `https://www.kosiso.site/`.
+- Inspecting `https://kosiso.site/` showed that the URL was available to Google.
+- Crawling was allowed.
+- The live fetch was successful.
+- Indexing was allowed.
+- Google had not yet determined the canonical for the non-www URL at the time of inspection.
+- An indexing request had been submitted.
+
+Do not interpret "URL is available to Google" as proof that the URL has been indexed.
+
+## Required fixes
+
+1. Verify the actual production behaviour of both www and non-www versions.
+2. Ensure `http://` redirects to `https://`.
+3. Ensure `www.kosiso.site` redirects permanently to `kosiso.site`.
+4. Use a permanent 301 redirect where appropriate.
+5. Avoid redirect chains.
+6. Ensure all canonical tags point to the non-www HTTPS domain.
+7. Ensure all internal links use the non-www domain where absolute URLs are needed.
+8. Ensure the sitemap uses only the non-www domain.
+9. Ensure Open Graph URLs and structured data use the preferred domain.
+10. Establish a consistent trailing-slash policy and apply it consistently.
+
+Test the actual deployed behaviour. Do not simply assume the redirects work because Search Console previously detected a redirect.
+
+---
+
+# 3. Rendering strategy and initial HTML
+
+This is one of the most important parts of the audit.
+
+The current application is a client-rendered React SPA.
+
+The current `src/main.tsx` uses:
+
+```tsx
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+The application currently uses `createRoot`, not hydration.
+
+The problem is that the initial HTML document contains a root element, while most route content is generated by React in the browser.
+
+Additionally, route-specific metadata is currently updated through a React `useEffect`.
+
+This means the raw HTML returned for individual routes may contain the homepage's default metadata before JavaScript executes.
+
+## Required investigation
+
+Evaluate the current rendering architecture and determine the most reliable Vite-compatible approach for generating route-specific HTML at build time.
+
+The solution must work with the existing:
+
+- React 19
+- Vite 8
+- React Router 7
+- TypeScript
+- Vercel static deployment
+
+Prefer a build-time prerendering or static-generation approach if it can reliably render all important routes without requiring a complete application rewrite.
+
+Do not introduce an incompatible or abandoned prerendering package.
+
+Check current package compatibility before adding dependencies.
+
+If a custom Vite prerendering process is more reliable, implement it carefully.
+
+## Requirements for the chosen solution
+
+1. Important public pages should have meaningful HTML content before client-side JavaScript executes.
+2. Every generated route should have its own correct title, description, canonical URL and social metadata.
+3. The initial HTML should contain the appropriate page content and headings.
+4. Existing React interactions must continue working after the page loads.
+5. Interactive components must hydrate correctly if the chosen approach uses hydration.
+6. Avoid hydration mismatches.
+7. Browser-only APIs must not execute during server-side rendering or build-time rendering.
+8. Preserve existing page layouts, components, styling and animations.
+9. Do not remove functionality simply to make prerendering easier.
+10. Ensure direct navigation, refreshes and internal navigation work correctly.
+
+If adopting prerendering requires restructuring `App.tsx` or `main.tsx`, separate the routing/application structure appropriately so the application can be rendered at build time and hydrated in the browser.
+
+Do not introduce unnecessary complexity or migrate to a different framework.
+
+---
+
+# 4. Site-wide route coverage
+
+The current application uses React Router and includes these main routes:
+
+- `/`
+- `/experience`
+- `/approach-skills`
+- `/projects`
+- `/projects/threadline`
+- `/projects/acadhub`
+- `/projects/:slug`
+- `/contact`
+
+It also has legacy redirects:
+
+- `/about`
+- `/skills-tools`
+
+The `/about` route redirects to either the homepage's about section or the relevant section of `/approach-skills`.
+
+The `/skills-tools` route redirects to `/approach-skills`.
+
+These legacy routes may be retained for existing links, but they should not be listed as canonical sitemap destinations.
+
+The previous sitemap also contained `/education-recognition`, but this route was not present in the supplied `App.tsx`. Verify whether it exists elsewhere before deciding whether it should be retained.
+
+`/approach-skills` is a valid route but was missing from the sitemap.
+
+## Project detail routes
+
+The website uses a central `projectsData` array in `src/data/projects.ts`.
+
+The project detail page is data-driven and retrieves project information using the URL slug.
+
+The current data contains these 22 project slugs:
+
+```text
+threadline
+acadhub
+skillsift
+storytime-for-kids
+ealing-council
+toodles
+pricex
+aether
+oasis
+synaptra
+energyiq
+swoop
+leasehold-enfranchisement
+former-tenant-arrears
+food-delivery-orchestration
+table4thirteen
+mottars-faq-discoverability
+brain-mri-segmentation-research
+habit-tracker-pwa
+invoice-manager
+todo-app
+advice-generator
+```
+
+Do not assume that only Threadline, AcadHub and SkillSift need to be considered.
+
+All valid project routes must be evaluated.
+
+Use `projectsData` as the source of truth for valid project slugs. Do not manually maintain a second, inconsistent list of project URLs.
+
+For each valid project route:
+
+- Generate the appropriate page HTML if using prerendering.
+- Ensure its content is present in the initial HTML.
+- Generate route-specific metadata.
+- Generate the correct canonical URL.
+- Ensure its URL is included in the sitemap only if it is intended to be publicly accessible and indexable.
+- Preserve its existing project layout and interactions.
+
+Do not automatically add every project to the sitemap without evaluating whether it is a substantive public page intended for search indexing.
+
+The featured projects are currently:
+
+```text
+threadline
+acadhub
+skillsift
+pricex
+storytime-for-kids
+ealing-council
+```
+
+The featured list is not the complete project catalogue. Do not use it as the sole source for route generation.
+
+---
+
+# 5. HTTP status codes and 404 handling
+
+The current `App.tsx` has a wildcard route that renders `HomePage`:
+
+```tsx
+<Route path="*" element={<HomePage />} />
+```
+
+This creates a potential soft-404 problem. A nonexistent URL can display the homepage instead of a proper not-found page.
+
+The current `ProjectDetailPage.tsx` also handles an unknown project slug by navigating to `/projects`.
+
+```tsx
+if (!project) {
+  return <Navigate to="/projects" replace />;
+}
+```
+
+This is better than rendering an empty project page, but it still does not provide a genuine HTTP 404 response.
+
+## Required solution
+
+1. Create a proper not-found page that preserves the website's existing visual language.
+2. Ensure unknown routes do not display the homepage.
+3. Ensure unknown project slugs do not silently redirect to `/projects`.
+4. Return a real HTTP 404 status for nonexistent routes.
+5. Preserve the current behaviour of valid routes.
+6. Preserve intentional legacy redirects.
+7. Ensure the Vercel configuration does not turn all unknown routes into successful homepage responses.
+8. Ensure a valid generated project URL returns HTTP 200.
+9. Ensure an invalid project URL returns HTTP 404.
+
+A client-side not-found component alone is insufficient if the server still returns HTTP 200 for every unknown URL.
+
+Implement a solution that works with the actual Vercel deployment model.
+
+---
+
+# 6. Route-specific metadata
+
+The current `App.tsx` contains a `RouteMetadata` component.
+
+It uses `useEffect` to update:
+
+- `document.title`
+- Meta description
+- Open Graph title
+- Open Graph description
+- Open Graph URL
+- Twitter title
+- Twitter description
+- Twitter URL
+- Canonical URL
+
+The metadata is currently updated after the React application loads.
+
+The existing metadata definitions include pages such as:
+
+- Homepage
+- Experience
+- Approach & Skills
+- Projects
+- Threadline
+- AcadHub
+- SkillSift
+- Contact
+
+There is also fallback metadata for dynamic project slugs.
+
+## Required solution
+
+Move the essential metadata generation into the build-time rendering process so that each route's raw HTML already contains its correct metadata.
+
+For every indexable route, provide:
+
+- A unique page title.
+- A relevant meta description.
+- A self-referencing canonical URL using `https://kosiso.site`.
+- Open Graph title.
+- Open Graph description.
+- Open Graph URL.
+- Open Graph image where appropriate.
+- Twitter card metadata.
+- Twitter title.
+- Twitter description.
+- Twitter image where appropriate.
+
+Use the existing metadata definitions and project data wherever possible.
+
+Do not rewrite page copy or invent new marketing descriptions.
+
+The objective is to make existing metadata available in the initial HTML, not to undertake a content optimisation exercise.
+
+Avoid duplicate canonical tags and duplicate description tags.
+
+Ensure the client-side metadata mechanism does not conflict with the prerendered metadata.
+
+---
+
+# 7. index.html and structured data
+
+The existing `index.html` already contains:
+
+- Homepage title.
+- Meta description.
+- Robots directive.
+- Canonical URL.
+- Open Graph metadata.
+- Twitter card metadata.
+- Favicon references.
+- Apple touch icon.
+- Web app manifest.
+- Theme colour.
+- Google Fonts preconnect and stylesheet.
+- JSON-LD structured data.
+
+The current JSON-LD contains a graph with:
+
+- `Person`
+- `WebSite`
+
+The Person entity identifies Kosiso Amamchukwu and includes a portfolio URL, job title, description and social profile links.
+
+The WebSite entity identifies Kosiso's Archive and references the Person entity as publisher.
+
+## Required checks
+
+1. Preserve valid existing structured data.
+2. Validate JSON-LD syntax.
+3. Check entity IDs and canonical URLs.
+4. Verify that the `sameAs` social profile URLs are correct.
+5. One LinkedIn URL in the existing source may be inconsistent with the known profile URL. Verify the actual URL before modifying it. Do not invent a social profile.
+6. Ensure the global Person and WebSite entities are not duplicated on every page unnecessarily.
+7. Consider whether appropriate page-specific structured data is useful, but only add schema that accurately describes the page.
+8. Do not add fabricated reviews, ratings, employment claims, awards, product availability or other unsupported information.
+9. Verify that the Open Graph image exists, loads successfully and has the intended dimensions.
+10. Ensure social metadata uses the non-www canonical domain.
+
+The existing Open Graph image reference is:
+
+`https://kosiso.site/og-image.png?v=2`
+
+Verify that this asset is actually accessible in production.
+
+Do not remove valid metadata or structured data without a clear technical reason.
+
+---
+
+# 8. Sitemap
+
+The current sitemap contains 10 URLs:
+
+```text
+/
+ /about
+ /projects
+ /projects/threadline
+ /projects/acadhub
+ /projects/skillsift
+ /experience
+ /skills-tools
+ /education-recognition
+ /contact
+```
+
+The sitemap currently uses the non-www domain.
+
+Search Console successfully read the submitted sitemap and discovered 10 pages.
+
+## Issues identified
+
+- `/about` is a redirect.
+- `/skills-tools` is a redirect.
+- `/education-recognition` was not found in the supplied application routes and needs verification.
+- `/approach-skills` is a valid route but is missing from the sitemap.
+- There are 22 project slugs in `projectsData`, so the current sitemap may not reflect the full set of intended indexable project pages.
+
+## Required solution
+
+Generate or maintain the sitemap from the actual set of valid, indexable routes.
+
+The sitemap should:
+
+- Use only `https://kosiso.site`.
+- Contain only canonical URLs.
+- Contain only URLs intended for indexing.
+- Exclude redirects.
+- Exclude nonexistent routes.
+- Exclude URLs returning 404 or 5xx.
+- Include `/approach-skills`.
+- Include valid project detail pages where appropriate.
+- Include the homepage, experience, projects, contact and other genuine indexable pages.
+- Avoid duplicate URLs.
+- Follow a consistent trailing-slash policy.
+
+Do not add every possible route simply because it exists in the router. Consider whether the route represents a substantive public page intended for search indexing.
+
+Do not invent `lastmod` values. Only include accurate modification dates if they can be maintained reliably.
+
+The `changefreq` and `priority` sitemap fields are not necessary for Google. Do not treat them as ranking factors.
+
+Ensure the generated sitemap is available at:
+
+`https://kosiso.site/sitemap.xml`
+
+---
+
+# 9. robots.txt
+
+The existing robots.txt contains duplicated directives:
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://kosiso.site/sitemap.xml
+User-agent: *
+Allow: /
+
+Sitemap: https://kosiso.site/sitemap.xml
+```
+
+## Required solution
+
+Clean up the duplicate entries.
+
+The final file should contain one clear set of directives allowing crawling and identifying the preferred sitemap.
+
+Do not accidentally block:
+
+- Public pages.
+- Static assets.
+- CSS.
+- JavaScript.
+- Images.
+- Fonts required to render the website.
+
+Do not add broad disallow rules without a specific reason.
+
+Verify the production file at:
+
+`https://kosiso.site/robots.txt`
+
+Ensure the sitemap directive references the non-www sitemap URL.
+
+---
+
+# 10. Browser-only APIs and prerender compatibility
+
+The existing application contains components that use browser APIs.
+
+Inspect the complete dependency tree of all pages and components before implementing prerendering.
+
+Pay particular attention to:
+
+- `SmoothScroll.tsx`
+- `PullUpSection.tsx`
+- Components using `window`, `document`, `localStorage`, `sessionStorage`, `IntersectionObserver`, `requestAnimationFrame`, `ResizeObserver` or browser-specific APIs.
+- Components using animation libraries.
+- Components containing third-party embeds.
+- Components that access browser APIs at module scope.
+
+## SmoothScroll.tsx
+
+The existing component uses Lenis, `window.__lenisInstance`, `requestAnimationFrame`, `useEffect`, `useRef` and `useLocation`.
+
+The browser interactions appear to be initiated inside React effects and callbacks.
+
+Verify that the component can safely be imported and rendered during build-time rendering.
+
+Preserve:
+
+- Smooth scrolling.
+- Anchor navigation.
+- Scroll-to-top behaviour.
+- Reduced-motion handling.
+- Existing page navigation behaviour.
+
+Do not remove Lenis merely to make prerendering easier.
+
+## PullUpSection.tsx
+
+The current component:
+
+- Uses `useState(false)` for visibility.
+- Uses `useEffect`.
+- Checks `prefers-reduced-motion`.
+- Uses `IntersectionObserver`.
+- Animates elements using opacity and transform.
+- Defaults to hiding elements before they become visible.
+
+A concern is that the initial HTML may contain content with `opacity: 0` and a translated position until JavaScript and the observer run.
+
+## Required solution
+
+Preserve the existing visual animations, but implement progressive enhancement.
+
+The content should remain visible by default if:
+
+- JavaScript is unavailable.
+- The observer fails.
+- A script fails to load.
+- A browser does not support the required API.
+- The user prefers reduced motion.
+
+Only apply the hidden animation state when the client has confirmed that the animation can run.
+
+Do not make important page content dependent on JavaScript animations to become visible.
+
+---
+
+# 11. Project data and asset paths
+
+The central project data is stored in `src/data/projects.ts`.
+
+The project detail page imports the project data and displays:
+
+- Project title.
+- Summary.
+- Role.
+- Timeframe.
+- Problem.
+- Approach.
+- Decisions.
+- Solution.
+- Evidence.
+- Outcomes.
+- Reflections.
+- Optional slides.
+- Cover images.
+- Relevant links.
+
+Most project content is local data rather than remotely fetched content. This makes the project pages suitable candidates for build-time generation.
+
+## Specific image issue
+
+The Toodles project currently references:
+
+```text
+/src/assets/images/toodles_productivity_1791896936657.jpg
+```
+
+Other entries use paths such as:
+
+```text
+/assets/aistudio/image_2c8745a6.png
+```
+
+Vite treats source assets and public assets differently.
+
+Verify the actual asset locations and how Vite emits them in production.
+
+If the Toodles path is incorrect, fix it using the correct Vite asset-import or public-directory approach.
+
+Do not simply replace the path with a guessed URL.
+
+## Image optimisation audit
+
+Inspect all major page and project images for:
+
+- Correct production paths.
+- Successful loading.
+- Appropriate image formats.
+- Explicit width and height attributes or aspect-ratio reservations.
+- Descriptive alt text where images convey meaningful content.
+- Empty alt attributes for purely decorative images.
+- Appropriate lazy loading for below-the-fold images.
+- Appropriate priority for the homepage's main LCP image.
+- Avoiding lazy loading on the primary above-the-fold image.
+- Avoiding unnecessary layout shifts.
+
+Do not remove visual assets or change the design.
+
+---
+
+# 12. Performance and Core Web Vitals
+
+Conduct a site-wide performance audit.
+
+Do not focus only on one project page.
+
+Evaluate:
+
+- Homepage.
+- Experience.
+- Approach & Skills.
+- Projects catalogue.
+- Every valid project detail route.
+- Contact page.
+
+Inspect:
+
+1. JavaScript bundle size.
+2. Unnecessary dependencies.
+3. Route-level code splitting.
+4. Image sizes and formats.
+5. Image loading priority.
+6. Font loading.
+7. Layout shifts.
+8. Long-running animations.
+9. Smooth scrolling overhead.
+10. Third-party scripts and embeds.
+11. Render-blocking resources.
+12. Mobile performance.
+13. Largest Contentful Paint.
+14. Cumulative Layout Shift.
+15. Interaction to Next Paint.
+
+Establish a baseline before making performance changes.
+
+Do not remove animations, visual details or functionality simply to improve a Lighthouse score.
+
+Use targeted optimisations.
+
+If route-level code splitting is appropriate, implement it without breaking navigation or prerendering.
+
+Do not claim that a performance issue is fixed without testing the production build.
+
+---
+
+# 13. Accessibility and content visibility
+
+Conduct a technical accessibility review across the website.
+
+Check:
+
+- Heading hierarchy.
+- Semantic HTML.
+- Landmark structure.
+- Image alt text.
+- Keyboard navigation.
+- Focus visibility.
+- Accessible names for interactive elements.
+- Button and link semantics.
+- Form labels and error messages.
+- Reduced-motion behaviour.
+- Content visibility without JavaScript.
+- Animation behaviour.
+- Mobile navigation accessibility.
+
+Do not redesign the interface.
+
+Preserve the existing visual language and interaction patterns while fixing actual accessibility problems.
+
+---
+
+# 14. Internal links and crawl paths
+
+Inspect the entire site for:
+
+- Broken internal links.
+- Links pointing to redirecting URLs.
+- Links pointing to nonexistent project slugs.
+- Orphaned pages.
+- Inconsistent canonical URLs.
+- Inconsistent trailing slashes.
+- Missing links to important pages.
+- Broken images.
+- Incorrect external URLs.
+
+Ensure that important public pages can be discovered through normal internal navigation.
+
+Do not create artificial links solely to manipulate search rankings.
+
+---
+
+# 15. Contact API and existing functionality
+
+The project has an existing contact API.
+
+Preserve:
+
+- `/api/contact`
+- `/api/health`, if it is part of the deployed server.
+- Existing form submission behaviour.
+- Existing email delivery integration.
+- Existing validation and error handling.
+- Environment variable handling.
+
+The Vercel rewrite currently excludes paths beginning with `api/`.
+
+Ensure that changes to routing, prerendering, redirects or 404 handling do not break the contact endpoint.
+
+Test the endpoint using the deployment architecture actually in use.
+
+Do not expose secrets or environment variables in generated HTML or client-side code.
+
+---
+
+# 16. Required implementation approach
+
+Work in the following order.
+
+## Phase 1 — Inspect before changing
+
+Inspect the actual repository and identify:
+
+- All routes.
+- All page components.
+- All project slugs.
+- All page metadata.
+- All asset references.
+- All browser-only APIs.
+- Existing Vercel configuration.
+- Existing build process.
+- Existing API deployment behaviour.
+- Existing sitemap and robots files.
+
+Do not rely only on the snippets in this prompt. Compare them with the current repository.
+
+Produce a concise audit of confirmed findings, potential issues and items requiring production verification.
+
+## Phase 2 — Establish the rendering solution
+
+Select and implement a rendering strategy compatible with the actual project architecture.
+
+Prioritise reliable route-level prerendering/static generation with client interactivity preserved.
+
+Do not migrate frameworks.
+
+Do not introduce unnecessary dependencies.
+
+Do not break the Vercel static deployment configuration.
+
+## Phase 3 — Implement routing and metadata
+
+Implement:
+
+- Route-specific initial HTML.
+- Correct canonical URLs.
+- Unique existing metadata per route.
+- Proper not-found handling.
+- Valid project slug generation.
+- Correct Vercel routing.
+- Preservation of legacy redirects.
+- Correct contact API routing.
+
+## Phase 4 — Fix domain and indexing infrastructure
+
+Implement:
+
+- HTTPS enforcement.
+- Permanent www-to-non-www redirect.
+- Consistent trailing slash policy.
+- Correct sitemap.
+- Correct robots.txt.
+- Canonical consistency.
+- Removal of redirecting and nonexistent URLs from the sitemap.
+
+## Phase 5 — Fix rendering and asset issues
+
+Implement:
+
+- Prerender-compatible browser API handling.
+- Progressive animation enhancement.
+- Correct asset paths.
+- Image dimension reservations.
+- Appropriate image loading strategies.
+- Any other confirmed rendering issues.
+
+## Phase 6 — Performance and accessibility
+
+Implement targeted improvements without removing existing visual features or interactions.
+
+## Phase 7 — Validate everything
+
+Run the production build and all relevant checks.
+
+Do not report success merely because the development server works.
+
+---
+
+# 17. Acceptance criteria
+
+The implementation is not complete until the following have been checked.
+
+## Domain and redirects
+
+- `http://kosiso.site` redirects to the HTTPS version.
+- `http://www.kosiso.site` redirects to the preferred HTTPS non-www version.
+- `https://www.kosiso.site` redirects permanently to `https://kosiso.site`.
+- Redirects do not form chains or loops.
+- Canonical tags use the preferred domain.
+
+## Rendering
+
+For each important route, inspect the raw HTML response, not just the browser's rendered DOM.
+
+Confirm that:
+
+- The page has its own title.
+- The page has its own description.
+- The canonical is correct.
+- Open Graph metadata is correct.
+- The primary page content exists in the initial HTML.
+- The primary heading exists in the initial HTML.
+- The page remains functional after JavaScript loads.
+
+Test the homepage, main navigation pages, project catalogue and every generated project page.
+
+## Routing
+
+- Valid routes return HTTP 200.
+- Invalid routes return HTTP 404.
+- Invalid project slugs return HTTP 404.
+- Legacy redirects work.
+- Direct navigation to valid nested routes works.
+- Refreshing nested routes works.
+- Internal navigation continues to work.
+
+## Sitemap and robots
+
+- Sitemap returns HTTP 200.
+- Sitemap XML is valid.
+- Every sitemap URL is canonical.
+- Every sitemap URL is intended to be indexed.
+- No sitemap URL redirects.
+- No sitemap URL returns 404.
+- No duplicate sitemap entries exist.
+- Robots.txt returns HTTP 200.
+- Robots.txt does not block required public resources.
+
+## Assets
+
+- All images load in production.
+- No broken image paths.
+- No incorrect asset references.
+- Image dimensions or aspect ratios are reserved appropriately.
+- Important images load with appropriate priority.
+
+## Functionality
+
+- Navigation works.
+- Project interactions work.
+- Slides and lightboxes work.
+- Smooth scrolling works.
+- Anchor navigation works.
+- Reduced-motion preferences are respected.
+- Contact form works.
+- Contact API remains functional.
+
+## Build
+
+- `npm run build` succeeds.
+- TypeScript checks pass.
+- No new console errors.
+- No hydration errors if hydration is used.
+- No missing route HTML.
+- No missing assets.
+- Vercel deployment configuration is consistent with the chosen rendering strategy.
+
+---
+
+# 18. Important constraints
+
+These constraints are mandatory.
+
+1. Do not rewrite the website's page copy.
+2. Do not rewrite project descriptions, summaries, outcomes or reflections.
+3. Do not change the website's visual identity.
+4. Do not remove animations or interactive components just to make SEO implementation easier.
+5. Do not focus only on Threadline. This is a site-wide audit.
+6. Do not assume all 22 project pages are automatically intended for indexing. Evaluate them.
+7. Do not invent URLs, project slugs, social profiles, dates or metadata.
+8. Do not invent `lastmod` dates.
+9. Do not claim a page is indexed merely because it is crawlable.
+10. Do not assume the Express server is the production server.
+11. Do not break the existing contact API.
+12. Do not remove the AI Studio HMR configuration.
+13. Do not introduce a framework migration.
+14. Do not install packages without checking compatibility with React 19, Vite 8 and React Router 7.
+15. Do not change unrelated application functionality.
+16. Do not make production deployment claims without verification.
+17. Do not overwrite or discard existing code without understanding its purpose.
+18. Keep the existing project data as the source of truth for project routes.
+19. The StoryTime for Kids timeframe must end in October 2026, not Present.
+20. If a fix requires a decision that cannot be safely inferred, explain the issue and present the recommended solution before making a destructive or irreversible change.
+
+---
+
+# 19. Final report required
+
+When the work is complete, provide a technical implementation report containing:
+
+1. All issues discovered.
+2. Which issues were confirmed versus suspected.
+3. What was changed.
+4. Which files were modified.
+5. Why each change was necessary.
+6. The rendering strategy selected and why it fits this architecture.
+7. How the Vercel routing configuration works after the changes.
+8. How valid routes and 404 responses are handled.
+9. How project pages are generated from `projectsData`.
+10. How metadata is generated for each route.
+11. How the sitemap is generated and which URLs it contains.
+12. How canonicalisation and redirects work.
+13. What performance improvements were implemented.
+14. What accessibility improvements were implemented.
+15. Build and test results.
+16. Any remaining issues that require manual production verification.
+17. Any changes that still require action in Vercel or Google Search Console.
+
+Include a list of modified files and explain any new dependencies.
+
+Do not say that Google has indexed the pages. Indexing must be monitored separately through Search Console after deployment.
+
+**The goal is a technically sound, crawlable, indexable, performant and maintainable website that retains its existing design, content and functionality.**

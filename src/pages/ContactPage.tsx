@@ -333,8 +333,12 @@ export const ContactPage: React.FC = () => {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                     {error && (
-                      <div className="p-3.5 rounded-[8px] border border-[#762F32] bg-[rgba(118,47,50,0.08)] text-xs text-[#762F32] flex items-start gap-2.5">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <div
+                        role="alert"
+                        aria-live="polite"
+                        className="p-3.5 rounded-[8px] border border-[#762F32] bg-[rgba(118,47,50,0.08)] text-xs text-[#762F32] flex items-start gap-2.5"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                         <div className="space-y-1.5 leading-relaxed font-editorial">
                           <p>{error}</p>
                           <a

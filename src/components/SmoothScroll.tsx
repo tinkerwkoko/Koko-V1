@@ -13,6 +13,7 @@ declare global {
  * Uses Lenis momentum scrolling when active, otherwise standard window.scrollTo.
  */
 export function scrollToTop(smooth: boolean = true) {
+  if (typeof window === 'undefined') return;
   if (window.__lenisInstance) {
     window.__lenisInstance.scrollTo(0, { immediate: !smooth });
   } else {
@@ -25,6 +26,7 @@ export function scrollToTop(smooth: boolean = true) {
  * and respecting prefers-reduced-motion.
  */
 export function scrollToElement(targetId: string, offset: number = -84) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   const el = document.getElementById(targetId);
   if (!el) return false;
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { PullUpSection } from '../components/PullUpSection';
@@ -12,10 +12,8 @@ import {
 import { projectsData, featuredProjectSlugs } from '../data/projects';
 import { RESUME_URL } from '../data/links';
 
-const PORTRAIT_IMAGE_URL =
-  '/assets/aistudio/file_00000000643c81f49caf9ba50d3f169b_42553a6d.png';
-const EXPLORE_WORK_URL = 'https://www.kosiso.site/projects';
-const EXPERIENCE_URL = 'https://www.kosiso.site/experience';
+const PORTRAIT_WEBP_URL = '/assets/images/portrait-kosiso.webp';
+const PORTRAIT_JPG_URL = '/assets/images/portrait-kosiso.jpg';
 
 const selectedExperienceHighlights = [
   {
@@ -81,27 +79,9 @@ const workingMethodSummary = [
 ];
 
 export const HomePage: React.FC = () => {
-  const navigate = useNavigate();
-
   const featuredProjects = featuredProjectSlugs
     .map((slug) => projectsData.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-  const handleExploreWorkClick = (e: React.MouseEvent<HTMLElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-      return;
-    }
-    e.preventDefault();
-    navigate('/projects');
-  };
-
-  const handleExperienceClick = (e: React.MouseEvent<HTMLElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-      return;
-    }
-    e.preventDefault();
-    navigate('/experience');
-  };
 
   return (
     <div className="text-[#4B3021]">
@@ -145,11 +125,18 @@ export const HomePage: React.FC = () => {
             <div className="shrink-0 flex flex-col items-center">
               <div className="p-2 rounded-full border border-dashed border-[#4B3021]/34 bg-[#F4E9D2]/55 shadow-[0_12px_28px_-10px_rgba(54,32,21,0.2)]">
                 <figure className="relative w-36 h-36 sm:w-44 sm:h-44 lg:w-60 lg:h-60 xl:w-[272px] xl:h-[272px] rounded-full overflow-hidden border border-[#4B3021]/28 bg-[#DFCCA8] select-none">
-                  <img
-                    src={PORTRAIT_IMAGE_URL}
-                    alt="Kosiso Amamchukwu"
-                    className="w-full h-full object-cover object-[center_18%] sepia-[0.04] contrast-[1.02]"
-                  />
+                  <picture>
+                    <source srcSet={PORTRAIT_WEBP_URL} type="image/webp" />
+                    <img
+                      src={PORTRAIT_JPG_URL}
+                      alt="Kosiso Amamchukwu"
+                      width={544}
+                      height={816}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[center_18%] sepia-[0.04] contrast-[1.02]"
+                    />
+                  </picture>
                 </figure>
               </div>
             </div>
@@ -240,12 +227,9 @@ export const HomePage: React.FC = () => {
 
                 {/* Vintage Decorative Stationery CTAs */}
                 <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-4">
-                  <ScallopedLabelButton
-                    href={EXPLORE_WORK_URL}
-                    onClick={handleExploreWorkClick}
-                  >
+                  <ScallopedLabelButton to="/projects">
                     <span>Explore My Work</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </ScallopedLabelButton>
 
                   <a
@@ -384,14 +368,13 @@ export const HomePage: React.FC = () => {
                   Selected Experience
                 </h2>
               </div>
-              <a
-                href={EXPERIENCE_URL}
-                onClick={handleExperienceClick}
+              <Link
+                to="/experience"
                 className="btn-outline-ink self-start md:self-auto shrink-0"
               >
                 <span>Examine Complete Chronicle</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="paper-catalogue p-5 sm:p-7 divide-y divide-dotted divide-[#4B3021]/28">

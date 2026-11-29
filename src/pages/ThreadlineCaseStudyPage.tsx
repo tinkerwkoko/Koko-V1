@@ -38,6 +38,7 @@ import {
   threadlineTwelveWeekPlan
 } from '../data/threadline';
 import threadlineLedgerImg from '../assets/images/archive_threadline_ledger_1795602824338.jpg';
+import threadlineLedgerWebp from '../assets/images/archive_threadline_ledger.webp';
 import { OrnamentalDivider, BotanicalSprig } from '../components/VintageOrnaments';
 
 const sectionJumpLinks = [
@@ -61,7 +62,11 @@ const sectionJumpLinks = [
 export const ThreadlineCaseStudyPage: React.FC = () => {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   return (
@@ -106,12 +111,19 @@ export const ThreadlineCaseStudyPage: React.FC = () => {
 
                 {/* Engraved Dossier Plate */}
                 <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                  <img
-                    src={threadlineLedgerImg}
-                    alt="Copperplate illustration of an archival ledger, typewriter, and magnifying glass"
-                    referrerPolicy="no-referrer"
-                    className="w-56 sm:w-64 lg:w-full max-w-[260px] h-auto object-contain engraving-print select-none"
-                  />
+                  <picture>
+                    <source srcSet={threadlineLedgerWebp} type="image/webp" />
+                    <img
+                      src={threadlineLedgerImg}
+                      alt="Copperplate illustration of an archival ledger, typewriter, and magnifying glass"
+                      width={600}
+                      height={448}
+                      fetchPriority="high"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-56 sm:w-64 lg:w-full max-w-[260px] h-auto object-contain engraving-print select-none"
+                    />
+                  </picture>
                 </div>
               </div>
 
